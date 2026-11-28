@@ -65,14 +65,14 @@ python3 reliability-tests/r2_service_discovery.py --evidence docs/p4/evidencia/R
 python3 security-tests/s3_segmentacion.py --evidence docs/p4/evidencia/R2/s3-regresion
 ```
 
-| Comprobación | Criterio de aceptación | Evidencia generada |
-|---|---|---|
-| Configuración DNS-SD activa en `reverse-proxy` y `gateway` | `valid=5s`, `resolver_timeout 2s`, `proxy_connect_timeout 2s`, `proxy_next_upstream` | `r2-resumen.json` / `r2-salida.txt` |
-| Escalado `1 → 2` réplicas (`--scale collaboration-api=2`) | Ambas IPs detectadas en DNS y en `up=` de `gateway` en `<= 5 s` | `r2-resumen.json` |
-| Recreación con cambio de IP (`--force-recreate`) | Nueva IP resuelta en `<= 5 s`, `0` errores `5xx` | `r2-resumen.json` |
-| `docker kill` de 1 de 2 réplicas a `20 req/s` durante `12 s` | **`0 %` de `502 Bad Gateway`**, trazas `up=<ip_muerta>, <ip_viva>` en log | `r2-gateway-logs.txt` / `r2-reporte.md` |
-| Reinicios de `reverse-proxy` y `gateway` | `0` reinicios (`id`, `StartedAt` y `RestartCount` intactos) | `r2-resumen.json` |
-| Regresión S3 (`s3_segmentacion.py`) | `22/22` permitidos, `45/45` datos bloqueados, `8/8` worker→app, `14/14` sin Internet | `s3-regresion/` |
+| Comprobación | Criterio de aceptación | Resultado medido en vivo (2026-11-28) | Evidencia generada |
+|---|---|---|---|
+| Configuración DNS-SD activa en `reverse-proxy` y `gateway` | `valid=5s`, `resolver_timeout 2s`, `proxy_connect_timeout 2s`, `proxy_next_upstream` | **`OK`** en ambos contenedores | `r2-resumen.json` / `r2-salida.txt` |
+| Escalado `1 → 2` réplicas (`--scale collaboration-api=2`) | Ambas IPs detectadas en DNS y en `up=` de `gateway` en `<= 5 s` | **`OK`** en **`0,19 s`** (`172.19.0.11`, `172.19.0.12`, `0` errores) | `r2-resumen.json` |
+| Recreación con `--force-recreate` sin reiniciar Nginx | Nueva instancia resuelta en `<= 5 s`, `0` errores `5xx` | **`OK`** en **`0,17 s`**, `0` errores `5xx` | `r2-resumen.json` |
+| `docker kill` de 1 de 2 réplicas a `20 req/s` durante `12 s` | **`0 %` de `502 Bad Gateway`**, trazas `up=<ip_muerta>, <ip_viva>` en log | **`OK`** (`245` reqs, **`0` `502`**, `p50=21,0 ms`, `p95=2024,0 ms`, **`28` reintentos transparentes**) | `r2-gateway-logs.txt` / `r2-reporte.md` |
+| Reinicios de `reverse-proxy` y `gateway` | `0` reinicios (`id`, `StartedAt` y `RestartCount` intactos) | **`OK`** (`0` reinicios en ambos) | `r2-resumen.json` |
+| Regresión S3 (`s3_segmentacion.py`) | `100 %` permitidos, `100 %` bloqueados, `0` egreso | **`OK`** (`24/24` permitidos, `51/51` datos, `10/10` worker→app, `15/15` sin Internet) | `s3-regresion/` |
 
 ### 7. Preguntas clave para sustentación
 

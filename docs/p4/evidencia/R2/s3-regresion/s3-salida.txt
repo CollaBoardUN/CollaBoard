@@ -1,0 +1,61 @@
+S3 · Network Segmentation (proyecto Compose: collaboard, 17 contenedores)
+
+OK   reverse-proxy: pares permitidos alcanzan su destino — OK (3/3)
+OK   reverse-proxy: movimiento lateral prohibido bloqueado — 0 fugas
+OK   gateway: pares permitidos alcanzan su destino — OK (6/6)
+OK   gateway: movimiento lateral prohibido bloqueado — 0 fugas
+OK   gateway: sin salida a Internet (1.1.1.1:443) — bloqueado
+OK   web-ssr: pares permitidos alcanzan su destino — OK (1/1)
+OK   web-ssr: movimiento lateral prohibido bloqueado — 0 fugas
+OK   web-ssr: sin salida a Internet (1.1.1.1:443) — bloqueado
+OK   auth-api: pares permitidos alcanzan su destino — OK (1/1)
+OK   auth-api: movimiento lateral prohibido bloqueado — 0 fugas
+OK   auth-api: sin salida a Internet (1.1.1.1:443) — bloqueado
+OK   collaboration-api: pares permitidos alcanzan su destino — OK (3/3)
+OK   collaboration-api: movimiento lateral prohibido bloqueado — 0 fugas
+OK   collaboration-api: sin salida a Internet (1.1.1.1:443) — bloqueado
+OK   pizarra-api: pares permitidos alcanzan su destino — OK (2/2)
+OK   pizarra-api: movimiento lateral prohibido bloqueado — 0 fugas
+OK   pizarra-api: sin salida a Internet (1.1.1.1:443) — bloqueado
+OK   chat-api: pares permitidos alcanzan su destino — OK (3/3)
+OK   chat-api: movimiento lateral prohibido bloqueado — 0 fugas
+OK   chat-api: sin salida a Internet (1.1.1.1:443) — bloqueado
+OK   pixels-api: pares permitidos alcanzan su destino — OK (1/1)
+OK   pixels-api: movimiento lateral prohibido bloqueado — 0 fugas
+OK   pixels-api: sin salida a Internet (1.1.1.1:443) — bloqueado
+OK   notification-api: pares permitidos alcanzan su destino — OK (2/2)
+OK   notification-api: movimiento lateral prohibido bloqueado — 0 fugas
+OK   notification-api: sin salida a Internet (1.1.1.1:443) — bloqueado
+OK   message-worker: pares permitidos alcanzan su destino — OK (2/2)
+OK   message-worker: movimiento lateral prohibido bloqueado — 0 fugas
+OK   message-worker: sin salida a Internet (1.1.1.1:443) — bloqueado
+OK   user-db: zona de datos sin salida a Internet — bloqueado
+OK   board-db: zona de datos sin salida a Internet — bloqueado
+OK   canvas-db: zona de datos sin salida a Internet — bloqueado
+OK   notification-db: zona de datos sin salida a Internet — bloqueado
+OK   pixels-nosqldb: zona de datos sin salida a Internet — bloqueado
+OK   rabbitmq: zona de datos sin salida a Internet — bloqueado
+OK   topología red 'edge' — internal=False, miembros=1
+OK   topología red 'app' — internal=True, miembros=10
+OK   topología red 'net-user' — internal=True, miembros=2
+OK   topología red 'net-board' — internal=True, miembros=2
+OK   topología red 'net-canvas' — internal=True, miembros=2
+OK   topología red 'net-notif' — internal=True, miembros=3
+OK   topología red 'net-mongo' — internal=True, miembros=3
+OK   topología red 'net-mq' — internal=True, miembros=3
+
+Matriz Esperado vs Observado (destinos de datos/broker + egreso):
+Origen             | user       | board      | canvas     | notification | pixels     | rabbitmq   | Internet
+-------------------------------------------------------------------------------------------------------------
+reverse-proxy      | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | N/A (edge)
+gateway            | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP
+web-ssr            | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP
+auth-api           | ALLOW/OPEN | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP
+collaboration-api  | DENY/DROP | ALLOW/OPEN | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP
+pizarra-api        | DENY/DROP | DENY/DROP | ALLOW/OPEN | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP
+chat-api           | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | ALLOW/OPEN | DENY/DROP | DENY/DROP
+pixels-api         | DENY/DROP | DENY/DROP | DENY/DROP | DENY/DROP | ALLOW/OPEN | DENY/DROP | DENY/DROP
+notification-api   | DENY/DROP | DENY/DROP | DENY/DROP | ALLOW/OPEN | DENY/DROP | ALLOW/OPEN | DENY/DROP
+message-worker     | DENY/DROP | DENY/DROP | DENY/DROP | ALLOW/OPEN | DENY/DROP | ALLOW/OPEN | DENY/DROP
+
+Resumen S3 — Permitidos: 24/24 | Bloqueados datos/broker: 51/51 | Bloqueados worker->app: 10/10 | Sin egreso a Internet: 15/15

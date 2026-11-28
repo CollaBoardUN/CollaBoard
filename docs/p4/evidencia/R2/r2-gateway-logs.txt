@@ -1,0 +1,305 @@
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=c0951670876922f37029d588eebfda42 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=f7647bad895ac294503cfe1d1f0d7b1c up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=dd03ee98e50dd8702f8b4f4c8faf5637 up=172.19.0.11:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=0de38ea20b1b02118f9d8e7daefa9523 up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=075d3d9a22a5bbd1ca33edf119989f42 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=42d3254481045947a6b2a696e7a78391 up=172.19.0.11:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=61f4fede7d6592d9b641808cfa0485cd up=172.19.0.11:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=097948159051874a0f21198b007cbb51 up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=dd46fd0916c98238e424f14b93b07632 up=172.19.0.11:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=f44f7275beb25adc1e3464f8ce2ade34 up=172.19.0.11:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=edb5c95d5a195c40e8355da9b045a04a up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=1f0507afce808372004d219d184623c6 up=172.19.0.11:8000 us=401 rt=0.002
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=d7b390b6808cc6ccf381145345e7d789 up=172.19.0.12:8000 us=401 rt=0.002
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=fd047b7e6683f8c9ddaad4b648f6e40b up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=42cfbb29c31fd16f48a843aaadbe43b8 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:15+00:00] "GET /boards" 401 rid=e19f721a3b88b0a0748e64f91959ecf4 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=59e1ee034413f64913c56e4e89a3688a up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=2b43a9d311248ce13572a5da26a03080 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=fda270b4a8dee7c61bd17dd231022cc1 up=172.19.0.11:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=95d3f48c0940e2690f26b7a5c7d0e9f1 up=172.19.0.12:8000 us=401 rt=0.009
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=5e16ff9d52887b5edd92f0c5a4a7ca08 up=172.19.0.12:8000 us=401 rt=0.009
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=d27a1f540a7bd52902830e711e5ad434 up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=9295084cb70b9d7c382d239ecaebfd15 up=172.19.0.11:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=e53c79f86a45fe72ec4079b92ae5c1d4 up=172.19.0.11:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=60a84443b88369c6a0727efe89db6c3a up=172.19.0.11:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=b7bf10eeaaa6c06f6cba323bb1c989c4 up=172.19.0.11:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=823713e9d13462848b499ae43cb338d0 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=358b7c835c817ee540051efa9d38d939 up=172.19.0.11:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=4bb0a2c53db36a742e868ca524192730 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=d544386f424cd5d4d23d3bca69ba0bde up=172.19.0.11:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=e59bf6d50688e1e9e06d177507a9c4e4 up=172.19.0.11:8000 us=401 rt=0.009
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=d8e4900b3e5d2a8c1d063d9d80f31f59 up=172.19.0.12:8000 us=401 rt=0.015
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=8e0d1c30e742a88860ac9cede6266688 up=172.19.0.11:8000 us=401 rt=0.011
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=96bd21373a89b7a9a223ec548dabeaed up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=1c6999dca13a739355ee2e6286e5e4bf up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:16+00:00] "GET /boards" 401 rid=f897c8bb8fa891533077572e0ce2abcb up=172.19.0.11:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=011f62e32195486ede6c04070b49b036 up=172.19.0.11:8000 us=401 rt=0.002
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=4dfcb556bb1a68ad1db8e7d2d233b9f8 up=172.19.0.11:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=90be9f33df57f6790d94d6a8f55fe5de up=172.19.0.11:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=f62011942db4da74dbc1eecc6f3b42d0 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=9b65281f4c13a5d3f90bd4e0d3fa2e85 up=172.19.0.11:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=6f913ea0020f7cd95e9bac831e33df90 up=172.19.0.12:8000 us=401 rt=0.002
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=519f4854e7b7180eadaa4d34045dc1c7 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=54d62339e407f0cd7f8e3d83465ae8be up=172.19.0.11:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=2baf46c5a347d22fc6bb926ddddff21f up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=b18d598071dc0988154ffc2aa13db308 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=21d29b879a3e2e048e3ecff2a4dffe95 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=462713ccb272a763fe6a04a357b352bb up=172.19.0.11:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=24116142109c11d27e507cdc501beb15 up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=b8685a5ae80ced965816a81325e6ed3f up=172.19.0.11:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=b801489bed0a80e45215da57d63948af up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=cdb03de1c5836d39dd5cdd9f38966377 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=004c5cbcd7cfc5a6b644be3032b6bc92 up=172.19.0.11:8000 us=401 rt=0.002
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=da5ff4e4cc069e645c898069847d93d2 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:17+00:00] "GET /boards" 401 rid=21a6535151d48b08eb5f205b84a56e87 up=172.19.0.11:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=01f93961395a9498b8befb83c1b0c09d up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=4858290494ea3336f8b85d3c1dc341c7 up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=b3d78be09114842f60820a13caf595f6 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=6c1fdc09278ba9d08f3049ced5c25716 up=172.19.0.11:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=f9c8b1c592880871aa62c7dabda3ca8a up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=2d697b8f9567cd09331c7847bf720ce2 up=172.19.0.11:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=7ec79a13e6bdc1c0e8d9a7d27cc9ce74 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=62fc30022f16e24b1d79f72681fa22b4 up=172.19.0.11:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=ce18dd56d8861921cdc8e7a918f00f9f up=172.19.0.11:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=41d02d6f242b613674f76ef4426347c3 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=c8e2ab70101ccdd65ef27c26de51cea2 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=cf2985bd397a161617f4ebc083d4ce6b up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=12aff32d67d93c71f9bdec13ebe523ec up=172.19.0.12:8000 us=401 rt=0.010
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=fdcb596b60876ff37a246b18ee3de94f up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:18+00:00] "GET /boards" 401 rid=bbed0d07969c3b78dc65c7a5801e6ae8 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:19+00:00] "GET /boards" 401 rid=99f227cd68ecb311a7b0bcc7ab3332c1 up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:19+00:00] "GET /boards" 401 rid=6a5818a55f5abe7f5b5b4bcab764bdf2 up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:19+00:00] "GET /boards" 401 rid=da6d8b45c5e60b4c001e0695c0c61085 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:19+00:00] "GET /boards" 401 rid=26adaad18ad33394cb11dd491104b04e up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:19+00:00] "GET /boards" 401 rid=e4fa6a4b927b2ab3da152b7adfe54074 up=172.19.0.12:8000 us=401 rt=0.022
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:19+00:00] "GET /boards" 401 rid=dae3427f9e783e7aa3ef6a9fe6b86bf5 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:19+00:00] "GET /boards" 401 rid=10a6e94bc1112cb619fae29d612de940 up=172.19.0.12:8000 us=401 rt=0.011
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:19+00:00] "GET /boards" 401 rid=45a77d962affd9c7755e27e6c6b22db3 up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=d21ee371fe3cc00fbabdd33f3eab9b2d up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=b14eeffab87b8251934e11f8a74ab284 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=c1486122ed500503079b030613f92059 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 2026/11/28 19:47:20 [warn] 75#75: *956 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:20 [error] 75#75: *956 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=8b509efeaed44a0b187e0c47e43e4bff up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.010
+gateway-1  | 2026/11/28 19:47:20 [warn] 75#75: *958 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:20 [error] 75#75: *958 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=d49d7d7cb86dc4673a3bfeca5e506a66 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=fc62ddca3b499f6a44ffe4c4d4f7cf3e up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 2026/11/28 19:47:20 [warn] 73#73: *962 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:20 [error] 73#73: *962 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=5e131ab43cfd2c8910bd02fb8f187987 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.008
+gateway-1  | 2026/11/28 19:47:20 [warn] 73#73: *966 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:20 [error] 73#73: *966 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=267fe0a8e39bf5260db3e95b0587ae15 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=53895180efe86c661cd4ba55042c780b up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 2026/11/28 19:47:20 [warn] 73#73: *968 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:20 [error] 73#73: *968 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=3773beca779c651bcf8a412dff48a723 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=374d0de0eec7c4acc577f909caf4a5d7 up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] "GET /boards" 401 rid=82d95536dec083cb0f67b2ff19835fd8 up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 2026/11/28 19:47:20 [warn] 73#73: *970 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:20 [error] 73#73: *970 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=24b071b2988ba594f9230c9b70879c1a up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=d67983c4b29769e917e252d4a9fb1e39 up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 2026/11/28 19:47:21 [warn] 73#73: *972 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:21 [error] 73#73: *972 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=90e3ce481e07f060e57ed637c009d97a up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.005
+gateway-1  | 2026/11/28 19:47:21 [warn] 73#73: *974 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:21 [error] 73#73: *974 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=1626098d51bec14e9d87af2e4f3c3133 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=3b3dc55c8243abaca83ea162d1ae752d up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 2026/11/28 19:47:21 [warn] 73#73: *978 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:21 [error] 73#73: *978 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=b2adc57ef906e4dfba1f1a3f7cefda2e up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.009
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=c56c3889c7dbf575546edf65f4500a10 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 2026/11/28 19:47:21 [warn] 73#73: *980 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:21 [error] 73#73: *980 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=6c8cbdc91f4456c32dbc5d773063e40a up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=da305bbe92f1aa8b659489f512464377 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.011
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=03ff38d2ad575bc0bda7eaaefff066a7 up=172.19.0.12:8000 us=401 rt=0.011
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=9635fab5f15a33d4769e1796642b6f0c up=172.19.0.12:8000 us=401 rt=0.015
+gateway-1  | 2026/11/28 19:47:21 [warn] 73#73: *982 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:21 [error] 73#73: *982 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=17772e5f78b4a94ac7adeb4da1f5155c up=172.19.0.12:8000 us=401 rt=0.011
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=538e36702a2a881af7e40d8a253ed41d up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.022
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=acb00f42e01ea337fd6d762da3f33443 up=172.19.0.12:8000 us=401 rt=0.012
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=20b0e1ebc557a4cefea9b807e50d52c9 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=0ba71388a9559bb4aff8004e1b1705d6 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 2026/11/28 19:47:21 [warn] 73#73: *986 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:21 [error] 73#73: *986 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=453eb4ad25dff108fa538acfd4b4882b up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.019
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=f90abe8040c82d3ec57b7f65c5274463 up=172.19.0.12:8000 us=401 rt=0.023
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=5f61819972a1af146299413472ac01e1 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 2026/11/28 19:47:21 [warn] 73#73: *990 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:21 [error] 73#73: *990 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=fdc0ec2e749a1a6513665a21cc1e5cf1 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.013
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=169a057513648549d13e17799cdbf3ff up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=26cec17ee081e45c7a10b5c7be7b7a96 up=172.19.0.12:8000 us=401 rt=0.011
+gateway-1  | 2026/11/28 19:47:21 [warn] 76#76: *994 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:21 [error] 76#76: *994 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=7a34dedccb1b937a50b82def1ce0c311 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.009
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=c8a357cb6fd517d976b4df1c6a9b7f8d up=172.19.0.12:8000 us=401 rt=0.009
+gateway-1  | 2026/11/28 19:47:21 [warn] 76#76: *996 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:21 [error] 76#76: *996 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=8e2a02b81c38d242e62e0e6080bcf30f up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.013
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=50243a4b4424c4a5699fe25289334267 up=172.19.0.12:8000 us=401 rt=0.012
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=0dee0916e9d5dcc4893dc65f97428314 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=80ef9ed78ca23c05c4cc3c6fa68ce2ad up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=44158eb1d4ef37786dd3a99fdc462c6e up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 2026/11/28 19:47:21 [warn] 76#76: *1004 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:21 [error] 76#76: *1004 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=01273d2c710f1a6ac80f1c8cfa4b8b27 up=172.19.0.12:8000 us=401 rt=0.011
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=7e9ddb7524fa84c5a1ba2eed73c920e6 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.013
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=d70791af10429f2cb2853415d515bc28 up=172.19.0.12:8000 us=401 rt=0.011
+gateway-1  | 2026/11/28 19:47:21 [warn] 76#76: *1008 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:21 [error] 76#76: *1008 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=c239b1a291f07ecd00e42e9d2c0d3976 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.022
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] "GET /boards" 401 rid=45c0bff1b351a6529bbbb99048a02fd4 up=172.19.0.12:8000 us=401 rt=0.016
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=fb1b280da03801233253741e997bbc4f up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=e564f33920f0a698dcd67ae2ac57278b up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 2026/11/28 19:47:22 [warn] 76#76: *1014 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:22 [error] 76#76: *1014 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=c05ba9caa81badba2b56823b0a7b1fb8 up=172.19.0.12:8000 us=401 rt=0.013
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=ec7618ce496ae8216072d93264c13b27 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.018
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=bf6de37ae652cc575ac975f9f01f0043 up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 2026/11/28 19:47:22 [warn] 76#76: *1018 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:22 [error] 76#76: *1018 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=5859909c125a4cc1cf6c5dc2f8620d97 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=797f18e7fbbcb168042e06f7ec10a0c1 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.014
+gateway-1  | 2026/11/28 19:47:22 [warn] 76#76: *1020 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:22 [error] 76#76: *1020 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=881ff44a5f63c5ab978507505be2d766 up=172.19.0.12:8000 us=401 rt=0.010
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=26bdbd7e0c17f1603e0c8d42ddece08d up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.012
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=e3c95aacf3c59ca3dc6a0273c4e8e976 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=e9462133fb4ce3c3dcff0dcb94573ace up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=69f5148347de25b666ecf41344206a18 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=85410db1ccf1410f0013b42fd85c244e up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=b4d578ddf4459f48940b60c331949c77 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=1b84082d6abeb7b9ce282ad4c14e8c25 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=ea5e50567189ba2a14ce6d2fc3d3d4d1 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=e1419d990a753acdbecbc5c047eedf2b up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 2026/11/28 19:47:22 [warn] 76#76: *1023 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:22 [error] 76#76: *1023 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=b32728a45a93a3ac454d3188b8e5ea5c up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=6b028d44b2cc3669f34daf1eb22bb103 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=517a3f067eef8e41d1ab107b6f3e6041 up=172.19.0.12:8000 us=401 rt=0.002
+gateway-1  | 2026/11/28 19:47:22 [warn] 74#74: *1028 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:22 [error] 74#74: *1028 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=2a40c30fc28f01ea1efd301bcd7e3a00 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.017
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=98361dfab9e421c18214bc4e9e08a93e up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 2026/11/28 19:47:22 [warn] 74#74: *1031 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:22 [error] 74#74: *1031 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=49ee69e32dfeb9c8276ad0e196126964 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.017
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=9c5a71246cde18cf7eb3de9ff19ce9b9 up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=6a0da0be7434efdd69691803cec520c0 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 2026/11/28 19:47:22 [warn] 74#74: *1036 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:22 [error] 74#74: *1036 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=1c0cd433a7b2ca5d9e9adc5a24342f2e up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:22+00:00] "GET /boards" 401 rid=644f837f5655e2241ad09f4afe7a21db up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 2026/11/28 19:47:22 [warn] 74#74: *1043 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:22 [error] 74#74: *1043 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=0e79892f7bb879e0cf45e441a7ac4ac7 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.025
+gateway-1  | 2026/11/28 19:47:23 [warn] 74#74: *1048 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:23 [error] 74#74: *1048 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=40f46050ddec07d327533cbf0607221d up=172.19.0.12:8000 us=401 rt=0.030
+gateway-1  | 2026/11/28 19:47:23 [warn] 74#74: *1051 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:23 [error] 74#74: *1051 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=fe76d1af48f73f6228280959dc0ca46a up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.076
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=d7a56a29eae6511d4b7319e0eb251068 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.057
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=2e55c38ea723659a74cac753366442f7 up=172.19.0.12:8000 us=401 rt=0.062
+gateway-1  | 2026/11/28 19:47:23 [warn] 74#74: *1056 upstream server temporarily disabled while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 2026/11/28 19:47:23 [error] 74#74: *1056 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.19.0.9, server: _, request: "GET /api/boards HTTP/1.1", upstream: "http://172.19.0.11:8000/boards", host: "localhost:8443"
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=db47013ea3ab119250e1008534f23972 up=172.19.0.12:8000 us=401 rt=0.016
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=3cd01ba814741761db31138acc4ff052 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=824c0803b354c0b47700fb21684f5e74 up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=ba7f40ed6c3739c19f488bf8843e225a up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=1bc9e08aa0b78b356e162a7b8d858b81 up=172.19.0.12:8000 us=401 rt=0.002
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=d61db34ad64dabf0cf71e5cf450c4013 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=7967e2472e8b21078ba054fb30c9ebf2 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=ac8b33e53e105d048b4701a31c165f9c up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=dd60843305786ff708939dbdef880de6 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=939151fecf5e4251284dedafc410d20b up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=d19b60f24a547b2b2fc008dd517d78fb up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=4fa9a85709fa202978f6c08191cc2986 up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=e759c5d948306983f16d6832d2867b9b up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=b972f1aeae2b3710f2c5ddc6442e6b64 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=a9814535829f930b8a47cc6542d6154e up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=377d43f20226531221eb3240ac8acd5a up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=dc281432f9834c83d06d946e0ab836fe up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=0db3c233c44fce0e488b4ede5327a335 up=172.19.0.12:8000 us=401 rt=0.002
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=19be5aa834610bcda97c8d81331fe59e up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:23+00:00] "GET /boards" 401 rid=90b03c1ab88a1f6fcb7628e588c8056e up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=7f4e14f0cbd4130d9701016b0b103189 up=172.19.0.12:8000 us=401 rt=0.002
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=71be44d631649bf51875d99a5e22aae1 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=dd5a6e806faa69ca90bbfad5d01c1d4c up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=a131c4ca338a706c3aaa6c8927b3b5df up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=5a3954c7930d4f3d928db3fc6f9f2485 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=064cc396b9abf7434b14fa82c95b512f up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=8b71b40bb6e6c88fbe4c23d802cbd823 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=de3e65671eaa20739748af2248b44a29 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=a0784bf2ba28ebdae3a84daf03210a72 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=26aa2ce389d5411399676237173ae33a up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=0dd76fc0655b2f62f6e23fe299ac829f up=172.19.0.12:8000 us=401 rt=0.013
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=542e58fb167f30925fdfff665a2d1ec2 up=172.19.0.12:8000 us=401 rt=0.009
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=adf06dfe5b280892e2e54534ef654b7d up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=138c95e8691b6e276abd9de888b7698f up=172.19.0.12:8000 us=401 rt=0.002
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=9424ceea5496bcdba68f6a07d4d84d7e up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=7819afd41af3745ee7a4877166c0068a up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=de2667bfa326727f024cf520e0cc5d8b up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=3ccf4870893eeb097bc6e94e28c18f1c up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=73ccf5661bf5615ade8ca74e9f067707 up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:24+00:00] "GET /boards" 401 rid=5c01cc55895e98dbf5fc4c736cb82bb8 up=172.19.0.12:8000 us=401 rt=0.002
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=d4962c28ff30e9c710ff486a84abf350 up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=c6113555e44593c7c751d6267b76ae87 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=3074d7df7a3d1c45d8f9ea89657a3bda up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=caf1a328a9b8c09e4d04e77fb715b493 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=5201e003913b0444be571def2c9ab271 up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=8bc57889becd5664a7f2b652ec9c270d up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=6aeaeb6a4b68a8ff6dbc84a7662e3de9 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=ed6e159392551972dc066ed717e012b0 up=172.19.0.12:8000 us=401 rt=0.002
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=022c13cdee827407e9d58f10984c46bc up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=dbfdf9b05652fbfab3539aa805da826e up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=45abffa0e0139fcaad80c367cd3fce2d up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=801f3516cb330686ffb33268df155d01 up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=d96d1b974c7239c95132d8c78b88d3cf up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=1c1c7cdfa81163739540274011ce3ce1 up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=09f33a2915bcbbbe878add94473c1ce4 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=ff46b90713505017a751aea2d6c04df6 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=d894e30854aa590e5125a28c7e17eb20 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=c42c88aec840c54712d197322505933d up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:25+00:00] "GET /boards" 401 rid=7e41ce92d644df917a21eee59ac9feb5 up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=d816e49f49503efa4820734aee4b47ba up=172.19.0.12:8000 us=401 rt=0.009
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=61e4b1975bd089e35909525ef0f47654 up=172.19.0.12:8000 us=401 rt=0.010
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=810398c787801d5d3dbb250c4b2f78ce up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=2ac8a5936df8aae4515e3cf1c11bdb57 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=802b2f31586756dc7a74cdc6e0cfaa8b up=172.19.0.12:8000 us=401 rt=0.013
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=0450fbc05cf6353ffca5f35680ad462d up=172.19.0.12:8000 us=401 rt=0.017
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=88d31ca0034fc0404669578e4b979d26 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=0a76f3e8392c4d81dcf18cd66a4ee3d1 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=9901fab91b5c98cb0534824e7a200b45 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=ff8ba3bb726e3ca9e0878fc65252b759 up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=b79e0ff30b8e297953a32c69ae858aaa up=172.19.0.12:8000 us=401 rt=0.006
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=2374ff8d4629676356c50a9daf9e8801 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=c6c6d196b74e081d0ed43053abbad12d up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=d1aad52d2062a4965bce0196410b53ee up=172.19.0.12:8000 us=401 rt=0.012
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=c81b850e32018dc1240dbd9951d75d4a up=172.19.0.12:8000 us=401 rt=0.009
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=787582842c6c20d947c3f7581192b7b1 up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=b69983f8c01bb00e47b0e8871ba89571 up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=eec2b5baae6d8eceb744dd695f8bd680 up=172.19.0.12:8000 us=401 rt=0.005
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=27a367d2c739540d6b2208e4486f5f28 up=172.19.0.12:8000 us=401 rt=0.003
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:26+00:00] "GET /boards" 401 rid=3541b65c18967b436382e88a8333e438 up=172.19.0.12:8000 us=401 rt=0.004
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=81c11fef287155e5539633a6226f2e66 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=468f8f2ced92bcea88d55f3e0916f841 up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=3628d0042c440615f4ea6328acf86ba3 up=172.19.0.12:8000 us=401 rt=0.010
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=b32d5fe6ba1a9d48c23b597eb854c73e up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=ded4e7b49f99495d4a4bdc2daccec20f up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=e730c352cffc7f9a0ffdcac757493cd1 up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=0001bc70b01047299c4bd164c6b90157 up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=b3dc97fe72d86cfb237aa3507738b3de up=172.19.0.12:8000 us=401 rt=0.017
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=a9907f1957167b4fb0f3f58e066d1714 up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=bd87578a27504feef2949d955a87453e up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=90ac4b8df2b4d3673ada5f0d0d12d3fe up=172.19.0.12:8000 us=401 rt=0.007
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=8e66813020ecb60e2d50607ccd1c34fe up=172.19.0.12:8000 us=401 rt=0.008
+gateway-1  | 172.19.0.9 [2026-11-28T19:47:27+00:00] "GET /boards" 401 rid=477b52808741a2adbc91b67da5c9bcb8 up=172.19.0.12:8000 us=401 rt=0.007
+

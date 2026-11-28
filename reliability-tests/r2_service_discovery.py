@@ -603,12 +603,13 @@ def main() -> int:
     base_url = args.base_url.rstrip("/")
 
     if args.service == "collaboration-api":
-        path_filter = "/api/boards"
-        target_url = f"{base_url}{path_filter}"
+        # gateway reescribe /api/boards -> /boards antes de loguear $uri
+        path_filter = '"GET /boards"'
+        target_url = f"{base_url}/api/boards"
         headers = obtain_auth_headers(base_url, ssl_ctx)
     else:
-        path_filter = "/api/pixels/stats"
-        target_url = f"{base_url}{path_filter}"
+        path_filter = '"GET /api/pixels/stats"'
+        target_url = f"{base_url}/api/pixels/stats"
         headers = {"Accept": "application/json"}
 
     # Snapshot inicial de proxies para garantizar 0 reinicios
