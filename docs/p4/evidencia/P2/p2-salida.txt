@@ -1,0 +1,14 @@
+======================================================================
+ CollaBoard P4 · Verificación P2 — Event Coalescing & Write-Behind
+======================================================================
+OK   docker-compose.yml activa Event Coalescing por defecto (50 ms) — PIXELS_BATCH_INTERVAL_MS:-50
+OK   pixels-api implementa Event Coalescing (Arc<str>) + Write-Behind (Mongo batch worker) — coalescing=True write_behind=True
+OK   pizarra-api implementa Write-Behind (Autosaver debounce + max_wait en threadpool) — autosaver=True
+OK   Artefactos de medición k6 presentes en rendimiento/pixels/ — rendimiento/pixels/resultados/resumen.md
+OK   Umbral P2 a 1000 VUs en pixels-api (p95 < 250 ms y 0 % errores) — p95=137.0 ms, errores=0.00 %, CPU=38.5 %
+OK   Ley de Utilización y ganancia en saturación (2000 VUs) — D: 5.13 ms -> 2.00 ms (2.56x menos CPU/px); 2000 VUs: 23348/398 = 58.7x
+OK   Write-Behind en pizarra-api reduce transacciones de escritura >= 85 % sin pérdida — ops=100 -> flushes_bd=3 (reducción=97.0 %, seq_final=100/100)
+
+======================================================================
+Resultado P2: TODAS LAS COMPROBACIONES OK
+======================================================================

@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-11-28T19:18:53.877605+00:00",
+  "passed": true,
+  "code_and_compose": {
+    "compose_default_50ms": true,
+    "pixels_coalescing": true,
+    "pixels_write_behind": true,
+    "pizarra_write_behind": true
+  },
+  "pixels_k6_analysis": {
+    "x_in_px_per_s": 192.31,
+    "d_baseline_ms": 5.13,
+    "d_variant_ms": 2.0,
+    "cpu_demand_reduction_x": 2.56,
+    "p95_variant_1000_ms": 137.0,
+    "errors_variant_1000_pct": 0.0,
+    "throughput_gain_2000_x": 58.7
+  },
+  "pizarra_write_behind": {
+    "total_ops": 100,
+    "db_flushes": 3,
+    "flush_seqs": [
+      41,
+      82,
+      100
+    ],
+    "tx_reduction_pct": 97.0,
+    "final_seq_persisted": 100
+  },
+  "failures": []
+}
