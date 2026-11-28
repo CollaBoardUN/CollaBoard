@@ -12,6 +12,7 @@ COPY --chmod=755 allowed-hosts.envsh /docker-entrypoint.d/18-allowed-hosts.envsh
 # Valores por defecto; docker-compose y .env los sobrescriben.
 ENV GATEWAY_INTERNAL_PORT=8081 \
     NGINX_RESOLVER=127.0.0.11 \
+    NGINX_RESOLVER_VALID=5s \
     WEB_SSR_UPSTREAM=web-ssr:3000 \
     AUTH_API_UPSTREAM=auth-api:8001 \
     AUTH_API_PATH_PREFIX=/auth \

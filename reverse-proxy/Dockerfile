@@ -13,6 +13,7 @@ COPY --chmod=755 gen-dev-cert.sh /docker-entrypoint.d/15-gen-dev-cert.sh
 COPY --chmod=755 allowed-hosts.envsh /docker-entrypoint.d/18-allowed-hosts.envsh
 
 ENV NGINX_RESOLVER=127.0.0.11 \
+    NGINX_RESOLVER_VALID=5s \
     API_GATEWAY_UPSTREAM=gateway:80 \
     WEB_SSR_UPSTREAM=web-ssr:3000 \
     PIXELS_UI_UPSTREAM=pixels-ui:80 \

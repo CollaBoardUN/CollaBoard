@@ -36,6 +36,8 @@ services:
       API_GATEWAY_UPSTREAM: gateway:80
       WEB_SSR_UPSTREAM: web-ssr:3000
       PIXELS_UI_UPSTREAM: pixels-ui:80
+      # P4 · R2 Service Discovery (ADR 0024): TTL corto para descubrimiento DNS-SD en caliente.
+      NGINX_RESOLVER_VALID: ${NGINX_RESOLVER_VALID:-5s}
       # Canal seguro (P3 · S1 Secure Channel): puerto público HTTPS al que redirige :80.
       GATEWAY_TLS_PORT: ${GATEWAY_TLS_PORT:-8443}
       TLS_HSTS_MAX_AGE: ${TLS_HSTS_MAX_AGE:-300}
@@ -69,6 +71,8 @@ services:
       context: ./gateway
     environment:
       GATEWAY_INTERNAL_PORT: ${GATEWAY_INTERNAL_PORT:-8081}
+      # P4 · R2 Service Discovery (ADR 0024): TTL corto para descubrimiento DNS-SD en caliente.
+      NGINX_RESOLVER_VALID: ${NGINX_RESOLVER_VALID:-5s}
       PIZARRA_WS_TOKEN_QUERY: ${PIZARRA_WS_TOKEN_QUERY:-on}
       NOTIFICATION_API_UPSTREAM: ${NOTIFICATION_API_UPSTREAM:-notification-api:8080}
       NOTIFICATION_API_PATH_PREFIX: ${NOTIFICATION_API_PATH_PREFIX:-/api/notifications}
@@ -204,6 +208,8 @@ services:
       CANVAS_WIDTH: "200"
       CANVAS_HEIGHT: "200"
       COOLDOWN_SECONDS: "5.0"
+      # P4 · P2 Event Coalescing / Micro-Batching (ADR 0019): ventanas de 50 ms activas por defecto.
+      PIXELS_BATCH_INTERVAL_MS: ${PIXELS_BATCH_INTERVAL_MS:-50}
       HOST: 0.0.0.0
       PORT: "8000"
     healthcheck:
