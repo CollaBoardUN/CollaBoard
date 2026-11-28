@@ -1,8 +1,14 @@
 # Cambios en las 4 vistas arquitectónicas — R2 (Service Discovery) y P2 (Event Coalescing & Write-Behind)
 
-**Responsable:** Stephan García · **Color en Draw.io:** Naranja (`#D97706`) · **Rama:** `p4/r2-service-discovery-y-p2`
+**Responsable:** Stephan García · **Color en Draw.io:** Naranja (`#D97706`) · **Rama:** `p4/r2-service-discovery-y-p2-tentativo`
 
 Partiendo de las 4 vistas finales del Prototipo 3 (`docs/p3/diagramas/finales/`), estos son los cambios exactos que se incorporan en color **naranja (`#D97706`)** para el Prototipo 4.
+
+### Archivos `.drawio` generados en esta carpeta
+- [`vista-despliegue.P4-R2-P2.drawio`](vista-despliegue.P4-R2-P2.drawio) — Vista de Despliegue actualizada con DNS-SD (`127.0.0.11 valid=5s`), `proxy_next_upstream` y `PIXELS_BATCH_INTERVAL_MS=50`.
+- [`vista-capas.P4-R2-P2.drawio`](vista-capas.P4-R2-P2.drawio) — Vista de Capas actualizada con banda R2 (Service Discovery) y anotación P2 (Event Coalescing & Write-Behind).
+- [`secuencia-R2-service-discovery.drawio`](secuencia-R2-service-discovery.drawio) — Diagrama de secuencia de R2 (escalado, `docker kill` y failover transparente sin `502`).
+- [`secuencia-P2-coalescing-write-behind.drawio`](secuencia-P2-coalescing-write-behind.drawio) — Diagrama de secuencia de P2 (micro-batching `50 ms` con `Arc<str>` + Write-Behind).
 
 ---
 
