@@ -1,0 +1,260 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="vista-cc-p4-r4" name="Vista C&amp;C P4 (R4 · Circuit Breaker PEP-PDP)">
+    <mxGraphModel dx="1520" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="z-edge" value="&lt;b&gt;«network zone» edge&lt;/b&gt; (única exposición al host · :8088→80, :8443→443)" style="rounded=1;html=1;whiteSpace=wrap;dashed=1;dashPattern=6 4;fillColor=none;strokeColor=#000000;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="150" y="360" width="250" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="z-internal" value="&lt;b&gt;«network zones» app + net-*&lt;/b&gt; (internal: true · 16 contenedores sin salida a Internet)" style="rounded=1;html=1;whiteSpace=wrap;dashed=1;dashPattern=6 4;fillColor=none;strokeColor=#000000;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="440" y="16" width="1090" height="916" as="geometry" />
+        </mxCell>
+        <mxCell id="c-browser" value="&lt;b&gt;Browser / Cliente&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;HTTPS + WSS (:8443)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="16" y="436" width="112" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c-revproxy" value="&lt;b&gt;reverse-proxy&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;Nginx · TLS 1.2/1.3 · S2&lt;/span&gt;" style="shape=module;jettyWidth=18;jettyHeight=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="186" y="432" width="184" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c-webssr" value="&lt;b&gt;web-ssr&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;Next.js 16 (:3000)&lt;/span&gt;" style="shape=module;jettyWidth=18;jettyHeight=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="476" y="200" width="174" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c-gateway" value="&lt;b&gt;gateway&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;Nginx interno (:80/:8081)&lt;/span&gt;" style="shape=module;jettyWidth=18;jettyHeight=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="476" y="436" width="174" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c-pixelsui" value="&lt;b&gt;pixels-ui&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;React SPA (:80)&lt;/span&gt;" style="shape=module;jettyWidth=18;jettyHeight=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="476" y="650" width="174" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c-auth" value="&lt;b&gt;auth-api&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;Go (:8001)&lt;/span&gt;" style="shape=module;jettyWidth=18;jettyHeight=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="46" width="176" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c-pizarra" value="&lt;b&gt;pizarra-api [PEP]&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;Python / FastAPI (:8000)&lt;/span&gt;" style="shape=module;jettyWidth=18;jettyHeight=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=10;fillColor=#FEE2E2;strokeColor=#D62828;strokeWidth=1.8;fontSize=10.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="176" width="176" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c-collab" value="&lt;b&gt;collaboration-api [PDP]&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;Python / FastAPI (:8000)&lt;/span&gt;" style="shape=module;jettyWidth=18;jettyHeight=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=10;fillColor=#FFF5F5;strokeColor=#D62828;strokeWidth=1.6;fontSize=10.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="326" width="176" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c-chat" value="&lt;b&gt;chat-api [PEP]&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;Java 21 / Spring (:8090)&lt;/span&gt;" style="shape=module;jettyWidth=18;jettyHeight=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=10;fillColor=#FEE2E2;strokeColor=#D62828;strokeWidth=1.8;fontSize=10.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="476" width="176" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c-pixels" value="&lt;b&gt;pixels-api&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;Rust / Axum (:8000)&lt;/span&gt;" style="shape=module;jettyWidth=18;jettyHeight=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="624" width="176" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c-notif" value="&lt;b&gt;notification-api&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;C# / .NET 8 (:8080)&lt;/span&gt;" style="shape=module;jettyWidth=18;jettyHeight=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="736" width="176" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c-worker" value="&lt;b&gt;message-worker&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;.NET 8 (fuera de app)&lt;/span&gt;" style="shape=module;jettyWidth=18;jettyHeight=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="836" width="176" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c-rabbit" value="&lt;b&gt;rabbitmq&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;AMQP :5672 + DLQ&lt;/span&gt;" style="shape=process;html=1;whiteSpace=wrap;backgroundOutline=1;size=0.1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="836" width="176" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="db-user" value="&lt;b&gt;user-db&lt;/b&gt;&lt;br/&gt;PostgreSQL" style="shape=cylinder3;html=1;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=11;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="38" width="126" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="db-canvas" value="&lt;b&gt;canvas-db&lt;/b&gt;&lt;br/&gt;PostgreSQL" style="shape=cylinder3;html=1;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=11;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="170" width="126" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="db-board" value="&lt;b&gt;board-db&lt;/b&gt;&lt;br/&gt;PostgreSQL" style="shape=cylinder3;html=1;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=11;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="320" width="126" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="db-mongo" value="&lt;b&gt;pixels-nosqldb&lt;/b&gt;&lt;br/&gt;MongoDB 7&lt;br/&gt;&lt;span style='font-size:8.5px;'&gt;(chat + pixels)&lt;/span&gt;" style="shape=cylinder3;html=1;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=11;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="536" width="126" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="db-notif" value="&lt;b&gt;notification-db&lt;/b&gt;&lt;br/&gt;PostgreSQL" style="shape=cylinder3;html=1;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=11;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="728" width="126" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-piz-pep" value="&lt;b&gt;«Fault Tolerance · R4» PEP Pizarra&lt;/b&gt;&lt;br/&gt;Circuit Breaker (3 fallos → OPEN 5s) + Bulkhead(16)&lt;br/&gt;Timeout 0.8s · Stale-While-Error RO 30s (0 falsos 4403)&lt;br/&gt;GET /internal/canvas/circuit-breaker" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#FFF5F5;strokeColor=#D62828;fontColor=#991B1B;fontSize=9.2;align=center;verticalAlign=middle;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="686" y="126" width="290" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-chat-pep" value="&lt;b&gt;«Fault Tolerance · R4» PEP Chat&lt;/b&gt;&lt;br/&gt;Circuit Breaker (3 fallos → OPEN 5s) + Semaphore(16)&lt;br/&gt;Timeout 800ms · Stale RO (chat:read/connect) · 503 send&lt;br/&gt;GET /internal/chat/circuit-breaker" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#FFF5F5;strokeColor=#D62828;fontColor=#991B1B;fontSize=9.2;align=center;verticalAlign=middle;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="686" y="522" width="290" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-cc-legend" value="&lt;b&gt;Leyenda — Vista C&amp;amp;C (Prototipo 4 · Escenario R4)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;'&gt;• &lt;b&gt;Negro:&lt;/b&gt; Línea base final P3 (17 contenedores: reverse-proxy en edge + gateway en app).&lt;br/&gt;• &lt;b style='color:#D62828;'&gt;Rojo (#D62828) · R4 Resiliencia PEP ↔ PDP:&lt;/b&gt;&lt;br/&gt;  1. &lt;b&gt;Circuit Breaker&lt;/b&gt; (CLOSED → OPEN → HALF_OPEN → CLOSED).&lt;br/&gt;  2. &lt;b&gt;Bulkhead&lt;/b&gt; (máx. 16 llamadas en vuelo) + &lt;b&gt;Timeout 0.8 s&lt;/b&gt;.&lt;br/&gt;  3. &lt;b&gt;Graceful Degradation&lt;/b&gt; (Stale-While-Error 30 s solo-lectura;&lt;br/&gt;     bloquea mutaciones con 503 / pdp_degraded; 0 falsos cierres 4403 WS).&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="16" y="24" width="400" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cli-rp" value="HTTPS/WSS :8443" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="128" y="470" as="sourcePoint" />
+            <mxPoint x="186" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-rp-web" value="HTTP :3000" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="448" as="sourcePoint" />
+            <mxPoint x="476" y="234" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="416" y="448" />
+              <mxPoint x="416" y="234" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-rp-gw" value="HTTP/WS :80" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="470" as="sourcePoint" />
+            <mxPoint x="476" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-rp-pxui" value="HTTP :80 (/pixels/)" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="492" as="sourcePoint" />
+            <mxPoint x="476" y="684" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="416" y="492" />
+              <mxPoint x="416" y="684" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-web-gw" value="BFF :8081" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="563" y="268" as="sourcePoint" />
+            <mxPoint x="563" y="436" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gw-auth" value="REST" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="448" as="sourcePoint" />
+            <mxPoint x="1020" y="78" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="668" y="448" />
+              <mxPoint x="668" y="78" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gw-piz" value="REST + WS" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="456" as="sourcePoint" />
+            <mxPoint x="1020" y="218" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="674" y="456" />
+              <mxPoint x="674" y="218" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gw-col" value="REST" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="464" as="sourcePoint" />
+            <mxPoint x="1020" y="360" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="680" y="464" />
+              <mxPoint x="680" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gw-chat" value="REST + WS" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="476" as="sourcePoint" />
+            <mxPoint x="1020" y="502" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="680" y="476" />
+              <mxPoint x="680" y="502" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gw-px" value="REST + WS" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="486" as="sourcePoint" />
+            <mxPoint x="1020" y="656" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="674" y="486" />
+              <mxPoint x="674" y="656" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gw-ntf" value="REST" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="494" as="sourcePoint" />
+            <mxPoint x="1020" y="768" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="668" y="494" />
+              <mxPoint x="668" y="768" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-r4-link-piz" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#D62828;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="976" y="175" as="sourcePoint" />
+            <mxPoint x="1020" y="195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-r4-link-chat" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#D62828;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="976" y="548" as="sourcePoint" />
+            <mxPoint x="1020" y="524" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-r4-piz-pdp" value="GET /internal/boards/{id}/access (CB · 0.8s)" style="endArrow=classic;html=1;strokeColor=#D62828;strokeWidth=2.1;fontSize=9;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1108" y="244" as="sourcePoint" />
+            <mxPoint x="1108" y="326" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-r4-chat-pdp" value="GET /internal/boards/{id}/access (CB · 800ms)" style="endArrow=classic;html=1;strokeColor=#D62828;strokeWidth=2.1;fontSize=9;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1108" y="476" as="sourcePoint" />
+            <mxPoint x="1108" y="394" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-db-u" value="SQL :5432" style="endArrow=classic;html=1;dashed=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1196" y="78" as="sourcePoint" />
+            <mxPoint x="1360" y="78" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-db-c" value="SQL :5432" style="endArrow=classic;html=1;dashed=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1196" y="210" as="sourcePoint" />
+            <mxPoint x="1360" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-db-b" value="SQL :5432" style="endArrow=classic;html=1;dashed=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1196" y="360" as="sourcePoint" />
+            <mxPoint x="1360" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-db-mc" value="Mongo (chat)" style="endArrow=classic;html=1;dashed=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1196" y="510" as="sourcePoint" />
+            <mxPoint x="1360" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-db-mp" value="Mongo (pixels)" style="endArrow=classic;html=1;dashed=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1196" y="656" as="sourcePoint" />
+            <mxPoint x="1360" y="596" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-db-n" value="SQL :5432" style="endArrow=classic;html=1;dashed=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1196" y="768" as="sourcePoint" />
+            <mxPoint x="1360" y="768" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-mq-pub" value="AMQP pub" style="endArrow=classic;html=1;dashed=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1108" y="800" as="sourcePoint" />
+            <mxPoint x="1108" y="836" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-mq-sub" value="AMQP consume" style="endArrow=classic;html=1;dashed=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1020" y="868" as="sourcePoint" />
+            <mxPoint x="866" y="868" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-wk-db" value="SQL :5432" style="endArrow=classic;html=1;dashed=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="778" y="900" as="sourcePoint" />
+            <mxPoint x="1423" y="806" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="778" y="918" />
+              <mxPoint x="1423" y="918" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -65,7 +65,9 @@ class ChatErrorHandler {
 
     @ExceptionHandler(edu.collaboard.chat.service.CollaborationClient.CollaborationUnavailableException.class)
     ResponseEntity<Map<String, String>> collaborationUnavailable(RuntimeException error) {
-        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("detail", "Colaboración no responde"));
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .header("Retry-After", "5")
+                .body(Map.of("detail", "Colaboración no responde"));
     }
 
     @ExceptionHandler(ChatService.InvalidChatRequestException.class)

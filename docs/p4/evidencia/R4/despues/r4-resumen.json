@@ -1,0 +1,188 @@
+{
+  "scenario": "R4",
+  "title": "Circuit Breaker + Bulkhead + Timeout + Graceful Degradation (PEP <-> PDP)",
+  "generated_at": "2026-12-03T03:29:58.487182+00:00",
+  "passed": 10,
+  "failed": 0,
+  "total": 10,
+  "all_passed": true,
+  "mode": "inprocess",
+  "target_root": "C:\\Users\\david\\Documents\\UN\\2026-02\\ArquiSoft\\Proyecto\\Entrega 4\\CollaBoard-p4-r4",
+  "static_config": {
+    "all_ok": true,
+    "pizarra_timeout_seconds": 0.8,
+    "chat_timeout_ms": 800,
+    "pizarra_circuit_breaker": true,
+    "pizarra_bulkhead": true,
+    "pizarra_stale_while_error": true,
+    "chat_circuit_breaker": true,
+    "chat_bulkhead": true,
+    "chat_stale_while_error": true,
+    "chat_telemetry_endpoint": true,
+    "compose_cb_env": true
+  },
+  "latency": {
+    "probe_latencies_ms": [
+      394.871,
+      396.942,
+      384.43
+    ],
+    "burst_count": 20,
+    "pep_decision_p50_ms": 0.009,
+    "pep_decision_p95_ms": 0.018,
+    "pep_decision_total_ms": 0.232,
+    "burst_p50_ms": 31.325,
+    "burst_p95_ms": 43.355,
+    "burst_mean_ms": 33.143,
+    "burst_total_ms": 662.85,
+    "pdp_calls_during_probes": 3,
+    "pdp_calls_during_20_pep_decisions": 0,
+    "pdp_calls_during_20_req_burst": 0
+  },
+  "checks": [
+    {
+      "code": "R4-01",
+      "ok": true,
+      "title": "Configuración de resiliencia PEP->PDP en Pizarra, Chat y Compose",
+      "detail": "pizarra_timeout=0.8s, chat_timeout=800ms, pizarra_cb=True, chat_cb=True, bulkhead=True",
+      "metrics": {
+        "all_ok": true,
+        "pizarra_timeout_seconds": 0.8,
+        "chat_timeout_ms": 800,
+        "pizarra_circuit_breaker": true,
+        "pizarra_bulkhead": true,
+        "pizarra_stale_while_error": true,
+        "chat_circuit_breaker": true,
+        "chat_bulkhead": true,
+        "chat_stale_while_error": true,
+        "chat_telemetry_endpoint": true,
+        "compose_cb_env": true
+      }
+    },
+    {
+      "code": "R4-02",
+      "ok": true,
+      "title": "Endpoint interno de telemetría /internal/canvas/circuit-breaker con X-Service-Token",
+      "detail": "sin_token=401, con_token=200, body_keys=['service', 'target', 'state', 'consecutive_failures', 'failure_threshold', 'recovery_timeout_seconds', 'http_timeout_seconds', 'stale_readonly_ttl_seconds', 'retry_after_seconds', 'transitions', 'total_successes', 'total_failures', 'fast_fails', 'bulkhead_in_flight', 'bulkhead_max_concurrency', 'bulkhead_rejections', 'stale_readonly_fallbacks', 'fail_closed_rejections', 'cache']",
+      "metrics": {
+        "unauthenticated_status": 401,
+        "authenticated_status": 200
+      }
+    },
+    {
+      "code": "R4-03",
+      "ok": true,
+      "title": "Respuestas 403/404 de negocio NO disparan el Circuit Breaker",
+      "detail": "state=CLOSED, consecutive_failures=0",
+      "metrics": {
+        "service": "pizarra-api",
+        "target": "collaboration-api",
+        "state": "CLOSED",
+        "consecutive_failures": 0,
+        "failure_threshold": 3,
+        "recovery_timeout_seconds": 1.8,
+        "http_timeout_seconds": 0.25,
+        "stale_readonly_ttl_seconds": 20.0,
+        "retry_after_seconds": 0.0,
+        "transitions": 0,
+        "total_successes": 6,
+        "total_failures": 0,
+        "fast_fails": 0,
+        "bulkhead_in_flight": 0,
+        "bulkhead_max_concurrency": 3,
+        "bulkhead_rejections": 0,
+        "stale_readonly_fallbacks": 0,
+        "fail_closed_rejections": 0
+      }
+    },
+    {
+      "code": "R4-04",
+      "ok": true,
+      "title": "Apertura CLOSED -> OPEN tras 3 fallos y 0 llamadas de red durante la ráfaga",
+      "detail": "state=OPEN, llamadas_al_PDP_en_rafaga_de_20=0/20",
+      "metrics": {
+        "circuit_state": "OPEN",
+        "pdp_calls_during_20_burst": 0
+      }
+    },
+    {
+      "code": "R4-05",
+      "ok": true,
+      "title": "Latencia Fail-Fast en estado OPEN (PEP p95 < 2 ms vs bloqueo por timeout)",
+      "detail": "pep_p95=0.018 ms (total_20=0.232 ms), http_e2e_p95=43.355 ms (total_20=662.85 ms)",
+      "metrics": {
+        "probe_latencies_ms": [
+          394.871,
+          396.942,
+          384.43
+        ],
+        "burst_count": 20,
+        "pep_decision_p50_ms": 0.009,
+        "pep_decision_p95_ms": 0.018,
+        "pep_decision_total_ms": 0.232,
+        "burst_p50_ms": 31.325,
+        "burst_p95_ms": 43.355,
+        "burst_mean_ms": 33.143,
+        "burst_total_ms": 662.85,
+        "pdp_calls_during_probes": 3,
+        "pdp_calls_during_20_pep_decisions": 0,
+        "pdp_calls_during_20_req_burst": 0
+      }
+    },
+    {
+      "code": "R4-06",
+      "ok": true,
+      "title": "WebSockets colaborativos sobreviven caída temporal del PDP (0 falsos 4403)",
+      "detail": "ana_close=None, beto_close=None, beto_ops_response=pdp_degraded",
+      "metrics": {
+        "ana_ws_close_code": null,
+        "beto_ws_close_code": null,
+        "beto_ops_error_code": "pdp_degraded"
+      }
+    },
+    {
+      "code": "R4-07",
+      "ok": true,
+      "title": "Lectura REST degradada Stale-While-Error (200 OK + X-Authz-Degraded: true)",
+      "detail": "respuestas_200=20/20, cabeceras_degraded=20/20",
+      "metrics": {
+        "ok_200_count": 20,
+        "degraded_header_count": 20
+      }
+    },
+    {
+      "code": "R4-08",
+      "ok": true,
+      "title": "Mutaciones y sujetos no cacheados fallan cerrado (503 / pdp_degraded / WS 1011)",
+      "detail": "post_version=503, unknown_get=503, ws_ops=pdp_degraded, unknown_ws_close=1011",
+      "metrics": {
+        "mutation_http_status": 503,
+        "unverified_user_http_status": 503,
+        "ws_mutation_error_code": "pdp_degraded",
+        "unverified_ws_close_code": 1011
+      }
+    },
+    {
+      "code": "R4-09",
+      "ok": true,
+      "title": "Bulkhead limita llamadas simultáneas en vuelo hacia el PDP (<= max_concurrency)",
+      "detail": "pico_en_vuelo=3 (límite=3), rechazadas_por_bulkhead=7/10",
+      "metrics": {
+        "peak_concurrent_in_flight": 3,
+        "configured_max_concurrency": 3,
+        "bulkhead_rejections": 7
+      }
+    },
+    {
+      "code": "R4-10",
+      "ok": true,
+      "title": "Autorrecuperación OPEN -> HALF_OPEN -> CLOSED y restauración de edición en vivo",
+      "detail": "final_state=CLOSED, transitions=3, ws_editor_restored_ack=True",
+      "metrics": {
+        "final_state": "CLOSED",
+        "transitions": 3,
+        "ws_editor_restored_ack": true
+      }
+    }
+  ]
+}

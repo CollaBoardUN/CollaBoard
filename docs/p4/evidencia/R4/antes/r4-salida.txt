@@ -1,0 +1,14 @@
+=== Escenario R4 · Resiliencia PEP <-> PDP (inprocess) ===
+Repositorio evaluado: C:\Users\david\Documents\UN\2026-02\ArquiSoft\Proyecto\Entrega 4\Main entrega 3\CollaBoard-correciones-proxy-y-edge
+FAIL [R4-01] Configuración de resiliencia PEP->PDP en Pizarra, Chat y Compose — pizarra_timeout=5.0s, chat_timeout=4000ms, pizarra_cb=False, chat_cb=False, bulkhead=False
+FAIL [R4-02] Endpoint interno de telemetría /internal/canvas/circuit-breaker con X-Service-Token — sin_token=404, con_token=404, body_keys=[]
+FAIL [R4-03] Respuestas 403/404 de negocio NO disparan el Circuit Breaker — state=NONE, consecutive_failures=N/A
+FAIL [R4-04] Apertura CLOSED -> OPEN tras 3 fallos y 0 llamadas de red durante la ráfaga — state=NONE, llamadas_al_PDP_en_rafaga_de_20=21/20
+FAIL [R4-05] Latencia Fail-Fast en estado OPEN (PEP p95 < 2 ms vs bloqueo por timeout) — pep_p95=370.338 ms (total_20=7252.629 ms), http_e2e_p95=397.893 ms (total_20=7665.81 ms)
+FAIL [R4-06] WebSockets colaborativos sobreviven caída temporal del PDP (0 falsos 4403) — ana_close=4403, beto_close=4403, beto_ops_response=None
+FAIL [R4-07] Lectura REST degradada Stale-While-Error (200 OK + X-Authz-Degraded: true) — respuestas_200=0/20, cabeceras_degraded=0/20
+FAIL [R4-08] Mutaciones y sujetos no cacheados fallan cerrado (503 / pdp_degraded / WS 1011) — post_version=404, unknown_get=404, ws_ops=None, unknown_ws_close=4403
+FAIL [R4-09] Bulkhead limita llamadas simultáneas en vuelo hacia el PDP (<= max_concurrency) — pico_en_vuelo=10 (límite=3), rechazadas_por_bulkhead=0/10
+FAIL [R4-10] Autorrecuperación OPEN -> HALF_OPEN -> CLOSED y restauración de edición en vivo — final_state=NONE, transitions=0, ws_editor_restored_ack=False
+
+Resultado R4: 0/10 comprobaciones OK.

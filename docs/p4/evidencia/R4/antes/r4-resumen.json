@@ -1,0 +1,171 @@
+{
+  "scenario": "R4",
+  "title": "Circuit Breaker + Bulkhead + Timeout + Graceful Degradation (PEP <-> PDP)",
+  "generated_at": "2026-12-03T03:29:37.325100+00:00",
+  "passed": 0,
+  "failed": 10,
+  "total": 10,
+  "all_passed": false,
+  "mode": "inprocess",
+  "target_root": "C:\\Users\\david\\Documents\\UN\\2026-02\\ArquiSoft\\Proyecto\\Entrega 4\\Main entrega 3\\CollaBoard-correciones-proxy-y-edge",
+  "static_config": {
+    "all_ok": false,
+    "pizarra_timeout_seconds": 5.0,
+    "chat_timeout_ms": 4000,
+    "pizarra_circuit_breaker": false,
+    "pizarra_bulkhead": false,
+    "pizarra_stale_while_error": false,
+    "chat_circuit_breaker": false,
+    "chat_bulkhead": false,
+    "chat_stale_while_error": false,
+    "chat_telemetry_endpoint": false,
+    "compose_cb_env": false
+  },
+  "latency": {
+    "probe_latencies_ms": [
+      382.824,
+      382.836,
+      380.421
+    ],
+    "burst_count": 20,
+    "pep_decision_p50_ms": 363.859,
+    "pep_decision_p95_ms": 370.338,
+    "pep_decision_total_ms": 7252.629,
+    "burst_p50_ms": 382.404,
+    "burst_p95_ms": 397.893,
+    "burst_mean_ms": 383.291,
+    "burst_total_ms": 7665.81,
+    "pdp_calls_during_probes": 3,
+    "pdp_calls_during_20_pep_decisions": 20,
+    "pdp_calls_during_20_req_burst": 21
+  },
+  "checks": [
+    {
+      "code": "R4-01",
+      "ok": false,
+      "title": "Configuración de resiliencia PEP->PDP en Pizarra, Chat y Compose",
+      "detail": "pizarra_timeout=5.0s, chat_timeout=4000ms, pizarra_cb=False, chat_cb=False, bulkhead=False",
+      "metrics": {
+        "all_ok": false,
+        "pizarra_timeout_seconds": 5.0,
+        "chat_timeout_ms": 4000,
+        "pizarra_circuit_breaker": false,
+        "pizarra_bulkhead": false,
+        "pizarra_stale_while_error": false,
+        "chat_circuit_breaker": false,
+        "chat_bulkhead": false,
+        "chat_stale_while_error": false,
+        "chat_telemetry_endpoint": false,
+        "compose_cb_env": false
+      }
+    },
+    {
+      "code": "R4-02",
+      "ok": false,
+      "title": "Endpoint interno de telemetría /internal/canvas/circuit-breaker con X-Service-Token",
+      "detail": "sin_token=404, con_token=404, body_keys=[]",
+      "metrics": {
+        "unauthenticated_status": 404,
+        "authenticated_status": 404
+      }
+    },
+    {
+      "code": "R4-03",
+      "ok": false,
+      "title": "Respuestas 403/404 de negocio NO disparan el Circuit Breaker",
+      "detail": "state=NONE, consecutive_failures=N/A",
+      "metrics": {
+        "state": "NONE"
+      }
+    },
+    {
+      "code": "R4-04",
+      "ok": false,
+      "title": "Apertura CLOSED -> OPEN tras 3 fallos y 0 llamadas de red durante la ráfaga",
+      "detail": "state=NONE, llamadas_al_PDP_en_rafaga_de_20=21/20",
+      "metrics": {
+        "circuit_state": "NONE",
+        "pdp_calls_during_20_burst": 21
+      }
+    },
+    {
+      "code": "R4-05",
+      "ok": false,
+      "title": "Latencia Fail-Fast en estado OPEN (PEP p95 < 2 ms vs bloqueo por timeout)",
+      "detail": "pep_p95=370.338 ms (total_20=7252.629 ms), http_e2e_p95=397.893 ms (total_20=7665.81 ms)",
+      "metrics": {
+        "probe_latencies_ms": [
+          382.824,
+          382.836,
+          380.421
+        ],
+        "burst_count": 20,
+        "pep_decision_p50_ms": 363.859,
+        "pep_decision_p95_ms": 370.338,
+        "pep_decision_total_ms": 7252.629,
+        "burst_p50_ms": 382.404,
+        "burst_p95_ms": 397.893,
+        "burst_mean_ms": 383.291,
+        "burst_total_ms": 7665.81,
+        "pdp_calls_during_probes": 3,
+        "pdp_calls_during_20_pep_decisions": 20,
+        "pdp_calls_during_20_req_burst": 21
+      }
+    },
+    {
+      "code": "R4-06",
+      "ok": false,
+      "title": "WebSockets colaborativos sobreviven caída temporal del PDP (0 falsos 4403)",
+      "detail": "ana_close=4403, beto_close=4403, beto_ops_response=None",
+      "metrics": {
+        "ana_ws_close_code": 4403,
+        "beto_ws_close_code": 4403,
+        "beto_ops_error_code": null
+      }
+    },
+    {
+      "code": "R4-07",
+      "ok": false,
+      "title": "Lectura REST degradada Stale-While-Error (200 OK + X-Authz-Degraded: true)",
+      "detail": "respuestas_200=0/20, cabeceras_degraded=0/20",
+      "metrics": {
+        "ok_200_count": 0,
+        "degraded_header_count": 0
+      }
+    },
+    {
+      "code": "R4-08",
+      "ok": false,
+      "title": "Mutaciones y sujetos no cacheados fallan cerrado (503 / pdp_degraded / WS 1011)",
+      "detail": "post_version=404, unknown_get=404, ws_ops=None, unknown_ws_close=4403",
+      "metrics": {
+        "mutation_http_status": 404,
+        "unverified_user_http_status": 404,
+        "ws_mutation_error_code": null,
+        "unverified_ws_close_code": 4403
+      }
+    },
+    {
+      "code": "R4-09",
+      "ok": false,
+      "title": "Bulkhead limita llamadas simultáneas en vuelo hacia el PDP (<= max_concurrency)",
+      "detail": "pico_en_vuelo=10 (límite=3), rechazadas_por_bulkhead=0/10",
+      "metrics": {
+        "peak_concurrent_in_flight": 10,
+        "configured_max_concurrency": 3,
+        "bulkhead_rejections": 0
+      }
+    },
+    {
+      "code": "R4-10",
+      "ok": false,
+      "title": "Autorrecuperación OPEN -> HALF_OPEN -> CLOSED y restauración de edición en vivo",
+      "detail": "final_state=NONE, transitions=0, ws_editor_restored_ack=False",
+      "metrics": {
+        "final_state": "NONE",
+        "transitions": 0,
+        "ws_editor_restored_ack": false
+      }
+    }
+  ]
+}

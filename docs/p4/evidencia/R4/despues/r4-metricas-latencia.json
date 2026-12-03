@@ -1,0 +1,18 @@
+{
+  "probe_latencies_ms": [
+    394.871,
+    396.942,
+    384.43
+  ],
+  "burst_count": 20,
+  "pep_decision_p50_ms": 0.009,
+  "pep_decision_p95_ms": 0.018,
+  "pep_decision_total_ms": 0.232,
+  "burst_p50_ms": 31.325,
+  "burst_p95_ms": 43.355,
+  "burst_mean_ms": 33.143,
+  "burst_total_ms": 662.85,
+  "pdp_calls_during_probes": 3,
+  "pdp_calls_during_20_pep_decisions": 0,
+  "pdp_calls_during_20_req_burst": 0
+}

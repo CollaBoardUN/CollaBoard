@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="secuencia-r4-cb" name="Secuencia R4 — Circuit Breaker, Bulkhead y Degradación PEP-PDP">
+    <mxGraphModel dx="1420" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s-title" value="&lt;b&gt;Secuencia R4 — Circuit Breaker, Bulkhead y Degradación Elegante (PEP pizarra-api / chat-api ↔ PDP collaboration-api)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#D62828;strokeWidth=1.8;fontSize=12.5;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="24" y="16" width="1352" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p-cli" value="&lt;b&gt;Cliente Web / WS&lt;/b&gt;&lt;br/&gt;Ana (owner) · Beto (editor)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.7;fontSize=9.8;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="68" width="200" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="life-p-cli" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130.0" y="120" as="sourcePoint" />
+            <mxPoint x="130.0" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p-gw" value="&lt;b&gt;reverse-proxy → gateway&lt;/b&gt;&lt;br/&gt;TLS :8443 → app :80" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.7;fontSize=9.8;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="256" y="68" width="200" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="life-p-gw" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356.0" y="120" as="sourcePoint" />
+            <mxPoint x="356.0" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p-ws" value="&lt;b&gt;pizarra-api / chat-api&lt;/b&gt;&lt;br/&gt;Routers REST + Sala WS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#D62828;strokeWidth=1.7;fontSize=9.8;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="482" y="68" width="200" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="life-p-ws" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#D62828;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="582.0" y="120" as="sourcePoint" />
+            <mxPoint x="582.0" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p-pep" value="&lt;b&gt;PEP Resilience (R4)&lt;/b&gt;&lt;br/&gt;Cache 2s · CB(3/5s) · Bulkhead(16)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#D62828;strokeWidth=1.7;fontSize=9.8;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="708" y="68" width="200" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="life-p-pep" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#D62828;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="808.0" y="120" as="sourcePoint" />
+            <mxPoint x="808.0" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p-pdp" value="&lt;b&gt;collaboration-api (PDP)&lt;/b&gt;&lt;br/&gt;/internal/boards/{id}/access" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#D62828;strokeWidth=1.7;fontSize=9.8;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="934" y="68" width="200" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="life-p-pdp" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#D62828;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1034.0" y="120" as="sourcePoint" />
+            <mxPoint x="1034.0" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p-db" value="&lt;b&gt;canvas-db / MongoDB&lt;/b&gt;&lt;br/&gt;Estado local del dominio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.7;fontSize=9.8;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="68" width="200" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="life-p-db" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260.0" y="120" as="sourcePoint" />
+            <mxPoint x="1260.0" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b-f1" value="&lt;b&gt;Fase 1 · Circuito CLOSED (PDP saludable):&lt;/b&gt; siembra caché fresca (TTL 2 s) + ventana Stale-While-Error (30 s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#D62828;strokeWidth=1.5;fontSize=9.5;fontColor=#991B1B;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="136" width="1328" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="1. WS connect + ops (rectángulo seq=1)" style="endArrow=classic;html=1;strokeColor=#1E293B;strokeWidth=1.5;fontSize=9.2;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130.0" y="184" as="sourcePoint" />
+            <mxPoint x="582.0" y="184" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. fetch_access_decision(action='canvas:edit')" style="endArrow=classic;html=1;strokeColor=#1E293B;strokeWidth=1.5;fontSize=9.2;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="582.0" y="222" as="sourcePoint" />
+            <mxPoint x="808.0" y="222" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="3. GET /internal/boards/{id}/access (timeout=0.8s)" style="endArrow=classic;html=1;strokeColor=#1E293B;strokeWidth=1.5;fontSize=9.2;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="808.0" y="260" as="sourcePoint" />
+            <mxPoint x="1034.0" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="4. 200 OK {role:'editor', perms:[...]} → guarda expires=2s, stale=30s" style="endArrow=classic;html=1;strokeColor=#1E293B;strokeWidth=1.5;fontSize=9.2;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1034.0" y="298" as="sourcePoint" />
+            <mxPoint x="808.0" y="298" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="5. ack {ref:1, seq:1} (sesión WS activa en sala)" style="endArrow=classic;html=1;strokeColor=#1E293B;strokeWidth=1.5;fontSize=9.2;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="582.0" y="336" as="sourcePoint" />
+            <mxPoint x="130.0" y="336" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b-f2" value="&lt;b&gt;Fase 2 · Caída o bloqueo del PDP (503 / Timeout &amp;gt; 0.8 s):&lt;/b&gt; tras 3 fallos consecutivos el Circuit Breaker abre (CLOSED → OPEN)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#D62828;strokeWidth=1.5;fontSize=9.5;fontColor=#991B1B;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="358" width="1328" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" value="6. Vence TTL fresco (2 s) → 3 sondas fallidas (503 / timeout 0.8 s)" style="endArrow=classic;html=1;strokeColor=#D62828;strokeWidth=1.7;fontSize=9.2;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="808.0" y="408" as="sourcePoint" />
+            <mxPoint x="1034.0" y="408" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="7. consecutive_failures == 3 → Transición CLOSED → OPEN (cooldown 5 s)" style="endArrow=classic;html=1;strokeColor=#D62828;strokeWidth=1.7;fontSize=9.2;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1034.0" y="446" as="sourcePoint" />
+            <mxPoint x="808.0" y="446" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b-f3" value="&lt;b&gt;Fase 3 · Circuito OPEN (0 llamadas de red al PDP · Fail-Fast &amp;lt; 0.05 ms):&lt;/b&gt; lectura degradada viva + escritura bloqueada Fail-Closed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#D62828;strokeWidth=1.5;fontSize=9.5;fontColor=#991B1B;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="470" width="1328" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" value="8. GET /boards/{id}/state (o ping/cursor/resync en WS activo)" style="endArrow=classic;html=1;strokeColor=#1E293B;strokeWidth=1.5;fontSize=9.2;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130.0" y="518" as="sourcePoint" />
+            <mxPoint x="582.0" y="518" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="9. allow_request() == False → Stale-While-Error (0 llamadas al PDP)" style="endArrow=classic;html=1;strokeColor=#D62828;strokeWidth=1.7;fontSize=9.2;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="582.0" y="556" as="sourcePoint" />
+            <mxPoint x="808.0" y="556" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="10. Lee estado local en CanvasDB / Mongo" style="endArrow=classic;html=1;strokeColor=#1E293B;strokeWidth=1.5;fontSize=9.2;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="582.0" y="594" as="sourcePoint" />
+            <mxPoint x="1260.0" y="594" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="11. 200 OK + X-Authz-Degraded: true (WS sigue abierto: 0 falsos 4403)" style="endArrow=classic;html=1;strokeColor=#D62828;strokeWidth=1.7;fontSize=9.2;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="582.0" y="632" as="sourcePoint" />
+            <mxPoint x="130.0" y="632" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" value="12. Intento de escritura: WS ops / POST /versions / POST /messages" style="endArrow=classic;html=1;strokeColor=#1E293B;strokeWidth=1.5;fontSize=9.2;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130.0" y="674" as="sourcePoint" />
+            <mxPoint x="582.0" y="674" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" value="13. Acción mutante denegada en modo degradado (Fail-Closed)" style="endArrow=classic;html=1;strokeColor=#D62828;strokeWidth=1.7;fontSize=9.2;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="808.0" y="712" as="sourcePoint" />
+            <mxPoint x="582.0" y="712" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" value="14. Rechazo seguro: WS error 'pdp_degraded' / HTTP 503 (Retry-After: 5)" style="endArrow=classic;html=1;strokeColor=#D62828;strokeWidth=1.7;fontSize=9.2;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="582.0" y="750" as="sourcePoint" />
+            <mxPoint x="130.0" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b-f4" value="&lt;b&gt;Fase 4 · Autorrecuperación (OPEN → HALF_OPEN → CLOSED tras 5 s):&lt;/b&gt; sonda única restaura rol editor sin reconectar WS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#D62828;strokeWidth=1.5;fontSize=9.5;fontColor=#991B1B;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="776" width="1328" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="m15" value="15. Vence cooldown (5 s) + Beto envía ops (ref=3)" style="endArrow=classic;html=1;strokeColor=#1E293B;strokeWidth=1.5;fontSize=9.2;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130.0" y="824" as="sourcePoint" />
+            <mxPoint x="582.0" y="824" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16" value="16. Sonda única HALF_OPEN → GET /internal/boards/{id}/access" style="endArrow=classic;html=1;strokeColor=#D62828;strokeWidth=1.7;fontSize=9.2;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="808.0" y="862" as="sourcePoint" />
+            <mxPoint x="1034.0" y="862" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m17" value="17. 200 OK {role:'editor'} → Transición HALF_OPEN → CLOSED" style="endArrow=classic;html=1;strokeColor=#D62828;strokeWidth=1.7;fontSize=9.2;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1034.0" y="900" as="sourcePoint" />
+            <mxPoint x="808.0" y="900" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m18" value="18. room.set_role(editor) + ack {ref:3, seq:2} en el mismo WebSocket" style="endArrow=classic;html=1;strokeColor=#1E293B;strokeWidth=1.5;fontSize=9.2;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="582.0" y="936" as="sourcePoint" />
+            <mxPoint x="130.0" y="936" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

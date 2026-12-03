@@ -1,0 +1,14 @@
+=== Escenario R4 · Resiliencia PEP <-> PDP (inprocess) ===
+Repositorio evaluado: C:\Users\david\Documents\UN\2026-02\ArquiSoft\Proyecto\Entrega 4\CollaBoard-p4-r4
+OK   [R4-01] Configuración de resiliencia PEP->PDP en Pizarra, Chat y Compose — pizarra_timeout=0.8s, chat_timeout=800ms, pizarra_cb=True, chat_cb=True, bulkhead=True
+OK   [R4-02] Endpoint interno de telemetría /internal/canvas/circuit-breaker con X-Service-Token — sin_token=401, con_token=200, body_keys=['service', 'target', 'state', 'consecutive_failures', 'failure_threshold', 'recovery_timeout_seconds', 'http_timeout_seconds', 'stale_readonly_ttl_seconds', 'retry_after_seconds', 'transitions', 'total_successes', 'total_failures', 'fast_fails', 'bulkhead_in_flight', 'bulkhead_max_concurrency', 'bulkhead_rejections', 'stale_readonly_fallbacks', 'fail_closed_rejections', 'cache']
+OK   [R4-03] Respuestas 403/404 de negocio NO disparan el Circuit Breaker — state=CLOSED, consecutive_failures=0
+OK   [R4-04] Apertura CLOSED -> OPEN tras 3 fallos y 0 llamadas de red durante la ráfaga — state=OPEN, llamadas_al_PDP_en_rafaga_de_20=0/20
+OK   [R4-05] Latencia Fail-Fast en estado OPEN (PEP p95 < 2 ms vs bloqueo por timeout) — pep_p95=0.018 ms (total_20=0.232 ms), http_e2e_p95=43.355 ms (total_20=662.85 ms)
+OK   [R4-06] WebSockets colaborativos sobreviven caída temporal del PDP (0 falsos 4403) — ana_close=None, beto_close=None, beto_ops_response=pdp_degraded
+OK   [R4-07] Lectura REST degradada Stale-While-Error (200 OK + X-Authz-Degraded: true) — respuestas_200=20/20, cabeceras_degraded=20/20
+OK   [R4-08] Mutaciones y sujetos no cacheados fallan cerrado (503 / pdp_degraded / WS 1011) — post_version=503, unknown_get=503, ws_ops=pdp_degraded, unknown_ws_close=1011
+OK   [R4-09] Bulkhead limita llamadas simultáneas en vuelo hacia el PDP (<= max_concurrency) — pico_en_vuelo=3 (límite=3), rechazadas_por_bulkhead=7/10
+OK   [R4-10] Autorrecuperación OPEN -> HALF_OPEN -> CLOSED y restauración de edición en vivo — final_state=CLOSED, transitions=3, ws_editor_restored_ack=True
+
+Resultado R4: 10/10 comprobaciones OK.

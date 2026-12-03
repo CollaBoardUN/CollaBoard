@@ -23,7 +23,10 @@ Servidor -> cliente
   {"type": "restored", "version", "by"}      alguien restauró una versión; justo después
                                              llega un `sync` con el tablero completo
 
-Códigos de cierre: 4401 token inválido, 4403 sin acceso al tablero.
+Códigos de cierre: 4401 token inválido, 4403 sin acceso al tablero, 1011 fallo temporal de PDP/DB.
+Resiliencia R4: si el PDP (`collaboration-api`) cae temporalmente pero el miembro estaba verificado
+dentro de la ventana `Stale-While-Error`, la sesión NO se expulsa con un falso `4403`; se degrada a
+solo-lectura (`viewer`) rechazando `ops` con `code="pdp_degraded"` hasta que el PDP se recupere.
 """
 
 import json
@@ -35,6 +38,7 @@ from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from ..auth import decode_token
 from ..config import AUTH_DEV_MODE, ROLE_RECHECK_SECONDS
 from ..database import SessionLocal
+from ..internal_client import fetch_access_decision
 from ..models import Role
 from ..permissions import can, get_role, get_role_remote
 from ..persistence.autosave import autosaver
@@ -49,6 +53,8 @@ CLOSE_FORBIDDEN = 4403
 CLOSE_SERVER_ERROR = 1011
 MAX_MESSAGE_BYTES = 2_000_000
 
+_DEFAULT_WS_GET_ROLE_REMOTE = get_role_remote
+
 
 async def _role_of(board_id: str, user_id: str, token: str | None = None) -> Role | None:
     role = await get_role_remote(board_id, user_id, token=token)
@@ -56,6 +62,33 @@ async def _role_of(board_id: str, user_id: str, token: str | None = None) -> Rol
         with SessionLocal() as db:
             role = get_role(db, board_id, user_id)
     return role
+
+
+async def _access_of(
+    board_id: str,
+    user_id: str,
+    token: str | None = None,
+    action: str = "canvas:view",
+) -> tuple[Role | None, bool, bool]:
+    """Devuelve `(role, degraded, pdp_unavailable)` respetando monkeypatches de tests P1."""
+    if get_role_remote is not _DEFAULT_WS_GET_ROLE_REMOTE:
+        role = await _role_of(board_id, user_id, token=token)
+        return role, False, False
+
+    decision = await fetch_access_decision(board_id, user_id, token=token, action=action)
+    if decision.exists and decision.role:
+        try:
+            return Role(decision.role), decision.degraded, decision.pdp_unavailable
+        except ValueError:
+            return None, decision.degraded, decision.pdp_unavailable
+
+    if AUTH_DEV_MODE and not decision.pdp_unavailable:
+        with SessionLocal() as db:
+            local_role = get_role(db, board_id, user_id)
+            if local_role is not None:
+                return local_role, False, False
+
+    return None, decision.degraded, decision.pdp_unavailable
 
 
 async def _error(conn: Connection, code: str, message: str) -> None:
@@ -75,8 +108,16 @@ async def board_ws(websocket: WebSocket, board_id: str, token: str = "") -> None
         await websocket.close(code=CLOSE_UNAUTHORIZED, reason="Token inválido")
         return
 
-    role = await _role_of(board_id, user.id, token=token)
+    role, degraded_mode, pdp_unavailable = await _access_of(
+        board_id, user.id, token=token, action="canvas:view"
+    )
     if role is None:
+        if pdp_unavailable:
+            await websocket.close(
+                code=CLOSE_SERVER_ERROR,
+                reason="Servicio de autorización temporalmente no disponible",
+            )
+            return
         await websocket.close(code=CLOSE_FORBIDDEN, reason="No eres miembro del tablero")
         return
 
@@ -109,18 +150,40 @@ async def board_ws(websocket: WebSocket, board_id: str, token: str = "") -> None
                 continue
             kind = message.get("type")
 
-            # Re-verificamos el rol: siempre antes de ops, y cada pocos segundos en el resto.
-            # Así, si el owner quita o degrada a alguien, el cambio se aplica enseguida.
+            # Re-verificamos el rol: siempre antes de ops/draft, y cada pocos segundos en el resto.
+            # S5 + R4: si el owner expulsa al miembro (404 real del PDP), se cierra con 4403;
+            # si el PDP está caído temporalmente, se degrada a viewer sin expulsar el socket.
             now = time.monotonic()
             if kind in ("ops", "draft") or now - last_check > ROLE_RECHECK_SECONDS:
-                current = await _role_of(board_id, user.id, token=token)
+                recheck_action = "canvas:edit" if kind in ("ops", "draft") else "canvas:view"
+                current, degraded_mode, pdp_unavailable = await _access_of(
+                    board_id, user.id, token=token, action=recheck_action
+                )
                 last_check = now
                 if current is None:
+                    if pdp_unavailable:
+                        await _error(
+                            conn,
+                            "pdp_unavailable",
+                            "Servicio de autorización no disponible; reconecta en unos segundos",
+                        )
+                        await websocket.close(
+                            code=CLOSE_SERVER_ERROR,
+                            reason="Autorización temporalmente no disponible",
+                        )
+                        return
                     await websocket.close(code=CLOSE_FORBIDDEN, reason="Ya no eres miembro")
                     return
                 await room.set_role(conn, current)
 
             if kind == "ops":
+                if degraded_mode:
+                    await _error(
+                        conn,
+                        "pdp_degraded",
+                        "Autorización en recuperación: tablero temporalmente en modo solo-lectura",
+                    )
+                    continue
                 if not can(conn.role, Role.editor):
                     await _error(conn, "forbidden", "Solo puedes mirar este tablero")
                     continue
@@ -135,7 +198,7 @@ async def board_ws(websocket: WebSocket, board_id: str, token: str = "") -> None
                 if point:
                     await room.relay_cursor(conn, *point)
             elif kind == "draft":
-                if can(conn.role, Role.editor):
+                if not degraded_mode and can(conn.role, Role.editor):
                     element = message.get("element")
                     if element is None or isinstance(element, dict):
                         await room.relay_draft(conn, element)

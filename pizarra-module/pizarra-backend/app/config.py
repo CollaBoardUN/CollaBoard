@@ -55,6 +55,13 @@ AUTHZ_CACHE_TTL_SECONDS = float(os.getenv("AUTHZ_CACHE_TTL_SECONDS", "2.0"))
 # Revalidación periódica de rol en WebSockets abiertos (debe ser <= 5 s junto con el TTL).
 ROLE_RECHECK_SECONDS = float(os.getenv("ROLE_RECHECK_SECONDS", "2.0"))
 
+# Resiliencia PEP -> PDP (Escenario R4: Circuit Breaker + Bulkhead + Timeout + Stale-While-Error).
+CB_FAILURE_THRESHOLD = int(os.getenv("CB_FAILURE_THRESHOLD", "3"))
+CB_RECOVERY_TIMEOUT_SECONDS = float(os.getenv("CB_RECOVERY_TIMEOUT_SECONDS", "5.0"))
+CB_HTTP_TIMEOUT_SECONDS = float(os.getenv("CB_HTTP_TIMEOUT_SECONDS", "0.8"))
+CB_BULKHEAD_MAX_CONCURRENCY = int(os.getenv("CB_BULKHEAD_MAX_CONCURRENCY", "16"))
+CB_STALE_READONLY_TTL_SECONDS = float(os.getenv("CB_STALE_READONLY_TTL_SECONDS", "30.0"))
+
 # Si es false (producción / P3), Pizarra NO monta los routers CRUD legacy de tableros/invitaciones
 # (colaboracion-api es la única autoridad). Se activa en conftest.py para tests unitarios P1.
 LEGACY_BOARDS_ROUTES_ENABLED = os.getenv("LEGACY_BOARDS_ROUTES_ENABLED", "false").lower() == "true"

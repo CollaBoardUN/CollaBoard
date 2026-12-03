@@ -18,10 +18,14 @@ collaboard:
     issuer: ${JWT_ISSUER:collaboard-auth}
   collaboration:
     url: ${COLLABORATION_URL:http://localhost:8002}
-    timeout-ms: ${COLLABORATION_TIMEOUT_MS:4000}
+    timeout-ms: ${COLLABORATION_TIMEOUT_MS:800}
     boards-path: ${COLLABORATION_BOARDS_PATH:/internal/boards}
     service-token: ${INTERNAL_SERVICE_TOKEN:${NOTIFICATIONS_SERVICE_TOKEN:}}
     cache-ttl-ms: ${AUTHZ_CACHE_TTL_MS:2000}
+    cb-failure-threshold: ${CB_FAILURE_THRESHOLD:3}
+    cb-recovery-timeout-ms: ${CB_RECOVERY_TIMEOUT_MS:5000}
+    cb-bulkhead-max: ${CB_BULKHEAD_MAX_CONCURRENCY:16}
+    cb-stale-readonly-ttl-ms: ${CB_STALE_READONLY_TTL_MS:30000}
   notifications:
     url: ${NOTIFICATIONS_URL:http://localhost:4100}
     service-token: ${NOTIFICATIONS_SERVICE_TOKEN:}
