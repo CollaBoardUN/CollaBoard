@@ -25,7 +25,7 @@ from ..auth import CurrentUser, get_current_user
 from ..config import FRONTEND_URL, OUTBOX_ENABLED
 from ..database import get_db
 from ..models import ROLE_RANK, BoardMember, BoardStatus, Invite, Role
-from ..outbox import dispatch_pending_once, enqueue_invite_accepted
+from ..outbox import enqueue_invite_accepted, request_dispatch
 from ..permissions import BoardAccess, get_role, require_action
 from ..policy import Action
 from ..schemas import InviteCreate, InviteOut, InvitePreview, JoinResult
@@ -182,6 +182,6 @@ def accept_invite(
     db.commit()
 
     if changed and OUTBOX_ENABLED:
-        background_tasks.add_task(dispatch_pending_once)
+        background_tasks.add_task(request_dispatch)
 
     return JoinResult(board_id=invite.board_id, role=member.role)

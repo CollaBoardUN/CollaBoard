@@ -18,7 +18,7 @@ from ..auth import CurrentUser, get_current_user
 from ..config import OUTBOX_ENABLED
 from ..database import get_db
 from ..models import Board, BoardMember, BoardStatus, Invite, Role, utcnow
-from ..outbox import dispatch_pending_once, enqueue_board_cleanup
+from ..outbox import enqueue_board_cleanup, request_dispatch
 from ..permissions import BoardAccess, require_action
 from ..policy import Action, is_action_allowed
 from ..schemas import BoardCreate, BoardOut, BoardUpdate, MemberOut, MemberRoleUpdate
@@ -145,7 +145,7 @@ def delete_board(
     db.commit()
 
     if OUTBOX_ENABLED:
-        background_tasks.add_task(dispatch_pending_once)
+        background_tasks.add_task(request_dispatch)
 
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
