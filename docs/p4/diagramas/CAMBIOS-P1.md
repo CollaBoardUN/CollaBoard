@@ -12,7 +12,7 @@ empiezan por `p1-`.
 
 | Archivo | Vista | Cambio |
 |---|---|---|
-| [`vista-cc.P4-P1.drawio`](vista-cc.P4-P1.drawio) | Componentes y conectores | `collaboration` ×3 (pila) |
+| [`vista-cc.P4-P1.drawio`](vista-cc.P4-P1.drawio) | Componentes y conectores | `collaboration` ×3 (pila); `reverse-proxy` y `gateway` separados |
 | [`vista-despliegue.P4-P1.drawio`](vista-despliegue.P4-P1.drawio) | Despliegue | `collaboration` ×3; `reverse-proxy` y `gateway` separados; `pixels-ui` en `app` |
 | [`vista-capas.P4-P1.drawio`](vista-capas.P4-P1.drawio) | Capas | `collaboration` ×N; `gateway` como balanceador; `routing` en Controller |
 | — | Descomposición | Sin cambios |
@@ -25,10 +25,11 @@ empiezan por `p1-`.
 2. El balanceo lo hace el **`gateway`** que ya existía (upstream `collaboration_pool`,
    `least_conn`); no aparece ningún componente ni contenedor nuevo de balanceo.
 3. **No hay conectores nuevos.** Los que llegan a `collaboration` y salen de ella (REST
-   desde `gateway`, `web-ssr`, `pizarra` y `chat`; `DB_connector` a `board-db`) son los
+   desde `gateway`, `pizarra` y `chat`; `DB_connector` a `board-db`) son los
    mismos; ahora cada uno llega a cualquiera de las réplicas.
-4. En despliegue se corrigen dos diferencias del maestro con el `docker-compose.yml`
-   actual, ajenas a P1 pero necesarias para dibujar bien el balanceador (§2).
+4. En C&C, despliegue y capas, `reverse-proxy` y `gateway` aparecen separados, como en el
+   `docker-compose.yml` actual (commit `68c3f90`). Es una corrección de la línea base,
+   ajena a P1 pero necesaria para dibujar bien el balanceador (§1, §2 y §3).
 
 ---
 
@@ -42,24 +43,43 @@ empiezan por `p1-`.
   `p1-cc-collab-r3`, desplazados 6 y 12 px) para dibujarlo como una pila de réplicas.
 - Nombre de la página: `C&C P4 · P1 (Load Balancer)`.
 
+**Corrección de la línea base: `reverse-proxy` y `gateway` son dos componentes**
+
+El maestro dibujaba un solo componente `gateway` (`Reverse Proxy + API Gateway`). Desde el
+commit `68c3f90` son dos contenedores con responsabilidades distintas, y los conectores
+salen de la configuración de cada uno:
+
+| Conector | Protocolo | Origen en la configuración |
+|---|---|---|
+| Browser → `reverse-proxy` | HTTPS / WSS | puertos 8088/8443 publicados por `reverse-proxy` |
+| `reverse-proxy` → `gateway` | HTTP + WS | `/api/*` y `/ws/*` (`reverse-proxy/templates/snippets/api-gateway-proxy.conf.template`) |
+| `reverse-proxy` → `web-ssr` | HTTP | páginas, BFF y estáticos (`reverse-proxy/.../web-routes.conf.template`) |
+| `reverse-proxy` → `pixels-ui` | HTTP | `/pixels/*` (mismo archivo) |
+| `pixels-ui` → `reverse-proxy` | HTTPS + WSS | `VITE_BACKEND_HTTP_URL` / `VITE_BACKEND_WS_URL` = `https://localhost:8443` |
+| `web-ssr` → `gateway` | HTTP/REST | `GATEWAY_INTERNAL_URL` = `http://gateway:8081` |
+| `gateway` → servicios | sin cambios | `gateway/templates/snippets/api-routes.conf.template` |
+
+Celdas: `p1-cc-rp` (componente `reverse-proxy`), `p1-cc-rpgw-*` (conector
+`reverse-proxy` → `gateway`). `cc-6` pasa a `gateway · API Gateway + Load Balancer · Nginx`.
+`web-ssr` (`cc-5`) y `pixels-ui` (`cc-7`) se movieron a la izquierda para que sus
+conectores lleguen en línea recta a `reverse-proxy` y, en el caso de `web-ssr`, también a
+`gateway`. Ya no hay conectores de `gateway` a `web-ssr` ni a `pixels-ui`: el `gateway` solo
+enruta APIs (su archivo `web-routes.conf.template` existe, pero `default.conf` no lo
+incluye).
+
 **Qué no cambió y por qué**
 
-- **Ningún componente nuevo.** Las réplicas son instancias del mismo componente con el
+- **Ningún componente nuevo por P1.** Las réplicas son instancias del mismo componente con el
   mismo código, la misma interfaz y los mismos conectores. Dibujarlas como tres
   componentes sugeriría responsabilidades distintas.
 - **El balanceador no es un componente aparte:** es configuración del `gateway`
-  (`gateway/templates/05-upstreams.conf.template`), que ya está en la vista.
-- **Ningún conector nuevo.** La vista solo muestra conectores de capa 7. El de
+  (`gateway/templates/05-upstreams.conf.template`).
+- **Ningún conector nuevo por P1.** La vista solo muestra conectores de capa 7. El de
   `gateway` → `collaboration` sigue siendo HTTP/REST; lo que cambia es que llega a una
   de N réplicas.
 - **El outbox no aparece:** es un mecanismo interno de `collaboration` (una tabla en
   `board-db` y un despachador en el mismo proceso). P1 no cambia a quién le entrega ni el
   protocolo; solo garantiza que con N réplicas cada evento se entregue una vez.
-
-**Observación para el líder:** el maestro de C&C sigue mostrando `gateway` como un solo
-componente (`Reverse Proxy + API Gateway`). Desde el commit `68c3f90` son dos
-contenedores, `reverse-proxy` y `gateway`, y así quedan en despliegue y en capas (§2 y
-§3). No se cambió en C&C porque no es parte de P1; conviene decidirlo al consolidar.
 
 ## 2. Despliegue (`vista-despliegue.P4-P1.drawio`)
 
@@ -156,4 +176,3 @@ Participantes: cliente, `reverse-proxy`, `gateway`, `collaboration-api` réplica
 
 - **PNG:** no se exportaron. Hay que abrir cada `.drawio` en draw.io y exportarlo a PNG
   junto al archivo, como los maestros (`*.drawio.png`).
-- **C&C del `gateway`:** ver la observación del §1.
