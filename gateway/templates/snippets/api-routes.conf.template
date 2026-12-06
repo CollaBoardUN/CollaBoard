@@ -12,7 +12,7 @@
 
 set $web_upstream           ${WEB_SSR_UPSTREAM};
 set $auth_upstream          ${AUTH_API_UPSTREAM};
-set $collab_upstream        ${COLLABORATION_API_UPSTREAM};
+# Colaboración no usa variable: va al upstream collaboration_pool (P4 · P1).
 set $pizarra_upstream       ${PIZARRA_API_UPSTREAM};
 set $chat_upstream          ${CHAT_API_UPSTREAM};
 set $pixels_upstream        ${PIXELS_API_UPSTREAM};
@@ -45,7 +45,10 @@ location = /api/boards {
   limit_except GET POST { deny all; }
   rewrite ^ ${COLLABORATION_BOARDS_PATH} break;
   include /etc/nginx/snippets/proxy-common.conf;
-  proxy_pass http://$collab_upstream;
+  # P4 · P1: pool de réplicas balanceado (05-upstreams.conf); Connection vacío
+  # permite reutilizar las conexiones keepalive del pool.
+  proxy_set_header Connection "";
+  proxy_pass http://collaboration_pool;
 }
 #     /{id}, /{id}/members[/{user}], /{id}/invite, /{id}/invites[/{invite}]
 location ~ "^/api/boards/(?<boards_rest>[A-Za-z0-9_-]{1,64}(?:/[a-z]{1,16}(?:/[A-Za-z0-9_-]{1,64})?)?)$" {
@@ -53,7 +56,10 @@ location ~ "^/api/boards/(?<boards_rest>[A-Za-z0-9_-]{1,64}(?:/[a-z]{1,16}(?:/[A
   limit_except GET POST PATCH DELETE { deny all; }
   rewrite ^ ${COLLABORATION_BOARDS_PATH}/$boards_rest break;
   include /etc/nginx/snippets/proxy-common.conf;
-  proxy_pass http://$collab_upstream;
+  # P4 · P1: pool de réplicas balanceado (05-upstreams.conf); Connection vacío
+  # permite reutilizar las conexiones keepalive del pool.
+  proxy_set_header Connection "";
+  proxy_pass http://collaboration_pool;
 }
 #     /{token}, /{token}/accept (token url-safe de 43 caracteres)
 location ~ "^/api/invites/(?<invites_rest>[A-Za-z0-9_-]{1,128}(?:/accept)?)$" {
@@ -61,7 +67,10 @@ location ~ "^/api/invites/(?<invites_rest>[A-Za-z0-9_-]{1,128}(?:/accept)?)$" {
   limit_except GET POST { deny all; }
   rewrite ^ ${COLLABORATION_INVITES_PATH}/$invites_rest break;
   include /etc/nginx/snippets/proxy-common.conf;
-  proxy_pass http://$collab_upstream;
+  # P4 · P1: pool de réplicas balanceado (05-upstreams.conf); Connection vacío
+  # permite reutilizar las conexiones keepalive del pool.
+  proxy_set_header Connection "";
+  proxy_pass http://collaboration_pool;
 }
 
 # --- Pizarra (Python), REESCRITURA a las rutas internas existentes:

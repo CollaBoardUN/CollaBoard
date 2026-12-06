@@ -1,0 +1,27 @@
+# P4 · P1 Load Balancer Pattern (ADR 0022).
+#
+# collaboration-api corre como un pool de réplicas activas sin estado
+# (`docker compose up --scale collaboration-api=N`); el gateway reparte entre ellas.
+#  - `resolve`: el nombre se vuelve a consultar al DNS de Docker (resolver de
+#    00-http.conf) y cada IP devuelta es un miembro del pool. Al escalar, recrear o
+#    retirar una réplica el pool se actualiza sin reiniciar Nginx.
+#  - `zone`: estado compartido entre los workers de Nginx (lo exige `resolve` y
+#    hace que least_conn cuente las conexiones de todos los workers).
+#  - least_conn: cada petición va a la réplica con menos peticiones en curso. Con
+#    réplicas iguales equivale a round-robin, pero no carga más a una réplica que
+#    ya responde lento.
+#  - max_fails/fail_timeout: una réplica que falla se aparta 5 s (chequeo pasivo).
+#    La petición fallida la reintenta Nginx en otra réplica (proxy_next_upstream,
+#    por defecto `error timeout` y solo para métodos idempotentes).
+#  - keepalive: conexiones reutilizadas hacia las réplicas; el timeout queda por
+#    debajo de los 5 s de keep-alive de Uvicorn para no reutilizar una conexión
+#    que la réplica ya cerró.
+# El log del gateway (`up=$upstream_addr`) registra qué réplica atendió cada
+# petición: con él se mide el reparto.
+upstream collaboration_pool {
+  zone collaboration_pool 64k;
+  least_conn;
+  server ${COLLABORATION_API_UPSTREAM} resolve max_fails=1 fail_timeout=5s;
+  keepalive 32;
+  keepalive_timeout 4s;
+}
