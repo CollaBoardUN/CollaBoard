@@ -1,0 +1,47 @@
+# Banco P4 · P1 Load Balancer. Se combina con el stack completo:
+#   docker compose -p p4lb --env-file .env.example \
+#     -f docker-compose.yml -f notifications-module/compose.gateway.yml \
+#     -f rendimiento/load-balancer/compose.override.yml up -d --wait --scale collaboration-api=N
+# campana.py lo hace por ti. Las rutas son relativas a la raíz del repositorio.
+services:
+  # Cada réplica con la misma cuota que el estudio del P3 (1 CPU / 512 MiB): así N=1
+  # es comparable con esa línea base y el escalado se debe solo a las réplicas.
+  collaboration-api:
+    cpus: 1.0
+    mem_limit: 512m
+
+  gateway:
+    cpus: 1.0
+    mem_limit: 512m
+    environment:
+      # Todo el tráfico de k6 sale de una sola IP: sin esto, el límite por IP (S2)
+      # respondería 429 y se mediría el rate-limit, no el balanceo.
+      RATE_LIMIT_API: 100000r/s
+      RATE_LIMIT_API_BURST: "100000"
+      RATE_LIMIT_AUTH: 1000r/s
+      RATE_LIMIT_AUTH_BURST: "1000"
+
+  reverse-proxy:
+    cpus: 1.0
+    mem_limit: 512m
+    environment:
+      LIMIT_CONN_PER_IP: "10000"
+      # k6 llega por la red edge con el nombre del servicio (S2 rechaza Host desconocidos).
+      GATEWAY_ALLOWED_HOSTS: localhost,127.0.0.1,gateway,reverse-proxy
+
+  board-db:
+    cpus: 1.0
+    mem_limit: 1g
+
+  k6:
+    image: grafana/k6:0.54.0
+    profiles: [bench]
+    # Red pública: entra por el reverse-proxy igual que un navegador.
+    networks: [edge]
+    cpus: 4.0
+    environment:
+      K6_NO_USAGE_REPORT: "true"
+      BASE_URL: https://reverse-proxy
+    volumes:
+      - ./rendimiento/load-balancer/k6:/scripts:ro
+      - ./rendimiento/load-balancer/resultados:/out

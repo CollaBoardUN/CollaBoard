@@ -1,0 +1,29 @@
+{
+  "fecha": "2026-12-06T19:58:02Z",
+  "replicas": [
+    "p4lb-collaboration-api-1",
+    "p4lb-collaboration-api-2",
+    "p4lb-collaboration-api-3"
+  ],
+  "tableros": 30,
+  "invitados": 4,
+  "eventos_esperados": 180,
+  "eventos_en_outbox": 180,
+  "outbox_por_estado": {
+    "sent": 180
+  },
+  "entregas_exitosas": 180,
+  "eventos_entregados": 180,
+  "eventos_duplicados": 0,
+  "eventos_sin_entregar": 0,
+  "entregas_por_replica": {
+    "p4lb-collaboration-api-1": 70,
+    "p4lb-collaboration-api-2": 35,
+    "p4lb-collaboration-api-3": 75
+  },
+  "tableros_por_estado": {
+    "deleted": 30
+  },
+  "drenado_s": 2.6,
+  "resultado": "OK"
+}

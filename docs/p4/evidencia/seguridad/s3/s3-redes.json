@@ -1,0 +1,88 @@
+{
+  "app": {
+    "full_name": "p4sec_app",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4sec-auth-api-1",
+      "p4sec-chat-api-1",
+      "p4sec-collaboration-api-1",
+      "p4sec-collaboration-api-2",
+      "p4sec-collaboration-api-3",
+      "p4sec-gateway-1",
+      "p4sec-notification-api-1",
+      "p4sec-pixels-api-1",
+      "p4sec-pixels-ui-1",
+      "p4sec-pizarra-api-1",
+      "p4sec-reverse-proxy-1",
+      "p4sec-web-ssr-1"
+    ]
+  },
+  "edge": {
+    "full_name": "p4sec_edge",
+    "driver": "bridge",
+    "internal": false,
+    "containers": [
+      "p4sec-reverse-proxy-1"
+    ]
+  },
+  "net-board": {
+    "full_name": "p4sec_net-board",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4sec-board-db-1",
+      "p4sec-collaboration-api-1",
+      "p4sec-collaboration-api-2",
+      "p4sec-collaboration-api-3"
+    ]
+  },
+  "net-canvas": {
+    "full_name": "p4sec_net-canvas",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4sec-canvas-db-1",
+      "p4sec-pizarra-api-1"
+    ]
+  },
+  "net-mongo": {
+    "full_name": "p4sec_net-mongo",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4sec-chat-api-1",
+      "p4sec-pixels-api-1",
+      "p4sec-pixels-nosqldb-1"
+    ]
+  },
+  "net-mq": {
+    "full_name": "p4sec_net-mq",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4sec-message-worker-1",
+      "p4sec-notification-api-1",
+      "p4sec-rabbitmq-1"
+    ]
+  },
+  "net-notif": {
+    "full_name": "p4sec_net-notif",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4sec-message-worker-1",
+      "p4sec-notification-api-1",
+      "p4sec-notification-db-1"
+    ]
+  },
+  "net-user": {
+    "full_name": "p4sec_net-user",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4sec-auth-api-1",
+      "p4sec-user-db-1"
+    ]
+  }
+}

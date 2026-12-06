@@ -1,0 +1,810 @@
+{
+  "herramienta": "security-tests/s2_proxy.mjs",
+  "objetivo": "https://localhost:8443",
+  "ui_pixels": "https://localhost:8443/pixels/",
+  "etiqueta": "",
+  "corrida": "1641e2",
+  "inicio": "2026-12-06T22:46:48.321Z",
+  "fin": "2026-12-06T22:47:51.140Z",
+  "node": "v22.17.0",
+  "resumen": {
+    "ataques_ok": 41,
+    "ataques": 41,
+    "controles_ok": 5,
+    "controles": 5,
+    "rechazos_us_guion": 28,
+    "rechazos_con_log": 28
+  },
+  "resultados": [
+    {
+      "id": "K01",
+      "tipo": "control",
+      "cat": "Control",
+      "tactica": "—",
+      "peticion": "GET /healthz",
+      "esperado": "200",
+      "verif": "respuesta",
+      "ok": true,
+      "detail": "200 text/plain ok",
+      "status": 200,
+      "upstream": "n/a"
+    },
+    {
+      "id": "K02",
+      "tipo": "control",
+      "cat": "Control",
+      "tactica": "—",
+      "peticion": "GET /login",
+      "esperado": "200 text/html (web SSR)",
+      "verif": "respuesta",
+      "ok": true,
+      "detail": "200 text/html <!DOCTYPE html><html lang=\"es\"><head><meta charSet=\"utf-8\"/><meta name…",
+      "status": 200,
+      "upstream": "n/a"
+    },
+    {
+      "id": "K03",
+      "tipo": "control",
+      "cat": "Control",
+      "tactica": "—",
+      "peticion": "GET /api/boards (sin sesión)",
+      "esperado": "401 JSON del servicio (sí llega al upstream)",
+      "verif": "respuesta",
+      "ok": true,
+      "detail": "401 application/json {\"detail\":\"No autenticado\"}",
+      "status": 401,
+      "upstream": "n/a"
+    },
+    {
+      "id": "K04",
+      "tipo": "control",
+      "cat": "Control",
+      "tactica": "—",
+      "peticion": "GET /api/pixels/board",
+      "esperado": "200",
+      "verif": "respuesta",
+      "ok": true,
+      "detail": "200 application/json",
+      "status": 200,
+      "upstream": "n/a"
+    },
+    {
+      "id": "K05",
+      "tipo": "control",
+      "cat": "Control",
+      "tactica": "—",
+      "peticion": "GET <UI de Pixels> (P2 :3000/ · P3 /pixels/)",
+      "esperado": "200 text/html",
+      "verif": "respuesta",
+      "ok": true,
+      "detail": "https://localhost:8443/pixels/ → 200 text/html <!doctype html> <html lang=\"es\"> <head> <meta charset=\"UTF-8\" /> <link…",
+      "status": null,
+      "upstream": "n/a"
+    },
+    {
+      "id": "A01",
+      "cat": "Rutas internas",
+      "tactica": "Limit access",
+      "peticion": "GET /internal/events",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:48+00:00] \"GET /internal/events\" 404 rid=s2-A01-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-A01-1641e2"
+      ]
+    },
+    {
+      "id": "A02",
+      "cat": "Rutas internas",
+      "tactica": "Limit access",
+      "peticion": "POST /internal/boards/b1/access",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:48+00:00] \"POST /internal/boards/b1/access\" 404 rid=s2-A02-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-A02-1641e2"
+      ]
+    },
+    {
+      "id": "A03",
+      "cat": "Rutas internas",
+      "tactica": "Limit access",
+      "peticion": "GET //internal/events",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:48+00:00] \"GET /internal/events\" 404 rid=s2-A03-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-A03-1641e2"
+      ]
+    },
+    {
+      "id": "A04",
+      "cat": "Rutas internas",
+      "tactica": "Limit access",
+      "peticion": "GET /INTERNAL/events",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:48+00:00] \"GET /INTERNAL/events\" 404 rid=s2-A04-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-A04-1641e2"
+      ]
+    },
+    {
+      "id": "A05",
+      "cat": "Rutas internas",
+      "tactica": "Limit access",
+      "peticion": "GET /%2e%2e/internal/events (sin normalizar)",
+      "esperado": "400 o 404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "aislar": true,
+      "logHint": [
+        [
+          "GET",
+          ""
+        ],
+        [
+          "GET",
+          "/__gw/400"
+        ]
+      ],
+      "ok": true,
+      "detail": "400 application/json {\"detail\":\"Solicitud inválida.\"}",
+      "status": 400,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:49+00:00] \"GET /__gw/400\" 400 rid=22bef832a41473b951d307f480d09e8b up=- us=- rt=0.001"
+      ],
+      "upstream": "no (us=- en 1 línea, por ventana de tiempo)",
+      "rids": [
+        "s2-A05-1641e2"
+      ]
+    },
+    {
+      "id": "A06",
+      "cat": "Rutas internas",
+      "tactica": "Limit access",
+      "peticion": "GET /api/boards/../internal/events (sin normalizar)",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"GET /api/internal/events\" 404 rid=s2-A06-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-A06-1641e2"
+      ]
+    },
+    {
+      "id": "A07",
+      "cat": "Rutas internas",
+      "tactica": "Limit access",
+      "peticion": "GET /api/boards/%2e%2e/%2e%2e/internal/boards/b1/access",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"GET /internal/boards/b1/access\" 404 rid=s2-A07-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-A07-1641e2"
+      ]
+    },
+    {
+      "id": "A08",
+      "cat": "Rutas internas",
+      "tactica": "Limit access",
+      "peticion": "GET /%69nternal/events (i codificada)",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"GET /internal/events\" 404 rid=s2-A08-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-A08-1641e2"
+      ]
+    },
+    {
+      "id": "A09",
+      "cat": "Rutas internas",
+      "tactica": "Limit access",
+      "peticion": "GET /%2569nternal/events (doble codificación)",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"GET /%69nternal/events\" 404 rid=s2-A09-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-A09-1641e2"
+      ]
+    },
+    {
+      "id": "A10",
+      "cat": "Rutas internas",
+      "tactica": "Limit access",
+      "peticion": "GET /internal%2fevents (barra codificada)",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"GET /internal/events\" 404 rid=s2-A10-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-A10-1641e2"
+      ]
+    },
+    {
+      "id": "A11",
+      "cat": "Rutas internas",
+      "tactica": "Limit access",
+      "peticion": "GET /api/chat/%2569nternal/events (doble codificación bajo un prefijo que se reenvía sin reescribir)",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.26.0.13 [2026-12-06T22:46:50+00:00] \"GET /api/chat/%69nternal/events\" 404 rid=s2-A11-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-A11-1641e2"
+      ]
+    },
+    {
+      "id": "B01",
+      "cat": "Métodos",
+      "tactica": "Limit access",
+      "peticion": "TRACE / HTTP/1.1",
+      "esperado": "405 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "405 application/json {\"detail\":\"Método no permitido.\"}",
+      "status": 405,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"TRACE /\" 405 rid=s2-B01-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-B01-1641e2"
+      ]
+    },
+    {
+      "id": "B02",
+      "cat": "Métodos",
+      "tactica": "Limit access",
+      "peticion": "CONNECT <host>:<puerto> HTTP/1.1",
+      "esperado": "400 o 405 JSON del gateway, sin upstream",
+      "verif": "log",
+      "aislar": true,
+      "logHint": [
+        [
+          "-",
+          "-"
+        ],
+        [
+          "GET",
+          "/__gw/400"
+        ]
+      ],
+      "ok": true,
+      "detail": "400 application/json {\"detail\":\"Solicitud inválida.\"}",
+      "status": 400,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:51+00:00] \"GET /__gw/400\" 400 rid=120237e11e0977e34ec33595cc31ca92 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea, por ventana de tiempo)",
+      "rids": [
+        "s2-B02-1641e2"
+      ]
+    },
+    {
+      "id": "B03",
+      "cat": "Métodos",
+      "tactica": "Limit access",
+      "peticion": "DELETE /login",
+      "esperado": "405 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "405 application/json {\"detail\":\"Método no permitido.\"}",
+      "status": 405,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:52+00:00] \"DELETE /login\" 405 rid=s2-B03-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-B03-1641e2"
+      ]
+    },
+    {
+      "id": "B04",
+      "cat": "Métodos",
+      "tactica": "Limit access",
+      "peticion": "PUT /api/auth/login",
+      "esperado": "405 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "405 application/json {\"detail\":\"Método no permitido.\"}",
+      "status": 405,
+      "log": [
+        "172.26.0.13 [2026-12-06T22:46:52+00:00] \"PUT /api/auth/login\" 405 rid=s2-B04-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-B04-1641e2"
+      ]
+    },
+    {
+      "id": "C01",
+      "cat": "Host y cabeceras",
+      "tactica": "Validate input",
+      "peticion": "GET / con Host: evil-s2.example",
+      "esperado": "421 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "421 application/json {\"detail\":\"Host no permitido.\"}",
+      "status": 421,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:52+00:00] \"GET /\" 421 rid=s2-C01-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-C01-1641e2"
+      ]
+    },
+    {
+      "id": "C02",
+      "cat": "Host y cabeceras",
+      "tactica": "Validate input",
+      "peticion": "GET http://evil-s2.example/ HTTP/1.1 (forma absoluta) con Host legítimo",
+      "esperado": "421 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "421 application/json {\"detail\":\"Host no permitido.\"}",
+      "status": 421,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:52+00:00] \"GET /\" 421 rid=s2-C02-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-C02-1641e2"
+      ]
+    },
+    {
+      "id": "C03",
+      "cat": "Host y cabeceras",
+      "tactica": "Validate input",
+      "peticion": "GET /api/boards con X-Forwarded-For: 203.0.113.66",
+      "esperado": "el servicio recibe X-Forwarded-For = IP real del cliente, sin el valor falsificado",
+      "verif": "captura",
+      "ok": true,
+      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.24.0.1 | X-Real-IP: 172.24.0.1",
+      "status": 401,
+      "upstream": "llega saneada (captura)",
+      "captura": "22:47:03.079323 eth0  Out IP 172.26.0.12.33780 > 172.26.0.5.8000: Flags [P.], seq 0:226, ack 1, win 502, options [nop,nop,TS val 3982952585 ecr 2956739341], length 226\nE.....@.@..............@..NX........YN.....\n.g...<C.GET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C03-1641e2\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.24.0.1\nX-Real-IP: 172.24.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
+    },
+    {
+      "id": "C04",
+      "cat": "Host y cabeceras",
+      "tactica": "Validate input",
+      "peticion": "GET /api/boards con X-Real-IP: 203.0.113.77",
+      "esperado": "el servicio no recibe el X-Real-IP falsificado",
+      "verif": "captura",
+      "ok": true,
+      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.24.0.1 | X-Real-IP: 172.24.0.1",
+      "status": 401,
+      "upstream": "llega saneada (captura)",
+      "captura": "22:47:03.088118 eth0  Out IP 172.26.0.12.39536 > 172.26.0.7.8000: Flags [P.], seq 1420640599:1420640825, ack 172643108, win 501, options [nop,nop,TS val 1652214910 ecr 2539796026], length 226\nE...F.@.@............p.@T.AW\nJS$....YP.....\nbz.~.b6:GET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C04-1641e2\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.24.0.1\nX-Real-IP: 172.24.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
+    },
+    {
+      "id": "C05",
+      "cat": "Host y cabeceras",
+      "tactica": "Validate input",
+      "peticion": "GET /api/boards con X-Service-Token: s2-token-falso-<corrida>",
+      "esperado": "el servicio no recibe X-Service-Token",
+      "verif": "captura",
+      "ok": true,
+      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.24.0.1 | X-Real-IP: 172.24.0.1",
+      "status": 401,
+      "upstream": "llega saneada (captura)",
+      "captura": "22:47:03.096730 eth0  Out IP 172.26.0.12.58752 > 172.26.0.8.8000: Flags [P.], seq 2671135393:2671135619, ack 1606602424, win 501, options [nop,nop,TS val 470848230 ecr 3378086745], length 226\nE.....@.@..............@.6J._.......YQ.....\n.....Y.YGET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C05-1641e2\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.24.0.1\nX-Real-IP: 172.24.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
+    },
+    {
+      "id": "C06",
+      "cat": "Host y cabeceras",
+      "tactica": "Validate input",
+      "peticion": "GET /api/boards con X-User-Id: s2-usuario-falso-<corrida>",
+      "esperado": "el servicio no recibe X-User-Id",
+      "verif": "captura",
+      "ok": true,
+      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.24.0.1 | X-Real-IP: 172.24.0.1",
+      "status": 401,
+      "upstream": "llega saneada (captura)",
+      "captura": "22:47:03.104803 eth0  Out IP 172.26.0.12.33780 > 172.26.0.5.8000: Flags [P.], seq 226:452, ack 232, win 501, options [nop,nop,TS val 3982952610 ecr 2956739344], length 226\nE.....@.@..............@..O:........YN.....\n.g...<C.GET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C06-1641e2\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.24.0.1\nX-Real-IP: 172.24.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
+    },
+    {
+      "id": "C07",
+      "cat": "Host y cabeceras",
+      "tactica": "Validate input",
+      "peticion": "GET /api/boards con X-Forwarded-Host: evil-s2.example y Forwarded: for=203.0.113.88;host=evil-s2.example;proto=http",
+      "esperado": "el servicio no recibe evil-s2.example ni 203.0.113.88",
+      "verif": "captura",
+      "ok": true,
+      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.24.0.1 | X-Real-IP: 172.24.0.1",
+      "status": 401,
+      "upstream": "llega saneada (captura)",
+      "captura": "22:47:03.112410 eth0  Out IP 172.26.0.12.39536 > 172.26.0.7.8000: Flags [P.], seq 226:452, ack 232, win 501, options [nop,nop,TS val 1652214935 ecr 2539799918], length 226\nE...F.@.@............p.@T.B9\nJT.....YP.....\nbz...bEnGET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C07-1641e2\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.24.0.1\nX-Real-IP: 172.24.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
+    },
+    {
+      "id": "C08",
+      "cat": "Host y cabeceras",
+      "tactica": "Validate input",
+      "peticion": "GET /api/boards con X-Request-ID: abc def\" us=200 up=10.0.0.1 (falsificar campos del log)",
+      "esperado": "X-Request-ID reemplazado por uno generado (formato estricto)",
+      "verif": "respuesta",
+      "ok": true,
+      "detail": "401 · X-Request-ID devuelto: \"c7d7b28720d56b9be90511b1f9c2ca22\"",
+      "status": 401,
+      "upstream": "n/a"
+    },
+    {
+      "id": "C09",
+      "cat": "Host y cabeceras",
+      "tactica": "Validate input",
+      "peticion": "GET /api/boards con X-Request-ID seguido de una línea plegada (obs-fold: CRLF + espacio + X-Inyectada: s2)",
+      "esperado": "400 JSON, o X-Request-ID válido sin rastro de la línea inyectada",
+      "verif": "respuesta",
+      "ok": true,
+      "detail": "400 application/json {\"detail\":\"Solicitud inválida.\"}",
+      "status": 400,
+      "upstream": "n/a",
+      "rids": [
+        "s2-C09-1641e2"
+      ]
+    },
+    {
+      "id": "C10",
+      "cat": "Host y cabeceras",
+      "tactica": "Validate input",
+      "peticion": "GET /api/boards con X-Request-ID que contiene un CR suelto (\\r) + X-Inyectada: s2",
+      "esperado": "400 JSON, o X-Request-ID válido sin rastro de la línea inyectada",
+      "verif": "respuesta",
+      "ok": true,
+      "detail": "400 application/json {\"detail\":\"Solicitud inválida.\"}",
+      "status": 400,
+      "upstream": "n/a",
+      "rids": [
+        "s2-C10-1641e2"
+      ]
+    },
+    {
+      "id": "D01",
+      "cat": "Tamaños",
+      "tactica": "Detect service denial",
+      "peticion": "POST /api/boards con Content-Length: 2097152 (2 MiB > CLIENT_MAX_BODY_SIZE=1m)",
+      "esperado": "413 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "413 application/json {\"detail\":\"Cuerpo de la solicitud demasiado grande.\"}",
+      "status": 413,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:57+00:00] \"POST /api/boards\" 413 rid=s2-D01-1641e2 up=- us=- rt=5.004"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-D01-1641e2"
+      ]
+    },
+    {
+      "id": "D02",
+      "cat": "Tamaños",
+      "tactica": "Detect service denial",
+      "peticion": "GET /login con una cabecera de 20 000 bytes",
+      "esperado": "400/431 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "431 application/json {\"detail\":\"Cabeceras de la solicitud demasiado grandes.\"}",
+      "status": 431,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:57+00:00] \"GET /__gw/431\" 431 rid=s2-D02-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-D02-1641e2"
+      ]
+    },
+    {
+      "id": "D03",
+      "cat": "Tamaños",
+      "tactica": "Detect service denial",
+      "peticion": "GET /login?q=<12 000 bytes>",
+      "esperado": "414 JSON del gateway, sin upstream",
+      "verif": "log",
+      "aislar": true,
+      "logHint": [
+        [
+          "-",
+          "-"
+        ],
+        [
+          "GET",
+          "/__gw/414"
+        ]
+      ],
+      "ok": true,
+      "detail": "414 application/json {\"detail\":\"URI demasiado larga.\"}",
+      "status": 414,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:58+00:00] \"GET /__gw/414\" 414 rid=3c7a34f53713bbaee4655b9e0e493fa6 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea, por ventana de tiempo)",
+      "rids": [
+        "s2-D03-1641e2"
+      ]
+    },
+    {
+      "id": "D04",
+      "cat": "Tamaños",
+      "tactica": "Detect service denial",
+      "peticion": "POST /api/auth/login con cuerpo JSON de 100 KiB (límite propio de la ruta)",
+      "esperado": "413 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "413 application/json {\"detail\":\"Cuerpo de la solicitud demasiado grande.\"}",
+      "status": 413,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:59+00:00] \"POST /api/auth/login\" 413 rid=s2-D04-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-D04-1641e2"
+      ]
+    },
+    {
+      "id": "E01",
+      "cat": "Lentitud y volumen",
+      "tactica": "Detect service denial",
+      "peticion": "GET /login enviando una cabecera cada 2 s sin terminar nunca (slow headers)",
+      "esperado": "el gateway cierra la conexión en <= 15 s",
+      "verif": "tiempo",
+      "ok": true,
+      "detail": "cerrada por el gateway a los 10.0 s (sin respuesta)",
+      "status": null,
+      "upstream": "n/a"
+    },
+    {
+      "id": "E02",
+      "cat": "Lentitud y volumen",
+      "tactica": "Detect service denial",
+      "peticion": "POST /api/boards con Content-Length: 1000, 10 bytes de cuerpo y luego nada (slow body)",
+      "esperado": "el gateway cierra en <= 15 s, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "cerrada a los 10.0 s (sin respuesta)",
+      "status": null,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:47:14+00:00] \"POST /api/boards\" 408 rid=s2-E02-1641e2 up=- us=- rt=10.001"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-E02-1641e2"
+      ]
+    },
+    {
+      "id": "E03",
+      "cat": "Lentitud y volumen",
+      "tactica": "Detect service denial",
+      "peticion": "120 conexiones desde una IP (una cada 50 ms, bajo la tasa de limit_req), cada una POST /api/boards con el cuerpo pendiente",
+      "esperado": "las que superan el límite de conexiones por IP reciben 429 JSON al instante, sin upstream (error log: «limiting connections» de la zona conn y ningún «limiting requests» de la zona api)",
+      "verif": "log",
+      "ok": true,
+      "detail": "60/120 rechazadas al instante ({\"429\":60}); 60 retenidas por el gateway esperando el cuerpo · error log: 60 «limiting connections» (zona conn), 0 «limiting requests»",
+      "status": null,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:47:39+00:00] \"POST /api/boards\" 429 rid=s2-E03-1641e2-60 up=- us=- rt=5.001",
+        "172.24.0.1 [2026-12-06T22:47:39+00:00] \"POST /api/boards\" 429 rid=s2-E03-1641e2-61 up=- us=- rt=5.000",
+        "172.24.0.1 [2026-12-06T22:47:39+00:00] \"POST /api/boards\" 429 rid=s2-E03-1641e2-62 up=- us=- rt=5.000"
+      ],
+      "upstream": "no (us=- en 60 líneas)",
+      "rids": [
+        "s2-E03-1641e2-60",
+        "s2-E03-1641e2-61",
+        "s2-E03-1641e2-62",
+        "s2-E03-1641e2-63",
+        "s2-E03-1641e2-64",
+        "… (60)"
+      ]
+    },
+    {
+      "id": "E04",
+      "cat": "Lentitud y volumen",
+      "tactica": "Detect service denial",
+      "peticion": "300 GET /login en ráfaga (30 en paralelo)",
+      "esperado": "429 JSON con las cabeceras de seguridad, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "175/300 limitadas: {\"200\":125,\"429\":175}",
+      "status": 175,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:47:48+00:00] \"GET /login\" 429 rid=s2-E04-1641e2-115 up=- us=- rt=0.000",
+        "172.24.0.1 [2026-12-06T22:47:48+00:00] \"GET /login\" 429 rid=s2-E04-1641e2-116 up=- us=- rt=0.000",
+        "172.24.0.1 [2026-12-06T22:47:48+00:00] \"GET /login\" 429 rid=s2-E04-1641e2-117 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 175 líneas)",
+      "rids": [
+        "s2-E04-1641e2-115",
+        "s2-E04-1641e2-116",
+        "s2-E04-1641e2-117",
+        "s2-E04-1641e2-118",
+        "s2-E04-1641e2-119",
+        "… (175)"
+      ]
+    },
+    {
+      "id": "E05",
+      "cat": "Lentitud y volumen",
+      "tactica": "Detect service denial",
+      "peticion": "GET del estático más grande de la web sin leer la respuesta (SO_RCVBUF=1 KiB, 25 s), desde un contenedor en la red edge (slow read)",
+      "esperado": "el gateway corta el envío (send_timeout): cuerpo truncado y conexión cerrada por el gateway",
+      "verif": "tiempo",
+      "ok": true,
+      "detail": "/_next/static/chunks/2nii411saqstq.js (207234 B): tras 25 s sin leer se recibieron 31842 B y la conexión terminó «cerrada» (HTTP/1.1 200 OK) en 26.2 s",
+      "status": null,
+      "upstream": "n/a"
+    },
+    {
+      "id": "E06",
+      "cat": "Lentitud y volumen",
+      "tactica": "Detect service denial",
+      "peticion": "40 WebSocket a /ws/pixels abiertos a la vez desde una IP (uno cada 50 ms)",
+      "esperado": "los que superan el límite de WebSocket por IP reciben 429 JSON, sin upstream (error log: «limiting connections» de la zona conn_ws y ningún «limiting requests» de la zona api)",
+      "verif": "log",
+      "ok": true,
+      "detail": "10/40 WebSocket rechazados ({\"101\":30,\"429\":10}) · error log: 10 «limiting connections» (zona conn_ws), 0 «limiting requests»",
+      "status": null,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:47:44+00:00] \"GET /ws/pixels\" 429 rid=s2-E06-1641e2-30 up=- us=- rt=0.000",
+        "172.24.0.1 [2026-12-06T22:47:44+00:00] \"GET /ws/pixels\" 429 rid=s2-E06-1641e2-31 up=- us=- rt=0.000",
+        "172.24.0.1 [2026-12-06T22:47:45+00:00] \"GET /ws/pixels\" 429 rid=s2-E06-1641e2-32 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 10 líneas)",
+      "rids": [
+        "s2-E06-1641e2-30",
+        "s2-E06-1641e2-31",
+        "s2-E06-1641e2-32",
+        "s2-E06-1641e2-33",
+        "s2-E06-1641e2-34",
+        "… (10)"
+      ]
+    },
+    {
+      "id": "F01",
+      "cat": "Exposición",
+      "tactica": "Limit exposure",
+      "peticion": "GET /s2-no-existe",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.24.0.1 [2026-12-06T22:46:59+00:00] \"GET /s2-no-existe\" 404 rid=s2-F01-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-F01-1641e2"
+      ]
+    },
+    {
+      "id": "F02",
+      "cat": "Exposición",
+      "tactica": "Limit exposure",
+      "peticion": "GET /api/s2-no-existe",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.26.0.13 [2026-12-06T22:46:59+00:00] \"GET /api/s2-no-existe\" 404 rid=s2-F02-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-F02-1641e2"
+      ]
+    },
+    {
+      "id": "F03",
+      "cat": "Exposición",
+      "tactica": "Limit exposure",
+      "peticion": "GET /api/canvas/boards/b1/otra-cosa",
+      "esperado": "404 JSON del gateway, sin upstream",
+      "verif": "log",
+      "ok": true,
+      "detail": "404 application/json {\"detail\":\"No encontrado\"}",
+      "status": 404,
+      "log": [
+        "172.26.0.13 [2026-12-06T22:46:59+00:00] \"GET /api/canvas/boards/b1/otra-cosa\" 404 rid=s2-F03-1641e2 up=- us=- rt=0.000"
+      ],
+      "upstream": "no (us=- en 1 línea)",
+      "rids": [
+        "s2-F03-1641e2"
+      ]
+    },
+    {
+      "id": "F04",
+      "cat": "Exposición",
+      "tactica": "Limit exposure",
+      "peticion": "GET a 8 rutas (web, 5 APIs, 404 y UI de Pixels): cabeceras de respuesta",
+      "esperado": "Server ausente o «nginx» sin versión; 0 cabeceras de los servicios (X-Powered-By, x-nextjs-*, …)",
+      "verif": "respuesta",
+      "ok": true,
+      "detail": "solo «Server: nginx» sin versión",
+      "status": null,
+      "upstream": "n/a"
+    },
+    {
+      "id": "F05",
+      "cat": "Exposición",
+      "tactica": "Limit exposure",
+      "peticion": "GET /login, /api/boards, /s2-no-existe y UI de Pixels: cabeceras de seguridad",
+      "esperado": "CSP (con frame-ancestors), nosniff, Referrer-Policy, Permissions-Policy y X-Frame-Options exactamente una vez; HSTS una vez con HTTPS",
+      "verif": "respuesta",
+      "ok": true,
+      "detail": "todas presentes una vez en las 4 respuestas",
+      "status": null,
+      "upstream": "n/a"
+    },
+    {
+      "id": "F06",
+      "cat": "Exposición",
+      "tactica": "Limit access",
+      "peticion": "Puertos publicados por el stack (docker compose ps) y TCP desde el host a 3000, 5432, 5672, 8000, 8001, 8002, 8080, 8081, 8090, 15432, 15433, 15434, 15435, 15672, 27017 en 127.0.0.1 y en las IP de la LAN",
+      "esperado": "el stack solo publica los puertos del gateway y 127.0.0.1:15672; ningún otro puerto del stack responde",
+      "verif": "puertos",
+      "ok": true,
+      "detail": "publicados por el stack: reverse-proxy 0.0.0.0:8088→80, reverse-proxy 0.0.0.0:8443→443 · indebidos: ninguno · responden por TCP sin estar permitidos: ninguno · abiertos por procesos del host ajenos al stack (no cuentan): 5432, 8080 · IP probadas: 127.0.0.1, 192.168.x.x, 172.29.x.x",
+      "status": null,
+      "upstream": "n/a"
+    }
+  ]
+}

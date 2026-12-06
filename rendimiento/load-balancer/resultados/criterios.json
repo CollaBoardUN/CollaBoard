@@ -1,0 +1,125 @@
+{
+  "xmax_rps": {
+    "1": 145.3,
+    "2": 287.2,
+    "3": 421.2
+  },
+  "demanda_ms": {
+    "collaboration_api": 6.74,
+    "board_db": 1.36,
+    "gateway_y_reverse_proxy": 0.76,
+    "nivel_de_medida": "N=1, 400 VUs"
+  },
+  "xmax_predicho_rps": {
+    "1": 148.3,
+    "2": 296.5,
+    "3": 444.8
+  },
+  "little": [
+    {
+      "replicas": 1,
+      "vus": 10,
+      "x_por_r": 10.0
+    },
+    {
+      "replicas": 1,
+      "vus": 50,
+      "x_por_r": 50.2
+    },
+    {
+      "replicas": 1,
+      "vus": 100,
+      "x_por_r": 101.2
+    },
+    {
+      "replicas": 1,
+      "vus": 200,
+      "x_por_r": 202.5
+    },
+    {
+      "replicas": 1,
+      "vus": 400,
+      "x_por_r": 415.9
+    },
+    {
+      "replicas": 2,
+      "vus": 10,
+      "x_por_r": 10.0
+    },
+    {
+      "replicas": 2,
+      "vus": 50,
+      "x_por_r": 50.1
+    },
+    {
+      "replicas": 2,
+      "vus": 100,
+      "x_por_r": 100.5
+    },
+    {
+      "replicas": 2,
+      "vus": 200,
+      "x_por_r": 201.6
+    },
+    {
+      "replicas": 2,
+      "vus": 400,
+      "x_por_r": 405.9
+    },
+    {
+      "replicas": 3,
+      "vus": 10,
+      "x_por_r": 9.9
+    },
+    {
+      "replicas": 3,
+      "vus": 50,
+      "x_por_r": 50.0
+    },
+    {
+      "replicas": 3,
+      "vus": 100,
+      "x_por_r": 100.2
+    },
+    {
+      "replicas": 3,
+      "vus": 200,
+      "x_por_r": 201.0
+    },
+    {
+      "replicas": 3,
+      "vus": 400,
+      "x_por_r": 402.7
+    }
+  ],
+  "criterios": {
+    "escalado_2_replicas": {
+      "valor": 1.98,
+      "meta": ">= 1.8",
+      "ok": true
+    },
+    "escalado_3_replicas": {
+      "valor": 2.9,
+      "meta": ">= 2.4",
+      "ok": true
+    },
+    "caida_p95_nivel_clave": {
+      "valor": 58.5,
+      "nivel_vus": 200,
+      "meta": ">= 45 %",
+      "ok": true
+    },
+    "desviacion_reparto": {
+      "valor": 1.24,
+      "meta": "< 10 %",
+      "ok": true
+    },
+    "errores_max_pct": {
+      "valor": 0.0,
+      "meta": "0 %",
+      "ok": true
+    }
+  },
+  "resultado": "OK",
+  "corridas": 21
+}

@@ -1,0 +1,524 @@
+{
+  "project": "p4sec",
+  "allowed": {
+    "ok": 24,
+    "total": 24
+  },
+  "denied_data": {
+    "blocked": 51,
+    "total": 51
+  },
+  "denied_worker_app": {
+    "blocked": 10,
+    "total": 10
+  },
+  "egress": {
+    "blocked": 15,
+    "total": 15
+  },
+  "networks": {
+    "app": {
+      "full_name": "p4sec_app",
+      "driver": "bridge",
+      "internal": true,
+      "containers": [
+        "p4sec-auth-api-1",
+        "p4sec-chat-api-1",
+        "p4sec-collaboration-api-1",
+        "p4sec-collaboration-api-2",
+        "p4sec-collaboration-api-3",
+        "p4sec-gateway-1",
+        "p4sec-notification-api-1",
+        "p4sec-pixels-api-1",
+        "p4sec-pixels-ui-1",
+        "p4sec-pizarra-api-1",
+        "p4sec-reverse-proxy-1",
+        "p4sec-web-ssr-1"
+      ]
+    },
+    "edge": {
+      "full_name": "p4sec_edge",
+      "driver": "bridge",
+      "internal": false,
+      "containers": [
+        "p4sec-reverse-proxy-1"
+      ]
+    },
+    "net-board": {
+      "full_name": "p4sec_net-board",
+      "driver": "bridge",
+      "internal": true,
+      "containers": [
+        "p4sec-board-db-1",
+        "p4sec-collaboration-api-1",
+        "p4sec-collaboration-api-2",
+        "p4sec-collaboration-api-3"
+      ]
+    },
+    "net-canvas": {
+      "full_name": "p4sec_net-canvas",
+      "driver": "bridge",
+      "internal": true,
+      "containers": [
+        "p4sec-canvas-db-1",
+        "p4sec-pizarra-api-1"
+      ]
+    },
+    "net-mongo": {
+      "full_name": "p4sec_net-mongo",
+      "driver": "bridge",
+      "internal": true,
+      "containers": [
+        "p4sec-chat-api-1",
+        "p4sec-pixels-api-1",
+        "p4sec-pixels-nosqldb-1"
+      ]
+    },
+    "net-mq": {
+      "full_name": "p4sec_net-mq",
+      "driver": "bridge",
+      "internal": true,
+      "containers": [
+        "p4sec-message-worker-1",
+        "p4sec-notification-api-1",
+        "p4sec-rabbitmq-1"
+      ]
+    },
+    "net-notif": {
+      "full_name": "p4sec_net-notif",
+      "driver": "bridge",
+      "internal": true,
+      "containers": [
+        "p4sec-message-worker-1",
+        "p4sec-notification-api-1",
+        "p4sec-notification-db-1"
+      ]
+    },
+    "net-user": {
+      "full_name": "p4sec_net-user",
+      "driver": "bridge",
+      "internal": true,
+      "containers": [
+        "p4sec-auth-api-1",
+        "p4sec-user-db-1"
+      ]
+    }
+  },
+  "matrix": {
+    "reverse-proxy": {
+      "targets": {
+        "gateway:80": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "web-ssr:3000": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "pixels-ui:80": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "user-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "board-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "canvas-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "notification-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "pixels-nosqldb:27017": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "rabbitmq:5672": {
+          "open": false,
+          "expected": "DENY"
+        }
+      },
+      "egress_open": null
+    },
+    "gateway": {
+      "targets": {
+        "auth-api:8001": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "collaboration-api:8000": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "pizarra-api:8000": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "chat-api:8090": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "pixels-api:8000": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "notification-api:8080": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "user-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "board-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "canvas-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "notification-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "pixels-nosqldb:27017": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "rabbitmq:5672": {
+          "open": false,
+          "expected": "DENY"
+        }
+      },
+      "egress_open": false
+    },
+    "web-ssr": {
+      "targets": {
+        "gateway:8081": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "user-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "board-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "canvas-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "notification-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "pixels-nosqldb:27017": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "rabbitmq:5672": {
+          "open": false,
+          "expected": "DENY"
+        }
+      },
+      "egress_open": false
+    },
+    "auth-api": {
+      "targets": {
+        "user-db:5432": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "board-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "canvas-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "notification-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "pixels-nosqldb:27017": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "rabbitmq:5672": {
+          "open": false,
+          "expected": "DENY"
+        }
+      },
+      "egress_open": false
+    },
+    "collaboration-api": {
+      "targets": {
+        "pizarra-api:8000": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "notification-api:8080": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "user-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "board-db:5432": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "canvas-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "notification-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "pixels-nosqldb:27017": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "rabbitmq:5672": {
+          "open": false,
+          "expected": "DENY"
+        }
+      },
+      "egress_open": false
+    },
+    "pizarra-api": {
+      "targets": {
+        "collaboration-api:8000": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "user-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "board-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "canvas-db:5432": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "notification-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "pixels-nosqldb:27017": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "rabbitmq:5672": {
+          "open": false,
+          "expected": "DENY"
+        }
+      },
+      "egress_open": false
+    },
+    "chat-api": {
+      "targets": {
+        "collaboration-api:8000": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "notification-api:8080": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "user-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "board-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "canvas-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "notification-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "pixels-nosqldb:27017": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "rabbitmq:5672": {
+          "open": false,
+          "expected": "DENY"
+        }
+      },
+      "egress_open": false
+    },
+    "pixels-api": {
+      "targets": {
+        "user-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "board-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "canvas-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "notification-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "pixels-nosqldb:27017": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "rabbitmq:5672": {
+          "open": false,
+          "expected": "DENY"
+        }
+      },
+      "egress_open": false
+    },
+    "notification-api": {
+      "targets": {
+        "user-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "board-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "canvas-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "notification-db:5432": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "pixels-nosqldb:27017": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "rabbitmq:5672": {
+          "open": true,
+          "expected": "ALLOW"
+        }
+      },
+      "egress_open": false
+    },
+    "message-worker": {
+      "targets": {
+        "reverse-proxy:80": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "gateway:80": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "gateway:8081": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "web-ssr:3000": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "pixels-ui:80": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "auth-api:8001": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "collaboration-api:8000": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "pizarra-api:8000": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "chat-api:8090": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "pixels-api:8000": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "user-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "board-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "canvas-db:5432": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "notification-db:5432": {
+          "open": true,
+          "expected": "ALLOW"
+        },
+        "pixels-nosqldb:27017": {
+          "open": false,
+          "expected": "DENY"
+        },
+        "rabbitmq:5672": {
+          "open": true,
+          "expected": "ALLOW"
+        }
+      },
+      "egress_open": false
+    },
+    "user-db": {
+      "targets": {},
+      "egress_open": false
+    },
+    "board-db": {
+      "targets": {},
+      "egress_open": false
+    },
+    "canvas-db": {
+      "targets": {},
+      "egress_open": false
+    },
+    "notification-db": {
+      "targets": {},
+      "egress_open": false
+    },
+    "pixels-nosqldb": {
+      "targets": {},
+      "egress_open": false
+    },
+    "rabbitmq": {
+      "targets": {},
+      "egress_open": false
+    }
+  },
+  "fallos": []
+}
