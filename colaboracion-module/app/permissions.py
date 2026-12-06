@@ -12,7 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .auth import CurrentUser, get_current_user
-from .database import get_db
+from .database import end_read_transaction, get_db
 from .models import Board, BoardMember, BoardStatus, Role
 from .policy import (
     ROLE_DEFAULT_ACTION,
@@ -75,6 +75,8 @@ def require_action(action: Action | str):
     ) -> BoardAccess:
         board = get_active_board(db, board_id)
         role = get_role(db, board_id, user.id) if board else None
+        # P4 · P1: suelta la conexión antes de esperar hilo para el endpoint.
+        end_read_transaction(db)
         if board is None or role is None:
             raise HTTPException(status.HTTP_404_NOT_FOUND, "Tablero no encontrado")
         if not is_action_allowed(role, target_action):

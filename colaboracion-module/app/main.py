@@ -21,6 +21,7 @@ from .config import ALLOWED_ORIGINS, APP_THREADPOOL_TOKENS, AUTH_DEV_MODE
 from .database import get_db
 from .outbox import outbox_worker
 from .routers import boards, dev_auth, internal, invites
+from .routing import ReleaseSessionRoute
 
 log = logging.getLogger("collaboard.colaboracion")
 
@@ -55,6 +56,9 @@ app = FastAPI(
         "autorización interna sobre BoardDB."
     ),
 )
+
+# Rutas definidas aquí (p. ej. /health) también sueltan su conexión al terminar.
+app.router.route_class = ReleaseSessionRoute
 
 app.add_middleware(
     CORSMiddleware,

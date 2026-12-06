@@ -7,13 +7,17 @@ quepa en `max_connections` de PostgreSQL (100 por defecto):
     N x (DB_POOL_SIZE + DB_MAX_OVERFLOW + OUTBOX_DB_POOL_SIZE) = 3 x (15 + 10 + 2) = 81
 
 Los endpoints son síncronos y corren en el threadpool de AnyIO. Para que un hilo
-nunca espere una conexión que otro hilo retiene sin poder avanzar (el bloqueo
-`idle in transaction` del estudio de rendimiento del P3), `main.py` acota ese
-threadpool a APP_THREADPOOL_TOKENS < DB_POOL_SIZE + DB_MAX_OVERFLOW.
+nunca espere una conexión (el bloqueo `idle in transaction` del estudio de
+rendimiento del P3, que se repetía con carga sostenida):
+  - cada turno del threadpool devuelve su conexión al terminar: la dependencia de
+    permisos con `end_read_transaction` y el endpoint con `ReleaseSessionRoute`
+    (routing.py), antes de serializar la respuesta;
+  - `main.py` acota el threadpool a APP_THREADPOOL_TOKENS < DB_POOL_SIZE +
+    DB_MAX_OVERFLOW, así siempre hay una conexión libre para cada hilo.
 """
 
 from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from .config import (
     DATABASE_URL,
@@ -60,6 +64,20 @@ OutboxSessionLocal = sessionmaker(bind=outbox_engine, autoflush=False, expire_on
 
 class Base(DeclarativeBase):
     """Clase madre de todos los modelos (tablas)."""
+
+
+def end_read_transaction(db: Session) -> None:
+    """Termina la transacción de solo lectura y devuelve la conexión al pool.
+
+    Para dependencias que consultan la BD en un turno del threadpool distinto al del
+    endpoint (p. ej. `require_action`): sin esto la petición retiene la conexión
+    mientras espera un hilo para el endpoint (ver routing.py). Con
+    expire_on_commit=False los objetos siguen cargados y ligados a la sesión; el
+    endpoint abre otra transacción si vuelve a consultar. No hace nada si hay cambios
+    sin guardar.
+    """
+    if db.in_transaction() and not (db.new or db.dirty or db.deleted):
+        db.commit()
 
 
 def get_db():

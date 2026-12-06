@@ -13,8 +13,9 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 from ..config import JWT_ALGORITHM, JWT_ISSUER, JWT_SECRET
+from ..routing import ReleaseSessionRoute
 
-router = APIRouter(prefix="/dev", tags=["Solo desarrollo"])
+router = APIRouter(prefix="/dev", tags=["Solo desarrollo"], route_class=ReleaseSessionRoute)
 
 
 class DevLogin(BaseModel):

@@ -44,13 +44,18 @@ from ..policy import (
     permissions_for_role,
     policy_as_dict,
 )
+from ..routing import ReleaseSessionRoute
 from ..schemas import (
     InternalAccessOut,
     InternalBoardMetadataUpdate,
     InternalRecipientsOut,
 )
 
-router = APIRouter(prefix="/internal", tags=["Interno (PDP entre servicios)"])
+router = APIRouter(
+    prefix="/internal",
+    tags=["Interno (PDP entre servicios)"],
+    route_class=ReleaseSessionRoute,
+)
 _bearer = HTTPBearer(auto_error=False)
 
 

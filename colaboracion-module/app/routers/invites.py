@@ -28,9 +28,10 @@ from ..models import ROLE_RANK, BoardMember, BoardStatus, Invite, Role
 from ..outbox import enqueue_invite_accepted, request_dispatch
 from ..permissions import BoardAccess, get_role, require_action
 from ..policy import Action
+from ..routing import ReleaseSessionRoute
 from ..schemas import InviteCreate, InviteOut, InvitePreview, JoinResult
 
-router = APIRouter(tags=["Invitaciones"])
+router = APIRouter(tags=["Invitaciones"], route_class=ReleaseSessionRoute)
 
 
 def _as_utc(dt: datetime | None) -> datetime | None:

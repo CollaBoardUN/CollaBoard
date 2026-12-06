@@ -21,9 +21,10 @@ from ..models import Board, BoardMember, BoardStatus, Invite, Role, utcnow
 from ..outbox import enqueue_board_cleanup, request_dispatch
 from ..permissions import BoardAccess, require_action
 from ..policy import Action, is_action_allowed
+from ..routing import ReleaseSessionRoute
 from ..schemas import BoardCreate, BoardOut, BoardUpdate, MemberOut, MemberRoleUpdate
 
-router = APIRouter(prefix="/boards", tags=["Tableros"])
+router = APIRouter(prefix="/boards", tags=["Tableros"], route_class=ReleaseSessionRoute)
 
 
 def _count_members(db: Session, board_id: str) -> int:
