@@ -17,6 +17,16 @@ BOARD_DATABASE_URL = os.getenv(
 )
 DATABASE_URL = BOARD_DATABASE_URL
 
+# P4 · P1 Load Balancer: pool por réplica (ver database.py para el cálculo con N réplicas).
+DB_POOL_SIZE = int(os.getenv("DB_POOL_SIZE", "15"))
+DB_MAX_OVERFLOW = int(os.getenv("DB_MAX_OVERFLOW", "10"))
+DB_POOL_TIMEOUT_SECONDS = float(os.getenv("DB_POOL_TIMEOUT_SECONDS", "5.0"))
+OUTBOX_DB_POOL_SIZE = int(os.getenv("OUTBOX_DB_POOL_SIZE", "2"))
+# Hilos para endpoints síncronos: menos que las conexiones del pool principal.
+APP_THREADPOOL_TOKENS = int(
+    os.getenv("APP_THREADPOOL_TOKENS", str(max(1, DB_POOL_SIZE + DB_MAX_OVERFLOW - 5)))
+)
+
 # Debe ser EXACTAMENTE la misma clave y algoritmo que usa el módulo de auth (Go)
 # para firmar los tokens JWT.
 JWT_SECRET = os.getenv("JWT_SECRET", "cambia-esto-por-la-clave-del-equipo")

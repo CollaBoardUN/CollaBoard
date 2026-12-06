@@ -13,11 +13,19 @@ Reglas de confiabilidad (plan P2, secciones 4 y 6):
   - Cuando terminan las tareas de limpieza de un tablero en estado `deleting`, el
     tablero pasa a `deleted` (no se reconoce el borrado físico total antes de completar
     la limpieza remota).
+
+Varias réplicas (P4 · P1 Load Balancer, ADR 0022):
+  - Cada réplica de collaboration-api corre su propio despachador. El lote se lee con
+    `SELECT ... FOR UPDATE SKIP LOCKED`: una fila pendiente la toma una sola réplica y
+    las demás la saltan sin esperar, así ningún evento se envía dos veces.
+  - Cada envío deja la línea `outbox delivery event_id=... replica=...` en el log, que
+    permite contar entregas por evento y por réplica en las pruebas.
 """
 
 import asyncio
 import contextlib
 import logging
+import socket
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -36,7 +44,7 @@ from .config import (
     OUTBOX_POLL_SECONDS,
     PIZARRA_INTERNAL_URL,
 )
-from .database import SessionLocal
+from .database import OutboxSessionLocal
 from .models import Board, BoardStatus, OutboxEvent, OutboxStatus, Role, utcnow
 
 log = logging.getLogger("collaboard.colaboracion.outbox")
@@ -44,6 +52,9 @@ log = logging.getLogger("collaboard.colaboracion.outbox")
 KIND_NOTIFICATION = "notification.event"
 KIND_CLEANUP_CANVAS = "cleanup.canvas"
 KIND_CLEANUP_CHAT = "cleanup.chat"
+
+# Nombre del contenedor (Docker usa el id corto como hostname): identifica la réplica.
+REPLICA_ID = socket.gethostname()
 
 
 def enqueue_invite_accepted(
@@ -134,7 +145,15 @@ def _is_delivered(kind: str, status_code: int) -> bool:
 
 def _refresh_board_deletion_state(db: Session, board_id: str) -> None:
     """Marca el tablero como 'deleted' solo cuando Canvas y Chat completaron su limpieza."""
-    board = db.get(Board, board_id)
+    # Con varias réplicas, Canvas y Chat pueden despacharse en réplicas distintas a la vez.
+    # Bloquear la fila del tablero serializa esta comprobación: la segunda réplica espera
+    # al commit de la primera y ya ve su limpieza como 'sent' (READ COMMITTED).
+    board = db.scalar(
+        select(Board)
+        .where(Board.id == board_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
     if board is None or board.status != BoardStatus.deleting.value:
         return
 
@@ -164,11 +183,16 @@ async def dispatch_pending_once(
     delivered_count = 0
 
     try:
-        with SessionLocal() as db:
+        with OutboxSessionLocal() as db:
             stmt = select(OutboxEvent).where(OutboxEvent.status == OutboxStatus.pending.value)
             if not ignore_schedule:
                 stmt = stmt.where(OutboxEvent.next_attempt_at <= now)
-            pending = list(db.scalars(stmt.order_by(OutboxEvent.created_at).limit(limit)).all())
+            # Las filas quedan bloqueadas hasta el commit del lote; otra réplica las salta.
+            # (SQLite, usado solo en tests, ignora la cláusula.)
+            stmt = (
+                stmt.order_by(OutboxEvent.created_at).limit(limit).with_for_update(skip_locked=True)
+            )
+            pending = list(db.scalars(stmt).all())
 
             for item in pending:
                 headers = {
@@ -188,6 +212,13 @@ async def dispatch_pending_once(
                             headers=headers,
                         )
 
+                    log.info(
+                        "outbox delivery event_id=%s kind=%s status=%s replica=%s",
+                        item.event_id,
+                        item.kind,
+                        resp.status_code,
+                        REPLICA_ID,
+                    )
                     if _is_delivered(item.kind, resp.status_code):
                         item.status = OutboxStatus.sent.value
                         item.sent_at = utcnow()

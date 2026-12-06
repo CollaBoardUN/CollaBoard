@@ -11,12 +11,13 @@ import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+import anyio.to_thread
 from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from .config import ALLOWED_ORIGINS, AUTH_DEV_MODE
+from .config import ALLOWED_ORIGINS, APP_THREADPOOL_TOKENS, AUTH_DEV_MODE
 from .database import get_db
 from .outbox import outbox_worker
 from .routers import boards, dev_auth, internal, invites
@@ -35,6 +36,9 @@ if not _app_log.handlers:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    # P4 · P1: los endpoints síncronos usan este threadpool; se acota por debajo del
+    # pool de conexiones para que ningún hilo espere una conexión indefinidamente.
+    anyio.to_thread.current_default_thread_limiter().total_tokens = APP_THREADPOOL_TOKENS
     await outbox_worker.start()
     try:
         yield
