@@ -1,0 +1,508 @@
+<mxfile host="app.diagrams.net" scale="1" border="0">
+  <diagram id="vista-despliegue-p4-p1" name="Despliegue P4 · P1 (Load Balancer)">
+    <mxGraphModel dx="3213" dy="1157" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="despliegue-s1-1" parent="1" style="rounded=0;html=1;dashed=1;dashPattern=6 4;fillColor=none;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="1340" width="770" x="160" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-2" parent="1" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#000000;align=right;" value="&lt;b&gt;LAN&lt;/b&gt;" vertex="1">
+          <mxGeometry height="26" width="90" x="830" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-3" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=30;flipH=1;fillColor=#F2F2F2;strokeColor=#000000;darkOpacity=0.04;darkOpacity2=0.1;" value="" vertex="1">
+          <mxGeometry height="1260" width="680" x="200" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-4" parent="1" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#000000;align=center;fontSize=13;" value="&lt;b&gt;Node 1&lt;/b&gt;" vertex="1">
+          <mxGeometry height="26" width="90" x="650" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-6" parent="1" style="shape=module;jettyWidth=20;jettyHeight=8;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#000000;fontStyle=1;spacingLeft=10;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="web-ssr" vertex="1">
+          <mxGeometry height="50" width="140" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-7" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="310" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-8" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Node.js 24&lt;br&gt;(web-ssr)" vertex="1">
+          <mxGeometry height="40" width="125" x="325" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-9" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="195" as="sourcePoint" />
+            <mxPoint x="200" y="195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-10" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="195" as="sourcePoint" />
+            <mxPoint x="310" y="195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-11" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="3000" vertex="1">
+          <mxGeometry height="16" width="40" x="245" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-12" parent="1" style="shape=module;jettyWidth=20;jettyHeight=8;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#000000;fontStyle=1;spacingLeft=10;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="reverse-proxy&lt;br&gt;&lt;font style=&quot;font-size: 9px; font-weight: normal;&quot;&gt;Reverse Proxy (TLS)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="140" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-13" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="310" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-14" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Nginx Alpine&lt;br&gt;(reverse-proxy)" vertex="1">
+          <mxGeometry height="40" width="125" x="325" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-15" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="272" as="sourcePoint" />
+            <mxPoint x="200" y="272" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-16" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="8088" vertex="1">
+          <mxGeometry height="16" width="40" x="146" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-17" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="272" as="sourcePoint" />
+            <mxPoint x="310" y="272" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-18" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#6B7280;" value="80" vertex="1">
+          <mxGeometry height="16" width="74" x="228" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-23" parent="1" style="shape=module;jettyWidth=20;jettyHeight=8;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#000000;fontStyle=1;spacingLeft=10;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="auth" vertex="1">
+          <mxGeometry height="50" width="140" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-24" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="310" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-25" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Go 1.23&lt;br&gt;(auth)" vertex="1">
+          <mxGeometry height="40" width="125" x="325" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-26" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="495" as="sourcePoint" />
+            <mxPoint x="200" y="495" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-27" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="495" as="sourcePoint" />
+            <mxPoint x="310" y="495" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-28" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="8001" vertex="1">
+          <mxGeometry height="16" width="40" x="245" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-29" parent="1" style="shape=module;jettyWidth=20;jettyHeight=8;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#000000;fontStyle=1;spacingLeft=10;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="collaboration" vertex="1">
+          <mxGeometry height="50" width="140" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-collab-r3" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1"><mxGeometry height="70" width="165" x="320" y="550" as="geometry" /></mxCell><mxCell id="p1-collab-r2" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1"><mxGeometry height="70" width="165" x="315" y="555" as="geometry" /></mxCell><mxCell id="despliegue-s1-30" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="310" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-31" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Python / FastAPI&lt;br&gt;(collaboration) ×3" vertex="1">
+          <mxGeometry height="40" width="125" x="325" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-32" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="595" as="sourcePoint" />
+            <mxPoint x="200" y="595" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-33" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="595" as="sourcePoint" />
+            <mxPoint x="310" y="595" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-34" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="8000" vertex="1">
+          <mxGeometry height="16" width="40" x="245" y="577" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-35" parent="1" style="shape=module;jettyWidth=20;jettyHeight=8;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#000000;fontStyle=1;spacingLeft=10;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="pizarra" vertex="1">
+          <mxGeometry height="50" width="140" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-36" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="310" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-37" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Python / FastAPI&lt;br&gt;(pizarra)" vertex="1">
+          <mxGeometry height="40" width="125" x="325" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-38" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="695" as="sourcePoint" />
+            <mxPoint x="200" y="695" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-39" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="695" as="sourcePoint" />
+            <mxPoint x="310" y="695" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-40" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="8000" vertex="1">
+          <mxGeometry height="16" width="40" x="245" y="678" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-41" parent="1" style="shape=module;jettyWidth=20;jettyHeight=8;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#000000;fontStyle=1;spacingLeft=10;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="chat" vertex="1">
+          <mxGeometry height="50" width="140" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-42" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="310" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-43" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Java 21 / Spring&lt;br&gt;(chat)" vertex="1">
+          <mxGeometry height="40" width="125" x="325" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-44" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="795" as="sourcePoint" />
+            <mxPoint x="200" y="795" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-45" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="795" as="sourcePoint" />
+            <mxPoint x="310" y="795" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-46" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="8090" vertex="1">
+          <mxGeometry height="16" width="40" x="245" y="778" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-47" parent="1" style="shape=module;jettyWidth=20;jettyHeight=8;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#000000;fontStyle=1;spacingLeft=10;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="pixels" vertex="1">
+          <mxGeometry height="50" width="140" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-48" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="310" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-49" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Rust / Axum&lt;br&gt;(pixels)" vertex="1">
+          <mxGeometry height="40" width="125" x="325" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-50" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="895" as="sourcePoint" />
+            <mxPoint x="200" y="895" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-51" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="895" as="sourcePoint" />
+            <mxPoint x="310" y="895" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-52" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="8000" vertex="1">
+          <mxGeometry height="16" width="40" x="245" y="878" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-53" parent="1" style="shape=module;jettyWidth=20;jettyHeight=8;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#000000;fontStyle=1;spacingLeft=10;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="notification" vertex="1">
+          <mxGeometry height="50" width="140" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-54" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="310" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-55" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value=".NET 8 / C#&lt;br&gt;(notification)" vertex="1">
+          <mxGeometry height="40" width="125" x="325" y="1075" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-56" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="1095" as="sourcePoint" />
+            <mxPoint x="200" y="1095" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-57" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="1095" as="sourcePoint" />
+            <mxPoint x="310" y="1095" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-58" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="8080" vertex="1">
+          <mxGeometry height="16" width="40" x="245" y="1078" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-59" parent="1" style="shape=module;jettyWidth=20;jettyHeight=8;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#000000;fontStyle=1;spacingLeft=10;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="message-worker" vertex="1">
+          <mxGeometry height="50" width="140" y="1170" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-60" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="310" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-61" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value=".NET 8 Worker&lt;br&gt;(message-worker)" vertex="1">
+          <mxGeometry height="40" width="125" x="325" y="1175" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-62" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="1195" as="sourcePoint" />
+            <mxPoint x="200" y="1195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-63" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="1195" as="sourcePoint" />
+            <mxPoint x="310" y="1195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-64" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="600" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-65" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="PostgreSQL 16&lt;br&gt;(user-db)" vertex="1">
+          <mxGeometry height="40" width="125" x="615" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-66" parent="1" style="shape=cylinder3;html=1;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#000000;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="user-db&lt;br&gt;(PostgreSQL)" vertex="1">
+          <mxGeometry height="70" width="120" x="1010" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-67" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="765" y="197" as="sourcePoint" />
+            <mxPoint x="880" y="197" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-68" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1010" y="197" as="sourcePoint" />
+            <mxPoint x="880" y="197" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-69" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="5432" vertex="1">
+          <mxGeometry height="16" width="40" x="778" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-71" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="600" y="274" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-72" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="PostgreSQL 16&lt;br&gt;(board-db)" vertex="1">
+          <mxGeometry height="40" width="125" x="615" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-73" parent="1" style="shape=cylinder3;html=1;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#000000;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="board-db&lt;br&gt;(PostgreSQL)" vertex="1">
+          <mxGeometry height="70" width="120" x="1010" y="274" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-74" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="765" y="311" as="sourcePoint" />
+            <mxPoint x="880" y="311" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-75" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1010" y="311" as="sourcePoint" />
+            <mxPoint x="880" y="311" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-76" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="5432" vertex="1">
+          <mxGeometry height="16" width="40" x="778" y="297" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-78" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="600" y="388" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-79" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="PostgreSQL 16&lt;br&gt;(canvas-db)" vertex="1">
+          <mxGeometry height="40" width="125" x="615" y="403" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-80" parent="1" style="shape=cylinder3;html=1;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#000000;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="canvas-db&lt;br&gt;(PostgreSQL)" vertex="1">
+          <mxGeometry height="70" width="120" x="1010" y="388" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-81" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="765" y="425" as="sourcePoint" />
+            <mxPoint x="880" y="425" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-82" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1010" y="425" as="sourcePoint" />
+            <mxPoint x="880" y="425" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-83" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="5432" vertex="1">
+          <mxGeometry height="16" width="40" x="780" y="411" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-85" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="600" y="502" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-86" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="PostgreSQL 16&lt;br&gt;(notification-db)" vertex="1">
+          <mxGeometry height="40" width="125" x="615" y="517" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-87" parent="1" style="shape=cylinder3;html=1;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#000000;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="notification-db&lt;br&gt;(PostgreSQL)" vertex="1">
+          <mxGeometry height="70" width="120" x="1010" y="502" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-88" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="765" y="539" as="sourcePoint" />
+            <mxPoint x="880" y="539" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-89" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1010" y="539" as="sourcePoint" />
+            <mxPoint x="880" y="539" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-90" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="5432" vertex="1">
+          <mxGeometry height="16" width="40" x="778" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-92" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="75" width="165" x="600" y="626" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-93" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;strokeColor=#15803D;" value="MongoDB 7&lt;br&gt;(pixels-nosqldb)" vertex="1">
+          <mxGeometry height="40" width="125" x="615" y="643" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-94" parent="1" style="shape=cylinder3;html=1;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#000000;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="pixels-nosqldb&lt;br&gt;(MongoDB)" vertex="1">
+          <mxGeometry height="70" width="120" x="1010" y="626" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-95" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="765" y="663" as="sourcePoint" />
+            <mxPoint x="880" y="663" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-96" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1010" y="663" as="sourcePoint" />
+            <mxPoint x="880" y="663" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-97" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="27017" vertex="1">
+          <mxGeometry height="16" width="44" x="778" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-99" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="75" width="165" x="600" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-100" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="RabbitMQ 3.13&lt;br&gt;(AMQP Broker)" vertex="1">
+          <mxGeometry height="40" width="125" x="615" y="777" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-101" parent="1" style="shape=process;html=1;whiteSpace=wrap;size=0.08;fillColor=#FFFFFF;strokeColor=#000000;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="rabbitmq&lt;br&gt;(Broker AMQP)" vertex="1">
+          <mxGeometry height="55" width="120" x="1010" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-102" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="765" y="797" as="sourcePoint" />
+            <mxPoint x="880" y="797" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-103" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1010" y="797" as="sourcePoint" />
+            <mxPoint x="880" y="797" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-104" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="5672 · 15672" vertex="1">
+          <mxGeometry height="16" width="80" x="765" y="784" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-106" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1">
+          <mxGeometry height="70" width="165" x="310" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-107" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Nginx / Static&lt;br&gt;(pixels-ui)" vertex="1">
+          <mxGeometry height="40" width="125" x="325" y="975" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-108" parent="1" style="shape=module;jettyWidth=20;jettyHeight=8;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#000000;fontStyle=1;spacingLeft=10;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="pixels-ui&lt;br&gt;(Web SPA)" vertex="1">
+          <mxGeometry height="50" width="140" x="0" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-109" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="995" as="sourcePoint" />
+            <mxPoint x="310" y="995" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="despliegue-s1-111" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#6B7280;" value="80" vertex="1">
+          <mxGeometry height="16" width="40" x="245" y="978" as="geometry" />
+        </mxCell>
+        <mxCell id="despliegue-s1-117" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;align=left;verticalAlign=top;spacing=6;fontFamily=Helvetica;fontSize=10;" value="&lt;b&gt;Convenciones &lt;br&gt;Redes&lt;/b&gt; (todas &lt;i&gt;internal: true&lt;/i&gt; salvo edge, la única con salida al host):&lt;br&gt;· edge: reverse-proxy&lt;br&gt;· app: reverse-proxy, gateway, web-ssr, pixels-ui, auth, collaboration ×3, pizarra, chat, pixels, notification&lt;br&gt;· net-user: auth, user-db&lt;br&gt;· net-board: collaboration ×3, board-db&lt;br&gt;· net-canvas: pizarra, canvas-db&lt;br&gt;· net-notif: notification, message-worker, notification-db&lt;br&gt;· net-mongo: chat, pixels, pixels-nosqldb&lt;br&gt;· net-mq: notification, message-worker, rabbitmq&lt;br&gt;&lt;br&gt;Etiqueta bajo cada contenedor: redes a las que pertenece. Número sobre la línea punteada: puerto del contenedor. Número sobre la flecha: puerto publicado en el host (solo reverse-proxy: 8088 y 8443). ×3: réplicas idénticas del mismo contenedor (&lt;i&gt;docker compose up --scale collaboration-api=3&lt;/i&gt;), cada una en app y net-board. Dentro de las redes el tráfico sigue en HTTP.&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#09;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#09;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#09;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#09;&lt;/span&gt;Deployed in&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="380" width="250" x="940" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="net-app" parent="1" style="rounded=1;arcSize=6;html=1;dashed=1;dashPattern=4 3;strokeWidth=1.5;fillColor=none;strokeColor=#6B7280;verticalAlign=top;align=left;spacingLeft=6;fontFamily=Helvetica;fontSize=9;fontColor=#000000;" value="&lt;b&gt;app&lt;/b&gt; · internal: true" vertex="1">
+          <mxGeometry height="1022" width="250" x="245" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="net-edge-gw" parent="1" style="rounded=1;arcSize=6;html=1;dashed=1;dashPattern=4 3;strokeWidth=1.5;fillColor=none;strokeColor=#6B7280;verticalAlign=top;align=left;spacingLeft=6;fontFamily=Helvetica;fontSize=9;fontColor=#000000;" value="&lt;b&gt;edge&lt;/b&gt;" vertex="1">
+          <mxGeometry height="106" width="185" x="295" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="net-user" parent="1" style="rounded=1;arcSize=6;html=1;dashed=1;dashPattern=4 3;strokeWidth=1.5;fillColor=none;strokeColor=#6B7280;verticalAlign=top;align=left;spacingLeft=6;fontFamily=Helvetica;fontSize=9;fontColor=#000000;" value="&lt;b&gt;net-user&lt;/b&gt; · internal: true" vertex="1">
+          <mxGeometry height="108" width="227" x="595" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="net-board" parent="1" style="rounded=1;arcSize=6;html=1;dashed=1;dashPattern=4 3;strokeWidth=1.5;fillColor=none;strokeColor=#6B7280;verticalAlign=top;align=left;spacingLeft=6;fontFamily=Helvetica;fontSize=9;fontColor=#000000;" value="&lt;b&gt;net-board&lt;/b&gt; · internal: true" vertex="1">
+          <mxGeometry height="108" width="227" x="595" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="net-canvas" parent="1" style="rounded=1;arcSize=6;html=1;dashed=1;dashPattern=4 3;strokeWidth=1.5;fillColor=none;strokeColor=#6B7280;verticalAlign=top;align=left;spacingLeft=6;fontFamily=Helvetica;fontSize=9;fontColor=#000000;" value="&lt;b&gt;net-canvas&lt;/b&gt; · internal: true" vertex="1">
+          <mxGeometry height="108" width="227" x="595" y="372" as="geometry" />
+        </mxCell>
+        <mxCell id="net-notif" parent="1" style="rounded=1;arcSize=6;html=1;dashed=1;dashPattern=4 3;strokeWidth=1.5;fillColor=none;strokeColor=#6B7280;verticalAlign=top;align=left;spacingLeft=6;fontFamily=Helvetica;fontSize=9;fontColor=#000000;" value="&lt;b&gt;net-notif&lt;/b&gt; · internal: true" vertex="1">
+          <mxGeometry height="108" width="227" x="595" y="486" as="geometry" />
+        </mxCell>
+        <mxCell id="net-mongo" parent="1" style="rounded=1;arcSize=6;html=1;dashed=1;dashPattern=4 3;strokeWidth=1.5;fillColor=none;strokeColor=#6B7280;verticalAlign=top;align=left;spacingLeft=6;fontFamily=Helvetica;fontSize=9;fontColor=#000000;" value="&lt;b&gt;net-mongo&lt;/b&gt; · internal: true" vertex="1">
+          <mxGeometry height="113" width="227" x="595" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="net-mq" parent="1" style="rounded=1;arcSize=6;html=1;dashed=1;dashPattern=4 3;strokeWidth=1.5;fillColor=none;strokeColor=#6B7280;verticalAlign=top;align=left;spacingLeft=6;fontFamily=Helvetica;fontSize=9;fontColor=#000000;" value="&lt;b&gt;net-mq&lt;/b&gt; · internal: true" vertex="1">
+          <mxGeometry height="113" width="227" x="595" y="744" as="geometry" />
+        </mxCell>
+        <mxCell id="ar-8443" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="294" as="sourcePoint" />
+            <mxPoint x="200" y="294" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lb-8443" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="8443" vertex="1">
+          <mxGeometry height="16" width="40" x="146" y="277" as="geometry" />
+        </mxCell>
+        <mxCell id="ln-443" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="294" as="sourcePoint" />
+            <mxPoint x="310" y="294" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lb-443" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="443" vertex="1">
+          <mxGeometry height="16" width="104" x="213" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="note-tls" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;align=left;verticalAlign=top;spacing=6;fontFamily=Helvetica;fontSize=9;fontColor=#000000;" value="&lt;b&gt;reverse-proxy&lt;/b&gt; (Nginx Alpine) es el único contenedor en edge: publica 8088 y 8443, termina TLS 1.2/1.3 en 443 y el 8088 redirige a HTTPS. Reenvía en HTTP por app al &lt;b&gt;gateway&lt;/b&gt; (Nginx Alpine, solo app), que enruta las APIs y balancea las réplicas de collaboration (upstream &lt;i&gt;least_conn&lt;/i&gt;)." vertex="1">
+          <mxGeometry height="120" width="215" x="-230" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="PmxM97HZsEVJkt8hRelQ-1" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="995" as="sourcePoint" />
+            <mxPoint x="200" y="995" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PmxM97HZsEVJkt8hRelQ-3" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="1154" as="sourcePoint" />
+            <mxPoint x="950" y="1154" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="chip-web" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="app" vertex="1">
+          <mxGeometry height="14" width="27" x="448" y="231" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-gw" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="edge · app" vertex="1">
+          <mxGeometry height="15" width="58" x="417" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-gateway-art" parent="1" style="shape=module;jettyWidth=20;jettyHeight=8;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#000000;fontStyle=1;spacingLeft=10;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="gateway&lt;br&gt;&lt;font style=&quot;font-size: 9px; font-weight: normal;&quot;&gt;API Gateway +&lt;br&gt;Load Balancer&lt;/font&gt;" vertex="1"><mxGeometry height="50" width="140" y="370" as="geometry" /></mxCell><mxCell id="p1-gateway-node" parent="1" style="shape=cube;html=1;whiteSpace=wrap;size=12;flipH=1;fillColor=#FFFFFF;strokeColor=#000000;darkOpacity=0.03;darkOpacity2=0.08;" value="" vertex="1"><mxGeometry height="70" width="165" x="310" y="360" as="geometry" /></mxCell><mxCell id="p1-gateway-env" parent="1" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#EEF2F7;strokeColor=#4B5563;fontStyle=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Nginx Alpine&lt;br&gt;(gateway)" vertex="1"><mxGeometry height="40" width="125" x="325" y="375" as="geometry" /></mxCell><mxCell id="p1-gateway-dep" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=8;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="deployed in"><mxGeometry relative="1" as="geometry"><mxPoint x="140" y="395" as="sourcePoint" /><mxPoint x="200" y="395" as="targetPoint" /></mxGeometry></mxCell><mxCell id="p1-gateway-ln" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;dashed=1;dashPattern=2 2;strokeColor=#6B7280;" value=""><mxGeometry relative="1" as="geometry"><mxPoint x="200" y="395" as="sourcePoint" /><mxPoint x="310" y="395" as="targetPoint" /></mxGeometry></mxCell><mxCell id="p1-gateway-port" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;" value="80" vertex="1"><mxGeometry height="16" width="40" x="245" y="375" as="geometry" /></mxCell><mxCell id="p1-gateway-chip" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="app" vertex="1"><mxGeometry height="14" width="27" x="448" y="434" as="geometry" /></mxCell><mxCell id="chip-auth" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="app · net-user" vertex="1">
+          <mxGeometry height="15" width="75" x="400" y="534" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-collab" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="app · net-board" vertex="1">
+          <mxGeometry height="15" width="80" x="395" y="634" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-piz" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="app · net-canvas" vertex="1">
+          <mxGeometry height="15" width="84" x="391" y="734" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-chat" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="app · net-mongo" vertex="1">
+          <mxGeometry height="15" width="80" x="395" y="834" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-pix" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="app · net-mongo" vertex="1">
+          <mxGeometry height="15" width="80" x="395" y="934" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-not" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="app · net-notif · net-mq" vertex="1">
+          <mxGeometry height="15" width="119" x="356" y="1134" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-wrk" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="net-notif · net-mq (sin app)" vertex="1">
+          <mxGeometry height="15" width="137" x="338" y="1234" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-user-db" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="net-user" vertex="1">
+          <mxGeometry height="13" width="51" x="714" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-board-db" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="net-board" vertex="1">
+          <mxGeometry height="13" width="55" x="710" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-canvas-db" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="net-canvas" vertex="1">
+          <mxGeometry height="13" width="60" x="705" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-notif-db" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="net-notif" vertex="1">
+          <mxGeometry height="13" width="55" x="710" y="574" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-mongo" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="net-mongo" vertex="1">
+          <mxGeometry height="13" width="55" x="710" y="703" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-mq" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="net-mq" vertex="1">
+          <mxGeometry height="13" width="42" x="723" y="837" as="geometry" />
+        </mxCell>
+        <mxCell id="chip-pxui" parent="1" style="rounded=1;arcSize=30;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontColor=#000000;fontFamily=Helvetica;fontSize=8;" value="app" vertex="1">
+          <mxGeometry height="14" width="27" x="448" y="1034" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
