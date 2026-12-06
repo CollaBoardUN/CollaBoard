@@ -109,40 +109,22 @@
         <mxCell id="p1-cc-rpgw-l" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#000000;fontColor=#000000;" value="HTTP + WS" vertex="1">
           <mxGeometry height="30" width="70" x="428" y="417" as="geometry" />
         </mxCell>
-        <mxCell id="cc-26" parent="1" style="shape=providedRequiredInterface;html=1;verticalLabelPosition=bottom;fillColor=#FFFFFF;strokeColor=#000000;strokeColor=#000000;rotation=90;" value="" vertex="1">
-          <mxGeometry height="14" width="14" x="353" y="524" as="geometry" />
-        </mxCell>
-        <mxCell id="cc-27" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#000000;fontColor=#000000;" value="HTTPS + WSS" vertex="1">
-          <mxGeometry height="30" width="100" x="371" y="516" as="geometry" />
-        </mxCell>
-        <mxCell id="cc-28" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeColor=#000000;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="360" y="480" as="sourcePoint" />
-            <mxPoint x="360" y="531" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="cc-29" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeColor=#000000;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="360" y="531" as="sourcePoint" />
-            <mxPoint x="360" y="580" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="cc-30" parent="1" style="shape=providedRequiredInterface;html=1;verticalLabelPosition=bottom;fillColor=#FFFFFF;strokeColor=#000000;strokeColor=#000000;rotation=270;" value="" vertex="1">
-          <mxGeometry height="14" width="14" x="283" y="524" as="geometry" />
+          <mxGeometry height="14" width="14" x="318" y="524" as="geometry" />
         </mxCell>
         <mxCell id="cc-31" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#000000;fontColor=#000000;" value="HTTP" vertex="1">
-          <mxGeometry height="30" width="38" x="230" y="515" as="geometry" />
+          <mxGeometry height="30" width="38" x="280" y="515" as="geometry" />
         </mxCell>
         <mxCell id="cc-32" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeColor=#000000;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="290" y="480" as="sourcePoint" />
-            <mxPoint x="290" y="531" as="targetPoint" />
+            <mxPoint x="325" y="480" as="sourcePoint" />
+            <mxPoint x="325" y="531" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="cc-33" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeColor=#000000;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="290" y="531" as="sourcePoint" />
-            <mxPoint x="290" y="580" as="targetPoint" />
+            <mxPoint x="325" y="531" as="sourcePoint" />
+            <mxPoint x="325" y="580" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="cc-34" parent="1" style="shape=providedRequiredInterface;html=1;verticalLabelPosition=bottom;fillColor=#FFFFFF;strokeColor=#000000;strokeColor=#000000;rotation=90;" value="" vertex="1">

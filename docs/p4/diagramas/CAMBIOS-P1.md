@@ -51,11 +51,10 @@ salen de la configuración de cada uno:
 
 | Conector | Protocolo | Origen en la configuración |
 |---|---|---|
-| Browser → `reverse-proxy` | HTTPS / WSS | puertos 8088/8443 publicados por `reverse-proxy` |
+| Browser → `reverse-proxy` | HTTPS / WSS | puertos 8088/8443 publicados por `reverse-proxy`; incluye las llamadas de las SPA ya cargadas en el navegador |
 | `reverse-proxy` → `gateway` | HTTP + WS | `/api/*` y `/ws/*` (`reverse-proxy/templates/snippets/api-gateway-proxy.conf.template`) |
 | `reverse-proxy` → `web-ssr` | HTTP | páginas, BFF y estáticos (`reverse-proxy/.../web-routes.conf.template`) |
 | `reverse-proxy` → `pixels-ui` | HTTP | `/pixels/*` (mismo archivo) |
-| `pixels-ui` → `reverse-proxy` | HTTPS + WSS | `VITE_BACKEND_HTTP_URL` / `VITE_BACKEND_WS_URL` = `https://localhost:8443` |
 | `web-ssr` → `gateway` | HTTP/REST | `GATEWAY_INTERNAL_URL` = `http://gateway:8081` |
 | `gateway` → servicios | sin cambios | `gateway/templates/snippets/api-routes.conf.template` |
 
@@ -66,6 +65,18 @@ conectores lleguen en línea recta a `reverse-proxy` y, en el caso de `web-ssr`,
 `gateway`. Ya no hay conectores de `gateway` a `web-ssr` ni a `pixels-ui`: el `gateway` solo
 enruta APIs (su archivo `web-routes.conf.template` existe, pero `default.conf` no lo
 incluye).
+
+**Se quitó el ciclo `reverse-proxy` ↔ `pixels-ui`.** El maestro tenía también
+`pixels-ui` → `gateway` (HTTPS + WSS), que al separar los componentes quedaba como
+`pixels-ui` → `reverse-proxy`: un ciclo con `reverse-proxy` → `pixels-ui`. Ese conector
+no existe en ejecución. El contenedor `pixels-ui` es un Nginx que solo sirve los archivos
+estáticos de la SPA (`pixels-module/pixel-frontend/nginx.conf` no tiene `proxy_pass`), y
+las llamadas a `https://localhost:8443` (`VITE_BACKEND_HTTP_URL` / `VITE_BACKEND_WS_URL`)
+las hace el código de la SPA ya descargado en el navegador. Ese tráfico es el conector
+Browser → `reverse-proxy` (HTTPS / WSS). Por eso se eliminaron las celdas `cc-26` a `cc-29`
+y queda un solo conector, `reverse-proxy` → `pixels-ui` (HTTP). Con `web-ssr` no hay
+ciclo: `reverse-proxy` → `web-ssr` → `gateway` es un camino en una sola dirección, y
+`web-ssr` sí llama al `gateway` desde el servidor (SSR).
 
 **Qué no cambió y por qué**
 
