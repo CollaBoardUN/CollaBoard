@@ -8,3 +8,5 @@ stubs/** text eol=lf
 scripts/** text eol=lf
 docker-compose*.yml text eol=lf
 .env.example text eol=lf
+reverse-proxy/** text eol=lf
+*.envsh text eol=lf
