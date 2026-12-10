@@ -1,0 +1,77 @@
+{
+  "timestamp_utc": "2026-11-28T19:46:41.082497+00:00",
+  "service": "collaboration-api",
+  "target_url": "https://localhost:8443/api/boards",
+  "static_config": {
+    "missing": {},
+    "ok": true
+  },
+  "scale_discovery": {
+    "expected_ips": [
+      "172.19.0.11",
+      "172.19.0.12"
+    ],
+    "dns_ips": [
+      "172.19.0.11",
+      "172.19.0.12"
+    ],
+    "discovered_ips": [
+      "172.19.0.11",
+      "172.19.0.12"
+    ],
+    "discovery_time_s": 0.194,
+    "probe_errors": 0
+  },
+  "recreate_ip_change": {
+    "old_id": "6894ea579b49",
+    "old_ip": "172.19.0.11",
+    "new_id": "61feecd8970d",
+    "new_ip": "172.19.0.11",
+    "recovery_s": 0.17,
+    "ok_requests": 1,
+    "err_5xx": 0
+  },
+  "kill_failover": {
+    "victim": {
+      "name": "collaboard-collaboration-api-1",
+      "ip": "172.19.0.11"
+    },
+    "survivor": {
+      "name": "collaboard-collaboration-api-2",
+      "ip": "172.19.0.12"
+    },
+    "rate_rps": 20,
+    "duration_s": 12,
+    "total_requests": 245,
+    "status_counts": {
+      "401": 245
+    },
+    "bad_gateway_502": 0,
+    "errors_5xx": 0,
+    "connection_errors": 0,
+    "error_rate_pct": 0.0,
+    "p50_ms": 20.98,
+    "p95_ms": 2024.03,
+    "p99_ms": 2038.06,
+    "ips_seen": [
+      "172.19.0.11",
+      "172.19.0.12"
+    ],
+    "transparent_retry_count": 28,
+    "sample_retry_logs": [
+      "gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] \"GET /boards\" 401 rid=8b509efeaed44a0b187e0c47e43e4bff up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.010",
+      "gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] \"GET /boards\" 401 rid=d49d7d7cb86dc4673a3bfeca5e506a66 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.008",
+      "gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] \"GET /boards\" 401 rid=5e131ab43cfd2c8910bd02fb8f187987 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.008",
+      "gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] \"GET /boards\" 401 rid=267fe0a8e39bf5260db3e95b0587ae15 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.006",
+      "gateway-1  | 172.19.0.9 [2026-11-28T19:47:20+00:00] \"GET /boards\" 401 rid=3773beca779c651bcf8a412dff48a723 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.006",
+      "gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] \"GET /boards\" 401 rid=24b071b2988ba594f9230c9b70879c1a up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.008",
+      "gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] \"GET /boards\" 401 rid=90e3ce481e07f060e57ed637c009d97a up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.005",
+      "gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] \"GET /boards\" 401 rid=1626098d51bec14e9d87af2e4f3c3133 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.006",
+      "gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] \"GET /boards\" 401 rid=b2adc57ef906e4dfba1f1a3f7cefda2e up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.009",
+      "gateway-1  | 172.19.0.9 [2026-11-28T19:47:21+00:00] \"GET /boards\" 401 rid=da305bbe92f1aa8b659489f512464377 up=172.19.0.11:8000, 172.19.0.12:8000 us=504, 401 rt=2.011"
+    ]
+  },
+  "zero_proxy_restarts": true,
+  "passed": true,
+  "failures": []
+}

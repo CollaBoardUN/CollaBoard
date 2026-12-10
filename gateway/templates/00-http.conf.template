@@ -2,10 +2,12 @@
 # Las variables ${...} las sustituye envsubst al arrancar el contenedor; las
 # variables de Nginx ($uri, $http_...) se dejan intactas.
 
-# Docker reasigna IP al recrear contenedores. Con resolver + variables en
-# proxy_pass, Nginx vuelve a resolver el nombre (no solo al arrancar) y puede
-# iniciar aunque algún servicio todavía no exista.
-resolver ${NGINX_RESOLVER} valid=10s ipv6=off;
+# P4 · R2 Service Discovery (ADR 0024): DNS-SD dinámico contra el resolutor
+# embebido de Docker (127.0.0.11) con TTL corto (5 s por defecto). Combinado con
+# variables en proxy_pass, Nginx descubre nuevas réplicas y cambios de IP sin
+# reiniciarse y acota el fallo de resolución a 2 s.
+resolver ${NGINX_RESOLVER} valid=${NGINX_RESOLVER_VALID} ipv6=off;
+resolver_timeout 2s;
 
 map $http_upgrade $connection_upgrade {
   default upgrade;

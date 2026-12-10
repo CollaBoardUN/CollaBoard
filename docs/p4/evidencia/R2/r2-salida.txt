@@ -1,0 +1,28 @@
+======================================================================
+ CollaBoard P4 · Verificación R2 — Service Discovery Pattern (DNS-SD)
+======================================================================
+OK   Configuración estática R2 en plantillas de reverse-proxy y gateway — todas las directivas DNS-SD y failover presentes
+OK   reverse-proxy: configuración R2 activa en ejecución — resolver_5s=True resolver_timeout_2s=True connect_2s=True next_upstream=True tries_3=True
+OK   gateway: configuración R2 activa en ejecución — resolver_5s=True resolver_timeout_2s=True connect_2s=True next_upstream=True tries_3=True
+
+--- Fase 1: Escalado dinámico 1 -> 2 réplicas de collaboration-api ---
+Réplicas sanas de collaboration-api: collaboard-collaboration-api-1 (172.19.0.11), collaboard-collaboration-api-2 (172.19.0.12)
+OK   DNS-SD (127.0.0.11) devuelve ambas IPs de collaboration-api desde gateway — esperadas=['172.19.0.11', '172.19.0.12'] dns=['172.19.0.11', '172.19.0.12']
+OK   Descubrimiento automático de ambas réplicas en gateway (<= 5 s) — tiempo=0.19s ips_vistas=['172.19.0.11', '172.19.0.12'] errores_5xx=0
+
+--- Fase 2: Recreación de collaboration-api con cambio de IP (sin reiniciar Nginx) ---
+Recreación collaboration-api: 6894ea579b49 (172.19.0.11) -> 61feecd8970d (172.19.0.11)
+OK   Recreación de collaboration-api resuelta en caliente sin reiniciar proxies (<= 5 s) — old_ip=172.19.0.11 new_ip=172.19.0.11 tiempo=0.17s ok=1 err_5xx=0
+
+--- Fase 3: docker kill de 1 de 2 réplicas bajo tráfico continuo (20 req/s durante 12 s) ---
+Víctima a matar: collaboard-collaboration-api-1 (172.19.0.11) | Sobreviviente: collaboard-collaboration-api-2 (172.19.0.12)
+Ejecutando `docker kill collaboard-collaboration-api-1` en t=3.0 s...
+OK   Failover transparente tras docker kill bajo 20 req/s (0 % errores 502) — total=245 502=0 5xx=0 conn_err=0 p50=21.0ms p95=2024.0ms retries_en_log=28
+
+Restaurando escala base: --scale collaboration-api=1 ...
+OK   reverse-proxy: 0 reinicios durante toda la prueba R2 — id=08f5f2186ec1 started_at=2026-11-28T19:43:59.465408627Z restarts=0
+OK   gateway: 0 reinicios durante toda la prueba R2 — id=3afdc9d90ec5 started_at=2026-11-28T19:43:54.231199571Z restarts=0
+
+======================================================================
+Resultado R2: TODAS LAS COMPROBACIONES OK
+======================================================================
