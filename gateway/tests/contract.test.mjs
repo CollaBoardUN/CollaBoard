@@ -137,6 +137,9 @@ test("reescritura de rutas REST hacia cada servicio", async (t) => {
     ["GET", "/api/canvas/boards/b1/versions", "/boards/b1/versions"],
     ["GET", "/api/canvas/boards/b1/versions/v-1", "/boards/b1/versions/v-1"],
     ["POST", "/api/canvas/boards/b1/versions/v-1/restore", "/boards/b1/versions/v-1/restore"],
+    ["GET", "/api/canvas/boards/b1/export?format=jsoncanvas", "/boards/b1/export?format=jsoncanvas"],
+    ["POST", "/api/canvas/boards/b1/import", "/boards/b1/import"],
+    ["GET", "/api/canvas/openapi.json", "/interop/openapi.json"],
     ["GET", "/api/chat/boards/b1/messages?limit=30&before=abc", "/api/chat/boards/b1/messages?limit=30&before=abc"],
     ["POST", "/api/chat/boards/b1/messages", "/api/chat/boards/b1/messages"],
     ["GET", "/api/pixels/board", "/api/pixels/board"],
@@ -402,6 +405,7 @@ test("S2 métodos: fuera de los permitidos -> 405 JSON con Allow, sin upstream; 
     ["POST", "/_next/static/chunks/a.js", "GET, HEAD"],
     ["PATCH", "/pixels/", "GET, HEAD"],
     ["POST", "/api/notifications", "GET, HEAD, PATCH, DELETE"],
+    ["POST", "/api/canvas/openapi.json", "GET, HEAD"],
   ];
   for (const [method, path, allow] of denied) {
     await t.test(`${method} ${path}`, async () => {

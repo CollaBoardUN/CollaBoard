@@ -76,12 +76,25 @@ location ~ "^/api/invites/(?<invites_rest>[A-Za-z0-9_-]{1,128}(?:/accept)?)$" {
 # --- Pizarra (Python), REESCRITURA a las rutas internas existentes:
 #     /api/canvas/boards/{id}/state           -> ${PIZARRA_BOARDS_PATH}/{id}/state
 #     /api/canvas/boards/{id}/versions[/...]  -> ${PIZARRA_BOARDS_PATH}/{id}/versions[/...]
+#     /api/canvas/boards/{id}/export|import   -> ${PIZARRA_BOARDS_PATH}/{id}/export|import
+#       (P4 · I1: JSON Canvas 1.0; el cuerpo de import queda en CLIENT_MAX_BODY_SIZE)
 # Las capturas se restringen a [A-Za-z0-9_-] (ids UUID): impide inyectar
 # saltos de línea o rutas ajenas en la URL reescrita.
-location ~ "^/api/canvas/boards/(?<canvas_board>[A-Za-z0-9_-]{1,64})/(?<canvas_rest>state|versions(?:/[A-Za-z0-9_-]{1,64}(?:/restore)?)?)$" {
+location ~ "^/api/canvas/boards/(?<canvas_board>[A-Za-z0-9_-]{1,64})/(?<canvas_rest>state|export|import|versions(?:/[A-Za-z0-9_-]{1,64}(?:/restore)?)?)$" {
   limit_req zone=api burst=${RATE_LIMIT_API_BURST} nodelay;
   limit_except GET POST PATCH DELETE { deny all; }
   rewrite ^ ${PIZARRA_BOARDS_PATH}/$canvas_board/$canvas_rest break;
+  include /etc/nginx/snippets/proxy-common.conf;
+  proxy_pass http://$pizarra_upstream;
+}
+
+# --- Pizarra: contrato OpenAPI 3.1 de interoperabilidad (P4 · I1, descubrimiento de la
+#     interfaz). Solo describe export/import; el /openapi.json completo del servicio no se publica.
+location = /api/canvas/openapi.json {
+  limit_req zone=api burst=${RATE_LIMIT_API_BURST} nodelay;
+  limit_except GET { deny all; }
+  client_max_body_size 1k;
+  rewrite ^ /interop/openapi.json break;
   include /etc/nginx/snippets/proxy-common.conf;
   proxy_pass http://$pizarra_upstream;
 }

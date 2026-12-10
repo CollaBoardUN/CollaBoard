@@ -52,6 +52,7 @@ map "$status:$upstream_http_retry_after" $gw_retry_after {
 # configuración interna antes del rewrite y el `set` no se ejecuta. Por lo mismo, $uri es
 # aquí la ruta original (el rewrite de la location tampoco corre).
 map $uri $gw_allow_by_route {
+  "~^/api/canvas/openapi\.json$"                     "GET, HEAD";
   "~^/api/(?:boards/|canvas/)"                       "GET, HEAD, POST, PATCH, DELETE";
   "~^/api/notifications"                             "GET, HEAD, PATCH, DELETE";
   "~^/bff/"                                          "GET, HEAD, POST, PUT, PATCH, DELETE";
