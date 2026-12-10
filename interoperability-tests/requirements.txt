@@ -1,0 +1,6 @@
+# Verificador I1 (interoperability-tests/i1_jsoncanvas.py)
+httpx>=0.27          # cliente HTTP (ambos modos)
+jsonschema>=4.18     # esquema JSON Canvas 1.0 independiente y JSON Schema 2020-12 del contrato
+websockets>=13       # modo live: dibuja el tablero por wss:// como el navegador
+# El modo en proceso carga collaboration-api y pizarra-api reales; además necesita:
+#   pip install -r colaboracion-module/requirements-dev.txt -r pizarra-module/pizarra-backend/requirements-dev.txt

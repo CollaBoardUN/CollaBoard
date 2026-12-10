@@ -1,0 +1,909 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CollaBoard · Interoperabilidad de la Pizarra",
+    "summary": "Exportar e importar tableros en el estándar abierto JSON Canvas 1.0",
+    "description": "Contrato público de interoperabilidad. Autenticación con el JWT de CollaBoard (`Authorization: Bearer`). Exportar exige el rol viewer (acción `canvas:view`) e importar el rol editor (acción `canvas:edit`). Especificación del formato: https://jsoncanvas.org/spec/1.0/",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Mismo origen, detrás de reverse-proxy y gateway"
+    }
+  ],
+  "paths": {
+    "/api/canvas/boards/{board_id}/export": {
+      "get": {
+        "tags": [
+          "Interoperabilidad"
+        ],
+        "summary": "Exportar el tablero en JSON Canvas 1.0",
+        "operationId": "export_board_boards__board_id__export_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "board_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Board Id"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "const": "jsoncanvas",
+              "type": "string",
+              "description": "Formato abierto",
+              "default": "jsoncanvas",
+              "title": "Format"
+            },
+            "description": "Formato abierto"
+          },
+          {
+            "name": "extensions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Incluir la extensión `collaboard` (sin ella el documento es estándar puro)",
+              "default": true,
+              "title": "Extensions"
+            },
+            "description": "Incluir la extensión `collaboard` (sin ella el documento es estándar puro)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Documento JSON Canvas 1.0 (archivo `.canvas`)",
+            "content": {
+              "application/vnd.jsoncanvas+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonCanvasDocument"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonCanvasDocument"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "`Accept` no admite ninguno de los dos tipos"
+          },
+          "401": {
+            "description": "Sin token o token inválido"
+          },
+          "403": {
+            "description": "El rol no alcanza para la acción (RBAC de S5)"
+          },
+          "404": {
+            "description": "El tablero no existe o no eres miembro"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/canvas/boards/{board_id}/import": {
+      "post": {
+        "tags": [
+          "Interoperabilidad"
+        ],
+        "summary": "Importar un documento JSON Canvas 1.0 (reemplaza el tablero)",
+        "operationId": "import_board_boards__board_id__import_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "board_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Board Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/vnd.jsoncanvas+json": {
+              "schema": {
+                "$ref": "#/components/schemas/JsonCanvasDocument"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JsonCanvasDocument"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "El tablero llegó al máximo de versiones guardadas"
+          },
+          "415": {
+            "description": "Content-Type distinto de JSON Canvas o JSON"
+          },
+          "422": {
+            "description": "El documento no cumple JSON Canvas 1.0 o los límites del tablero"
+          },
+          "401": {
+            "description": "Sin token o token inválido"
+          },
+          "403": {
+            "description": "El rol no alcanza para la acción (RBAC de S5)"
+          },
+          "404": {
+            "description": "El tablero no existe o no eres miembro"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ImportOut": {
+        "properties": {
+          "board_id": {
+            "type": "string",
+            "title": "Board Id"
+          },
+          "format": {
+            "type": "string",
+            "const": "jsoncanvas",
+            "title": "Format",
+            "default": "jsoncanvas"
+          },
+          "spec_version": {
+            "type": "string",
+            "title": "Spec Version",
+            "default": "1.0"
+          },
+          "nodes": {
+            "type": "integer",
+            "title": "Nodes"
+          },
+          "edges": {
+            "type": "integer",
+            "title": "Edges"
+          },
+          "elements": {
+            "type": "integer",
+            "title": "Elements"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VersionOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "backup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VersionOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "board_id",
+          "nodes",
+          "edges",
+          "elements",
+          "seq",
+          "version",
+          "backup"
+        ],
+        "title": "ImportOut"
+      },
+      "JsonCanvasDocument": {
+        "properties": {
+          "nodes": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/JsonCanvasTextNode"
+                },
+                {
+                  "$ref": "#/components/schemas/JsonCanvasFileNode"
+                },
+                {
+                  "$ref": "#/components/schemas/JsonCanvasLinkNode"
+                },
+                {
+                  "$ref": "#/components/schemas/JsonCanvasGroupNode"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "file": "#/components/schemas/JsonCanvasFileNode",
+                  "group": "#/components/schemas/JsonCanvasGroupNode",
+                  "link": "#/components/schemas/JsonCanvasLinkNode",
+                  "text": "#/components/schemas/JsonCanvasTextNode"
+                }
+              }
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/JsonCanvasEdge"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Edges"
+          }
+        },
+        "type": "object",
+        "title": "JsonCanvasDocument",
+        "description": "Documento JSON Canvas 1.0 (archivo `.canvas`)."
+      },
+      "JsonCanvasEdge": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "fromNode": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Fromnode"
+          },
+          "fromSide": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "top",
+                  "right",
+                  "bottom",
+                  "left"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fromside"
+          },
+          "fromEnd": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "arrow"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fromend"
+          },
+          "toNode": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Tonode"
+          },
+          "toSide": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "top",
+                  "right",
+                  "bottom",
+                  "left"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Toside"
+          },
+          "toEnd": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "arrow"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Toend"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{3}|[1-6])$",
+                "description": "Color hexadecimal (\"#FF0000\") o uno de los predefinidos \"1\" a \"6\"."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "collaboard": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collaboard",
+            "description": "Extensión opcional de CollaBoard (tipo de figura, trazo y geometría exacta). Las herramientas que no la conocen la ignoran."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "fromNode",
+          "toNode"
+        ],
+        "title": "JsonCanvasEdge"
+      },
+      "JsonCanvasFileNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "x": {
+            "type": "integer",
+            "title": "X"
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width",
+            "gt": 0
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height",
+            "gt": 0
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{3}|[1-6])$",
+                "description": "Color hexadecimal (\"#FF0000\") o uno de los predefinidos \"1\" a \"6\"."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "collaboard": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collaboard",
+            "description": "Extensión opcional de CollaBoard (tipo de figura, trazo y geometría exacta). Las herramientas que no la conocen la ignoran."
+          },
+          "type": {
+            "type": "string",
+            "const": "file",
+            "title": "Type"
+          },
+          "file": {
+            "type": "string",
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "File"
+          },
+          "subpath": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 5000,
+                "pattern": "^#"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subpath"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "x",
+          "y",
+          "width",
+          "height",
+          "type",
+          "file"
+        ],
+        "title": "JsonCanvasFileNode"
+      },
+      "JsonCanvasGroupNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "x": {
+            "type": "integer",
+            "title": "X"
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width",
+            "gt": 0
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height",
+            "gt": 0
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{3}|[1-6])$",
+                "description": "Color hexadecimal (\"#FF0000\") o uno de los predefinidos \"1\" a \"6\"."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "collaboard": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collaboard",
+            "description": "Extensión opcional de CollaBoard (tipo de figura, trazo y geometría exacta). Las herramientas que no la conocen la ignoran."
+          },
+          "type": {
+            "type": "string",
+            "const": "group",
+            "title": "Type"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "background": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Background"
+          },
+          "backgroundStyle": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "ratio",
+                  "repeat"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backgroundstyle"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "x",
+          "y",
+          "width",
+          "height",
+          "type"
+        ],
+        "title": "JsonCanvasGroupNode"
+      },
+      "JsonCanvasLinkNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "x": {
+            "type": "integer",
+            "title": "X"
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width",
+            "gt": 0
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height",
+            "gt": 0
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{3}|[1-6])$",
+                "description": "Color hexadecimal (\"#FF0000\") o uno de los predefinidos \"1\" a \"6\"."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "collaboard": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collaboard",
+            "description": "Extensión opcional de CollaBoard (tipo de figura, trazo y geometría exacta). Las herramientas que no la conocen la ignoran."
+          },
+          "type": {
+            "type": "string",
+            "const": "link",
+            "title": "Type"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "x",
+          "y",
+          "width",
+          "height",
+          "type",
+          "url"
+        ],
+        "title": "JsonCanvasLinkNode"
+      },
+      "JsonCanvasTextNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "x": {
+            "type": "integer",
+            "title": "X"
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width",
+            "gt": 0
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height",
+            "gt": 0
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{3}|[1-6])$",
+                "description": "Color hexadecimal (\"#FF0000\") o uno de los predefinidos \"1\" a \"6\"."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "collaboard": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collaboard",
+            "description": "Extensión opcional de CollaBoard (tipo de figura, trazo y geometría exacta). Las herramientas que no la conocen la ignoran."
+          },
+          "type": {
+            "type": "string",
+            "const": "text",
+            "title": "Type"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 5000,
+            "title": "Text",
+            "description": "Texto plano con sintaxis Markdown."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "x",
+          "y",
+          "width",
+          "height",
+          "type",
+          "text"
+        ],
+        "title": "JsonCanvasTextNode"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VersionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "manual",
+              "restore"
+            ],
+            "title": "Kind"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "created_by_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "element_count": {
+            "type": "integer",
+            "title": "Element Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "kind",
+          "name",
+          "created_by",
+          "created_by_name",
+          "created_at",
+          "element_count"
+        ],
+        "title": "VersionOut"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "JSON Canvas 1.0",
+    "url": "https://jsoncanvas.org/spec/1.0/"
+  }
+}

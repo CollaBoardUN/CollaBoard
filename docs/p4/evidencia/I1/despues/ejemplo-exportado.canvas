@@ -1,0 +1,223 @@
+{
+  "nodes": [
+    {
+      "id": "i1-rect",
+      "type": "text",
+      "x": 100,
+      "y": 121,
+      "width": 200,
+      "height": 80,
+      "text": "Hola",
+      "color": "#1F5FD6",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "i1-rect",
+          "type": "rectangle",
+          "strokeColor": "#1F5FD6",
+          "fillColor": "transparent",
+          "x": 100.25,
+          "text": "Hola",
+          "width": 200,
+          "height": 80,
+          "y": 120.5,
+          "strokeWidth": 2
+        }
+      }
+    },
+    {
+      "id": "i1-nota",
+      "type": "text",
+      "x": 400,
+      "y": 100,
+      "width": 150,
+      "height": 150,
+      "text": "Nota adhesiva",
+      "color": "#FEF08A",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "i1-nota",
+          "type": "sticky",
+          "strokeColor": "#1F5FD6",
+          "fillColor": "#FEF08A",
+          "x": 400,
+          "text": "Nota adhesiva",
+          "width": 150,
+          "height": 150,
+          "y": 100,
+          "strokeWidth": 2
+        }
+      }
+    },
+    {
+      "id": "i1-circulo",
+      "type": "text",
+      "x": 50,
+      "y": 280,
+      "width": 80,
+      "height": 80,
+      "text": "",
+      "color": "#1F5FD6",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "i1-circulo",
+          "type": "circle",
+          "strokeColor": "#1F5FD6",
+          "fillColor": "transparent",
+          "x": 50,
+          "width": 80,
+          "height": 40,
+          "y": 300,
+          "strokeWidth": 2
+        }
+      }
+    },
+    {
+      "id": "i1-triangulo",
+      "type": "text",
+      "x": 200,
+      "y": 300,
+      "width": 60,
+      "height": 60,
+      "text": "",
+      "color": "#D62828",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "i1-triangulo",
+          "type": "triangle",
+          "strokeColor": "#D62828",
+          "fillColor": "transparent",
+          "x": 200,
+          "width": 60,
+          "height": 60,
+          "y": 300,
+          "strokeWidth": 2
+        }
+      }
+    },
+    {
+      "id": "i1-estrella",
+      "type": "text",
+      "x": 300,
+      "y": 300,
+      "width": 70,
+      "height": 70,
+      "text": "★",
+      "color": "#1F5FD6",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "i1-estrella",
+          "type": "star",
+          "strokeColor": "#1F5FD6",
+          "fillColor": "transparent",
+          "x": 300,
+          "text": "★",
+          "width": 70,
+          "height": 70,
+          "y": 300,
+          "strokeWidth": 2
+        }
+      }
+    },
+    {
+      "id": "i1-lapiz",
+      "type": "text",
+      "x": 6,
+      "y": 4,
+      "width": 20,
+      "height": 7,
+      "text": "",
+      "color": "#1F5FD6",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "i1-lapiz",
+          "type": "pencil",
+          "strokeColor": "#1F5FD6",
+          "fillColor": "transparent",
+          "x": 5.5,
+          "width": 0,
+          "height": 0,
+          "points": [
+            0,
+            0,
+            10,
+            4,
+            20,
+            -3
+          ],
+          "y": 6.5,
+          "strokeWidth": 2
+        }
+      }
+    },
+    {
+      "id": "i1-linea",
+      "type": "text",
+      "x": 560,
+      "y": 50,
+      "width": 40,
+      "height": 90,
+      "text": "",
+      "color": "#1F5FD6",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "i1-linea",
+          "type": "line",
+          "strokeColor": "#1F5FD6",
+          "fillColor": "transparent",
+          "x": 600,
+          "width": -40,
+          "height": 90,
+          "points": [
+            0,
+            0,
+            -40,
+            90
+          ],
+          "y": 50,
+          "strokeWidth": 2
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "i1-flecha",
+      "fromNode": "i1-rect",
+      "fromSide": "right",
+      "fromEnd": "none",
+      "toNode": "i1-nota",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#1F5FD6",
+      "label": "conecta",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "i1-flecha",
+          "type": "arrow",
+          "strokeColor": "#1F5FD6",
+          "fillColor": "transparent",
+          "x": 300,
+          "text": "conecta",
+          "width": 100,
+          "height": 14,
+          "points": [
+            0,
+            0,
+            100,
+            14
+          ],
+          "y": 161,
+          "strokeWidth": 2
+        }
+      }
+    }
+  ]
+}

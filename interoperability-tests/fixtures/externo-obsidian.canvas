@@ -1,0 +1,14 @@
+{
+	"nodes":[
+		{"id":"8a1f0c2b9d3e4f51","type":"group","x":-60,"y":-80,"width":900,"height":520,"label":"Retrospectiva del sprint","color":"6"},
+		{"id":"2c7e9b1a4d6f8e03","type":"text","text":"## Qué salió bien\n- Despliegue sin caídas\n- Pruebas en verde","x":-20,"y":-20,"width":300,"height":160,"color":"4"},
+		{"id":"5b3d8f0e1a2c7946","type":"text","text":"## Qué mejorar\nRevisar tiempos de carga","x":440,"y":-20,"width":300,"height":160,"color":"#E9973F"},
+		{"id":"9e4a6c2f8b1d3057","type":"link","url":"https://jsoncanvas.org/spec/1.0/","x":-20,"y":240,"width":300,"height":120},
+		{"id":"7d2b5e8a0c4f6193","type":"file","file":"Equipo/Acuerdos.md","subpath":"#Compromisos","x":440,"y":240,"width":300,"height":120,"color":"5"}
+	],
+	"edges":[
+		{"id":"3f6a9c1e5b7d2048","fromNode":"2c7e9b1a4d6f8e03","fromSide":"right","toNode":"5b3d8f0e1a2c7946","toSide":"left","label":"pero"},
+		{"id":"6c8e0a2d4f1b3957","fromNode":"5b3d8f0e1a2c7946","fromSide":"bottom","toNode":"7d2b5e8a0c4f6193","toSide":"top","color":"1"},
+		{"id":"1a3c5e7f9b0d2846","fromNode":"2c7e9b1a4d6f8e03","toNode":"9e4a6c2f8b1d3057","toEnd":"none"}
+	]
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://collaboard.local/schemas/jsoncanvas-1.0.schema.json",
+  "title": "JSON Canvas 1.0",
+  "description": "Esquema del archivo .canvas escrito a partir de la especificación https://jsoncanvas.org/spec/1.0/. Es el oráculo independiente de i1_jsoncanvas.py: no reutiliza los modelos de pizarra-api. Las propiedades adicionales se permiten porque la especificación no las prohíbe (extensiones como `collaboard`). Lo que JSON Schema no puede expresar (ids únicos, aristas que apuntan a nodos existentes) lo comprueba el script.",
+  "type": "object",
+  "properties": {
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } }
+  },
+  "$defs": {
+    "color": {
+      "description": "Hexadecimal (#FF0000) o color predefinido \"1\" a \"6\".",
+      "type": "string",
+      "pattern": "^(#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{3}|[1-6])$"
+    },
+    "side": { "enum": ["top", "right", "bottom", "left"] },
+    "end": { "enum": ["none", "arrow"] },
+    "node": {
+      "type": "object",
+      "required": ["id", "type", "x", "y", "width", "height"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["text", "file", "link", "group"] },
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "color": { "$ref": "#/$defs/color" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "text" } } },
+          "then": { "required": ["text"], "properties": { "text": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "file" } } },
+          "then": {
+            "required": ["file"],
+            "properties": {
+              "file": { "type": "string" },
+              "subpath": { "type": "string", "pattern": "^#" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "link" } } },
+          "then": { "required": ["url"], "properties": { "url": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "group" } } },
+          "then": {
+            "properties": {
+              "label": { "type": "string" },
+              "background": { "type": "string" },
+              "backgroundStyle": { "enum": ["cover", "ratio", "repeat"] }
+            }
+          }
+        }
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "fromNode", "toNode"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "fromNode": { "type": "string" },
+        "fromSide": { "$ref": "#/$defs/side" },
+        "fromEnd": { "$ref": "#/$defs/end" },
+        "toNode": { "type": "string" },
+        "toSide": { "$ref": "#/$defs/side" },
+        "toEnd": { "$ref": "#/$defs/end" },
+        "color": { "$ref": "#/$defs/color" },
+        "label": { "type": "string" }
+      }
+    }
+  }
+}

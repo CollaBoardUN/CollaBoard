@@ -1,0 +1,18 @@
+I1 · Interoperabilidad: JSON Canvas 1.0 + contrato OpenAPI 3.1
+     modo=inprocess código=p3-base
+
+FAIL I1-01 Configuración: rutas JSON Canvas y contrato en gateway, adaptador y router en pizarra-api — falta: gateway_export_import, gateway_contrato, gateway_allow_405, adaptador, router_montado
+FAIL I1-02 Contrato OpenAPI 3.1 publicado — HTTP 404
+     tableros: original=e9b2ff11-e4d2-41ac-9cdd-04dfa9fc4cf3 destino=b78e9e00-e9d3-4d7c-99bb-8626f6dc4275 externo=85025844-c1a7-4200-aa80-7f0dba02111d
+FAIL I1-03 Exportar el tablero como archivo .canvas — HTTP 404, Content-Type=application/json, Content-Disposition=-, 41.2 ms
+FAIL I1-04 Conformidad con JSON Canvas 1.0 — no hay endpoint de exportación (sin interoperabilidad)
+FAIL I1-05 Correspondencia elemento a elemento — no hay endpoint de exportación (sin interoperabilidad)
+FAIL I1-06 Negociación de contenido — no hay endpoint de exportación (sin interoperabilidad)
+FAIL I1-07 Ida y vuelta exportar -> importar -> exportar — no hay endpoint de exportación (sin interoperabilidad)
+FAIL I1-08 Importar un archivo de otra herramienta — no hay endpoint de exportación (sin interoperabilidad)
+FAIL I1-09 Estado e historial tras importar — no hay endpoint de exportación (sin interoperabilidad)
+FAIL I1-10 RBAC de S5 en exportar e importar — no hay endpoint de exportación (sin interoperabilidad)
+FAIL I1-11 Rechazo de documentos inválidos — no hay endpoint de exportación (sin interoperabilidad)
+FAIL I1-12 Tiempo de la ida y vuelta — no hay endpoint de exportación (sin interoperabilidad)
+
+Resultado: 0/12 comprobaciones OK

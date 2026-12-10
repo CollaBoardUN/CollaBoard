@@ -1,0 +1,87 @@
+{
+  "nodes": [
+    {
+      "id": "i1-rect",
+      "type": "text",
+      "x": 100,
+      "y": 121,
+      "width": 200,
+      "height": 80,
+      "text": "Hola",
+      "color": "#1F5FD6"
+    },
+    {
+      "id": "i1-nota",
+      "type": "text",
+      "x": 400,
+      "y": 100,
+      "width": 150,
+      "height": 150,
+      "text": "Nota adhesiva",
+      "color": "#FEF08A"
+    },
+    {
+      "id": "i1-circulo",
+      "type": "text",
+      "x": 50,
+      "y": 280,
+      "width": 80,
+      "height": 80,
+      "text": "",
+      "color": "#1F5FD6"
+    },
+    {
+      "id": "i1-triangulo",
+      "type": "text",
+      "x": 200,
+      "y": 300,
+      "width": 60,
+      "height": 60,
+      "text": "",
+      "color": "#D62828"
+    },
+    {
+      "id": "i1-estrella",
+      "type": "text",
+      "x": 300,
+      "y": 300,
+      "width": 70,
+      "height": 70,
+      "text": "★",
+      "color": "#1F5FD6"
+    },
+    {
+      "id": "i1-lapiz",
+      "type": "text",
+      "x": 6,
+      "y": 4,
+      "width": 20,
+      "height": 7,
+      "text": "",
+      "color": "#1F5FD6"
+    },
+    {
+      "id": "i1-linea",
+      "type": "text",
+      "x": 560,
+      "y": 50,
+      "width": 40,
+      "height": 90,
+      "text": "",
+      "color": "#1F5FD6"
+    }
+  ],
+  "edges": [
+    {
+      "id": "i1-flecha",
+      "fromNode": "i1-rect",
+      "fromSide": "right",
+      "fromEnd": "none",
+      "toNode": "i1-nota",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#1F5FD6",
+      "label": "conecta"
+    }
+  ]
+}

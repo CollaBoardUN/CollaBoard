@@ -1,0 +1,223 @@
+{
+  "nodes": [
+    {
+      "id": "8a1f0c2b9d3e4f51",
+      "type": "text",
+      "x": -60,
+      "y": -80,
+      "width": 900,
+      "height": 520,
+      "text": "Retrospectiva del sprint",
+      "color": "#A882FF",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "8a1f0c2b9d3e4f51",
+          "type": "rectangle",
+          "strokeColor": "#A882FF",
+          "fillColor": "transparent",
+          "x": -60,
+          "text": "Retrospectiva del sprint",
+          "width": 900,
+          "height": 520,
+          "y": -80,
+          "strokeWidth": 2
+        }
+      }
+    },
+    {
+      "id": "2c7e9b1a4d6f8e03",
+      "type": "text",
+      "x": -20,
+      "y": -20,
+      "width": 300,
+      "height": 160,
+      "text": "## Qué salió bien\n- Despliegue sin caídas\n- Pruebas en verde",
+      "color": "#44CF6E",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "2c7e9b1a4d6f8e03",
+          "type": "sticky",
+          "strokeColor": "#111827",
+          "fillColor": "#44CF6E",
+          "x": -20,
+          "text": "## Qué salió bien\n- Despliegue sin caídas\n- Pruebas en verde",
+          "width": 300,
+          "height": 160,
+          "y": -20,
+          "strokeWidth": 1
+        }
+      }
+    },
+    {
+      "id": "5b3d8f0e1a2c7946",
+      "type": "text",
+      "x": 440,
+      "y": -20,
+      "width": 300,
+      "height": 160,
+      "text": "## Qué mejorar\nRevisar tiempos de carga",
+      "color": "#E9973F",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "5b3d8f0e1a2c7946",
+          "type": "sticky",
+          "strokeColor": "#111827",
+          "fillColor": "#E9973F",
+          "x": 440,
+          "text": "## Qué mejorar\nRevisar tiempos de carga",
+          "width": 300,
+          "height": 160,
+          "y": -20,
+          "strokeWidth": 1
+        }
+      }
+    },
+    {
+      "id": "9e4a6c2f8b1d3057",
+      "type": "text",
+      "x": -20,
+      "y": 240,
+      "width": 300,
+      "height": 120,
+      "text": "https://jsoncanvas.org/spec/1.0/",
+      "color": "#FEF08A",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "9e4a6c2f8b1d3057",
+          "type": "sticky",
+          "strokeColor": "#111827",
+          "fillColor": "#FEF08A",
+          "x": -20,
+          "text": "https://jsoncanvas.org/spec/1.0/",
+          "width": 300,
+          "height": 120,
+          "y": 240,
+          "strokeWidth": 1
+        }
+      }
+    },
+    {
+      "id": "7d2b5e8a0c4f6193",
+      "type": "text",
+      "x": 440,
+      "y": 240,
+      "width": 300,
+      "height": 120,
+      "text": "Equipo/Acuerdos.md#Compromisos",
+      "color": "#53DFDD",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "7d2b5e8a0c4f6193",
+          "type": "sticky",
+          "strokeColor": "#111827",
+          "fillColor": "#53DFDD",
+          "x": 440,
+          "text": "Equipo/Acuerdos.md#Compromisos",
+          "width": 300,
+          "height": 120,
+          "y": 240,
+          "strokeWidth": 1
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "3f6a9c1e5b7d2048",
+      "fromNode": "2c7e9b1a4d6f8e03",
+      "fromSide": "right",
+      "fromEnd": "none",
+      "toNode": "5b3d8f0e1a2c7946",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#111827",
+      "label": "pero",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "3f6a9c1e5b7d2048",
+          "type": "arrow",
+          "strokeColor": "#111827",
+          "fillColor": "transparent",
+          "x": 280,
+          "text": "pero",
+          "width": 160,
+          "height": 0.0,
+          "points": [
+            0,
+            0,
+            160,
+            0.0
+          ],
+          "y": 60.0,
+          "strokeWidth": 2
+        }
+      }
+    },
+    {
+      "id": "6c8e0a2d4f1b3957",
+      "fromNode": "5b3d8f0e1a2c7946",
+      "fromSide": "bottom",
+      "fromEnd": "none",
+      "toNode": "7d2b5e8a0c4f6193",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "color": "#FB464C",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "6c8e0a2d4f1b3957",
+          "type": "arrow",
+          "strokeColor": "#FB464C",
+          "fillColor": "transparent",
+          "x": 590.0,
+          "width": 0.0,
+          "height": 100,
+          "points": [
+            0,
+            0,
+            0.0,
+            100
+          ],
+          "y": 140,
+          "strokeWidth": 2
+        }
+      }
+    },
+    {
+      "id": "1a3c5e7f9b0d2846",
+      "fromNode": "2c7e9b1a4d6f8e03",
+      "fromSide": "bottom",
+      "fromEnd": "none",
+      "toNode": "9e4a6c2f8b1d3057",
+      "toSide": "top",
+      "toEnd": "none",
+      "color": "#111827",
+      "collaboard": {
+        "v": 1,
+        "element": {
+          "id": "1a3c5e7f9b0d2846",
+          "type": "line",
+          "strokeColor": "#111827",
+          "fillColor": "transparent",
+          "x": 130.0,
+          "width": 0.0,
+          "height": 100,
+          "points": [
+            0,
+            0,
+            0.0,
+            100
+          ],
+          "y": 140,
+          "strokeWidth": 2
+        }
+      }
+    }
+  ]
+}

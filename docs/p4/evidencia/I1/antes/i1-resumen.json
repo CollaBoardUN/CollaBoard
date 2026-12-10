@@ -1,0 +1,104 @@
+{
+  "escenario": "I1 · Interoperabilidad (JSON Canvas 1.0 + OpenAPI 3.1)",
+  "fecha_utc": "2026-12-09T14:07:45.176417+00:00",
+  "modo": "inprocess",
+  "repositorio": "p3-base",
+  "resultado": "FAIL",
+  "aprobadas": 0,
+  "total": 12,
+  "comprobaciones": [
+    {
+      "id": "I1-01",
+      "ok": false,
+      "name": "Configuración: rutas JSON Canvas y contrato en gateway, adaptador y router en pizarra-api",
+      "detail": "falta: gateway_export_import, gateway_contrato, gateway_allow_405, adaptador, router_montado",
+      "measures": {
+        "gateway_export_import": false,
+        "gateway_contrato": false,
+        "gateway_allow_405": false,
+        "adaptador": false,
+        "router_montado": false
+      }
+    },
+    {
+      "id": "I1-02",
+      "ok": false,
+      "name": "Contrato OpenAPI 3.1 publicado",
+      "detail": "HTTP 404",
+      "measures": {}
+    },
+    {
+      "id": "I1-03",
+      "ok": false,
+      "name": "Exportar el tablero como archivo .canvas",
+      "detail": "HTTP 404, Content-Type=application/json, Content-Disposition=-, 41.2 ms",
+      "measures": {
+        "status": 404,
+        "ms": 41.22
+      }
+    },
+    {
+      "id": "I1-04",
+      "ok": false,
+      "name": "Conformidad con JSON Canvas 1.0",
+      "detail": "no hay endpoint de exportación (sin interoperabilidad)",
+      "measures": {}
+    },
+    {
+      "id": "I1-05",
+      "ok": false,
+      "name": "Correspondencia elemento a elemento",
+      "detail": "no hay endpoint de exportación (sin interoperabilidad)",
+      "measures": {}
+    },
+    {
+      "id": "I1-06",
+      "ok": false,
+      "name": "Negociación de contenido",
+      "detail": "no hay endpoint de exportación (sin interoperabilidad)",
+      "measures": {}
+    },
+    {
+      "id": "I1-07",
+      "ok": false,
+      "name": "Ida y vuelta exportar -> importar -> exportar",
+      "detail": "no hay endpoint de exportación (sin interoperabilidad)",
+      "measures": {}
+    },
+    {
+      "id": "I1-08",
+      "ok": false,
+      "name": "Importar un archivo de otra herramienta",
+      "detail": "no hay endpoint de exportación (sin interoperabilidad)",
+      "measures": {}
+    },
+    {
+      "id": "I1-09",
+      "ok": false,
+      "name": "Estado e historial tras importar",
+      "detail": "no hay endpoint de exportación (sin interoperabilidad)",
+      "measures": {}
+    },
+    {
+      "id": "I1-10",
+      "ok": false,
+      "name": "RBAC de S5 en exportar e importar",
+      "detail": "no hay endpoint de exportación (sin interoperabilidad)",
+      "measures": {}
+    },
+    {
+      "id": "I1-11",
+      "ok": false,
+      "name": "Rechazo de documentos inválidos",
+      "detail": "no hay endpoint de exportación (sin interoperabilidad)",
+      "measures": {}
+    },
+    {
+      "id": "I1-12",
+      "ok": false,
+      "name": "Tiempo de la ida y vuelta",
+      "detail": "no hay endpoint de exportación (sin interoperabilidad)",
+      "measures": {}
+    }
+  ]
+}
