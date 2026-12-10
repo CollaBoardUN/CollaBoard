@@ -15,7 +15,7 @@ from .internal_client import close_http_client
 from .persistence.autosave import autosaver
 from .persistence.store import load_state_async
 from .realtime.rooms import manager
-from .routers import boards, dev_auth, internal_canvas, invites, versions, ws
+from .routers import boards, dev_auth, internal_canvas, interoperability, invites, versions, ws
 
 # Las tablas se crean con migraciones:  alembic upgrade head
 
@@ -54,6 +54,8 @@ if LEGACY_BOARDS_ROUTES_ENABLED:
 app.include_router(versions.router)
 app.include_router(ws.router)
 app.include_router(internal_canvas.router)
+app.include_router(interoperability.router)
+app.include_router(interoperability.contract_router)
 
 if AUTH_DEV_MODE:
     app.include_router(dev_auth.router)

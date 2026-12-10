@@ -159,6 +159,86 @@ async def restore_version(
         manager.release(room)
 
 
+# ------------------------------------------------------------------ importar (P4 · I1)
+
+IMPORT_BACKUP_NAME = "Antes de importar JSON Canvas"
+IMPORT_SNAPSHOT_NAME = "Importado desde JSON Canvas"
+
+
+def _save_import(
+    board_id: str,
+    previous: list[dict],
+    previous_seq: int,
+    elements: list[dict],
+    seq: int,
+    user: CurrentUser,
+) -> tuple[VersionOut | None, VersionOut | None]:
+    """Copia de seguridad, versión de lo importado y nuevo estado, en una sola sesión."""
+    with SessionLocal() as db:
+        backup = None
+        if previous:  # un tablero vacío no necesita copia
+            backup = create_version(
+                db,
+                board_id,
+                kind="restore",
+                elements=previous,
+                seq=previous_seq,
+                user_id=user.id,
+                user_name=user.display_name,
+                name=IMPORT_BACKUP_NAME,
+                dedupe=True,
+            ) or latest_version(db, board_id)  # ya era idéntico a la última versión
+        # Reimportar el mismo documento no llena el historial de copias iguales.
+        snapshot = create_version(
+            db,
+            board_id,
+            kind="manual",
+            elements=elements,
+            seq=seq,
+            user_id=user.id,
+            user_name=user.display_name,
+            name=IMPORT_SNAPSHOT_NAME,
+            dedupe=True,
+        ) or latest_version(db, board_id)
+        save_state(db, board_id, elements, seq)
+        return (
+            VersionOut.model_validate(snapshot) if snapshot else None,
+            VersionOut.model_validate(backup) if backup else None,
+        )
+
+
+async def import_state(
+    board_id: str, elements: list[dict], user: CurrentUser
+) -> tuple[VersionOut | None, VersionOut | None, int]:
+    """Reemplaza el tablero (en vivo y en la base de datos) por elementos importados.
+
+    Mismo protocolo que restaurar una versión:
+    1. Copia de seguridad del estado actual (versión "restore"): importar se puede deshacer.
+    2. Versión "manual" con lo importado, para el historial. Si el tablero llegó al máximo
+       de versiones manuales se lanza `TooManyVersions` ANTES de tocar el estado.
+    3. Se guarda en CanvasDB y solo entonces cambia la sala y se envía `sync` a cada
+       navegador conectado (reemplaza su tablero y reinicia su historial de deshacer).
+    """
+    room = manager.get(board_id)
+    try:
+        await manager.ensure_loaded(room)
+        async with autosaver.board_lock(board_id), room.lock:
+            new_seq = room.seq + 1
+            snapshot, backup = await run_in_threadpool(
+                _save_import, board_id, _copy(room), room.seq, elements, new_seq, user
+            )
+            room.elements = {e["id"]: dict(e) for e in elements}
+            room.seq = new_seq
+            for conn in list(room.connections.values()):
+                await conn.send(room.sync_message(conn))
+            await room.broadcast(
+                {"type": "saved", "seq": new_seq, "saved_at": datetime.now(UTC).isoformat()}
+            )
+        return snapshot, backup, new_seq
+    finally:
+        manager.release(room)
+
+
 async def _announce(room: Room, version: VersionOut, user: CurrentUser, seq: int) -> None:
     await room.broadcast(
         {
