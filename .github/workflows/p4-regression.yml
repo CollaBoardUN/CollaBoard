@@ -1,0 +1,68 @@
+name: P4 Regresión (interoperabilidad y seguridad)
+
+# Automatiza los escenarios del P4 que las pruebas del P3 (ci.yml) no cubrían:
+#   - I1 Interoperabilidad (JSON Canvas 1.0 + contrato OpenAPI 3.1), en proceso.
+#   - Regresión de seguridad S1–S5 del P3 sobre la arquitectura del P4, con
+#     collaboration-api escalado a N réplicas tras el balanceador.
+# No duplica los jobs del P3: ci.yml sigue corriendo lint, tests unitarios,
+# el stack completo y S1–S5 en topología de una sola réplica.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: p4-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  interop-i1:
+    name: Interoperabilidad I1 (JSON Canvas + OpenAPI, en proceso)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias de I1, Colaboración y Pizarra
+        run: |
+          pip install -r interoperability-tests/requirements.txt
+          pip install -r colaboracion-module/requirements-dev.txt -r pizarra-module/pizarra-backend/requirements-dev.txt
+      - name: Verificador I1 (12 comprobaciones, cargando las APIs reales en memoria)
+        run: python3 interoperability-tests/i1_jsoncanvas.py --mode inprocess --evidence /tmp/i1-ci
+
+  security-p4:
+    name: Seguridad P4 (regresión S1–S5 con collaboration-api x3)
+    runs-on: ubuntu-24.04
+    # El stack completo con réplicas y las cinco baterías S1–S5 tardan; el
+    # timeout evita que un cuelgue intermitente bloquee el runner durante horas.
+    timeout-minutes: 45
+    env:
+      # Misma topología real que el job `stack` de ci.yml: bases separadas y
+      # notificaciones C#. verify_p4_security.py escala collaboration-api a 3.
+      COMPOSE_FILE: docker-compose.yml:notifications-module/compose.gateway.yml
+      COMPOSE_PATH_SEPARATOR: ":"
+      # Las herramientas confían en la CA de desarrollo que el reverse-proxy
+      # crea al arrancar en gateway/certs/ (P3 · S1).
+      CURL_CA_BUNDLE: gateway/certs/ca.crt
+      NODE_EXTRA_CA_CERTS: gateway/certs/ca.crt
+    steps:
+      - uses: actions/checkout@v5
+      - name: Variables (valores de ejemplo, solo CI)
+        run: cp .env.example .env
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Instalar dependencias de los verificadores S1–S5
+        run: |
+          pip install -r colaboracion-module/requirements-dev.txt -r pizarra-module/pizarra-backend/requirements-dev.txt
+      - name: Regresión S1–S5 sobre la arquitectura del P4 (3 réplicas)
+        run: python3 scripts/verify_p4_security.py --levantar --bajar --replicas 3
+      - if: failure()
+        run: docker compose logs --tail=200
