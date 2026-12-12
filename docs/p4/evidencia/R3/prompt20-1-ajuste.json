@@ -1,0 +1,12 @@
+[
+  {
+    "path": "rendimiento/r3/run.py",
+    "previous_sha256": "afe10a22a8247fda05785b4453ee08b58920ac18aac17a05ed572fdc114f7d7a",
+    "current_sha256": "dee37454a044f832c8f7c266cf0d4c0ceb97c75dfed151a3ba2687b1597abac5"
+  },
+  {
+    "path": "docs/p4/R3-AZURE-EXPERIMENTAL-PROTOCOL.md",
+    "previous_sha256": "22ff14dceccaf6fd3c9830c17400d415f0b2f316f7d96cf4c30df866aaf699fe",
+    "current_sha256": "fcc9049bace01176aebaff7d5fb3e8c8b3d2447fa4a783dd6ef3a28c24912799"
+  }
+]

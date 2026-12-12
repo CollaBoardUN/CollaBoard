@@ -1,0 +1,25 @@
+Prompt 18.1 | Checkpoint posterior a la recuperación
+Repositorio C:\Users\marlo\CollaBoard | rama feat/p4-Marlon-tarea
+HEAD c1557b80b43a3092bb347a975adeed18074e8212
+Git: status, diff --stat, diff --name-only y diff --check consultados. 8 archivos rastreados, 831 inserciones y 226 eliminaciones. Los archivos nuevos de R3 siguen sin indexar. output/tmplrymrlrn/ no era accesible.
+Auditoría independiente: prefijo original de 413 líneas conservado byte a byte.
+SHA-256 original: 9453639e93abf1f944e340f48107c14e11f2f4f73297d28c822d0c10d8b1b779
+
+Docker Desktop, proyectos consultados por separado
+p4r3cluster: pixels-nosqldb, mongo-node-2 y mongo-node-3 healthy. Ambos inicializadores Exited (0).
+p4r3control: pixels-nosqldb y ambos inicializadores Exited (0). Volúmenes propios conservados.
+Fixtures aislados de Chat y Pixels: detenidos. El sandbox conserva un contenedor de un intento previo de Chat con salida 1. No forma parte de la evidencia PASS. No se borraron contenedores ni volúmenes.
+La consulta CIM del host no devolvió un inventario utilizable. El cierre de los fixtures sí fue comprobado mediante etiquetas de Docker y las sesiones de esta tarea finalizaron.
+
+Reconciliación de las pruebas existentes, sin inyectar de nuevo el fallo
+Pixels: PRIMARY previo mongo-node-2, posterior mongo-node-3. T0 1797020414401 ms, T1 1797020421325 ms, T3 1797020421426 ms, T4 1797020440054 ms.
+Pixels: 100 IDs y coordenadas únicas, un color esperado, una época y secuencia FIFO. Sin faltantes ni duplicados después de T4. Ver r3-pixels-reconciliacion.json.
+Chat: PRIMARY previo mongo-node-3, posterior mongo-node-2. T0 1797034189443 ms, T2 1797034195313 ms, delta 5870 ms. T1 observado 1797034214803 ms, después de T2. T4 1797034230161 ms. Dos IDs reconciliados, cero duplicados, mismo proceso.
+Dos intentos de la consulta adicional de Pixels se descartaron por la sonda de shell y por filtrar una fecha BSON cuando updatedAt es una cadena RFC3339. La tercera consulta, con el tipo persistido, pasó y dejó evidencia original.
+
+Banco experimental
+PASS: test_run.py, cuatro pruebas incluyendo resolución del puerto del reverse proxy, parsing y reconciliación.
+PASS: k6 0.54.0 inspect --execution-requirements, modo sin red. Ventana 1m0s más 10s de gracia.
+PASS: sonda real majority de ambas bases y observación de PRIMARY en MongoDB 7.0.43. Sin tráfico de k6.
+PASS: sintaxis Bash y Python, archivos portables en UTF-8/LF.
+NOT RUN: piloto de extremo a extremo con gateway TLS, matriz k6, S1-S5 integrada y despliegue Ubuntu.

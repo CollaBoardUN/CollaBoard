@@ -1,0 +1,17 @@
+# Usar sobre una exportación inmutable de c1557b8 con proyecto p4r3control.
+# El override da al Mongo standalone los mismos límites por nodo que A–D.
+services:
+  pixels-nosqldb:
+    image: ${R3_MONGO_IMAGE:-mongo:7.0.43}
+    cpus: ${R3_MONGO_CPUS:-1.0}
+    mem_limit: ${R3_MONGO_MEMORY_BYTES:-1073741824}
+    command: [mongod, --bind_ip_all, --wiredTigerCacheSizeGB, "${R3_WT_CACHE_GB:-0.5}"]
+    volumes:
+      - a0_mongo:/data/db
+  reverse-proxy:
+    volumes:
+      - fixture_tls:/etc/nginx/certs
+
+volumes:
+  a0_mongo:
+  fixture_tls:

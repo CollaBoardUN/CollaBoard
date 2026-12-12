@@ -1,0 +1,86 @@
+Prompt 04 | validación estática | 2026-12-11T17:22:47.482789+00:00
+
+$ git --no-optional-locks -c safe.directory=C:/Users/marlo/CollaBoard status
+On branch feat/p4-Marlon-tarea
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   docker-compose.yml
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	docker-compose.r3.yml
+	docs/p4/R3-DISENO.md
+	docs/p4/evidencia/R3/
+	mongo/r3/
+	rendimiento/boards/.local/
+	rendimiento/boards/resultados/
+	security-tests/r3_mongo_cluster.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+exit=0
+
+$ git --no-optional-locks -c safe.directory=C:/Users/marlo/CollaBoard diff --check
+
+exit=0
+
+$ git --no-optional-locks -c safe.directory=C:/Users/marlo/CollaBoard diff --stat
+ docker-compose.yml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+exit=0
+
+$ git --no-optional-locks -c safe.directory=C:/Users/marlo/CollaBoard rev-parse HEAD
+c1557b80b43a3092bb347a975adeed18074e8212
+exit=0
+
+$ docker --context desktop-linux compose version
+Docker Compose version v2.2.3
+exit=0
+
+$ docker --context desktop-linux compose --env-file .env.example -f docker-compose.yml -f notifications-module/compose.gateway.yml -f docker-compose.r3.yml --profile pixels-ui config --quiet
+
+exit=0
+
+$ docker --context desktop-linux compose --env-file .env.example -f docker-compose.yml -f notifications-module/compose.gateway.yml -f docker-compose.r3.yml --profile pixels-ui config --services
+user-db
+auth-api
+board-db
+canvas-db
+mongo-keyfile-init
+pixels-nosqldb
+mongo-node-3
+mongo-node-2
+mongo-rs-init
+chat-api
+collaboration-api
+pixels-api
+rabbitmq
+notification-db
+notification-api
+pizarra-api
+gateway
+message-worker
+pixels-ui
+web-ssr
+reverse-proxy
+exit=0
+
+$ python mongo/r3/compose-model.py --context desktop-linux
+PASS Compose · 17 servicios originales, 4 de R3, redes y servicios ajenos preservados
+PASS MongoDB · rs0, 3 volúmenes de datos, keyfile de solo lectura, sin puertos, bootstrap ordenado
+PASS URIs · 3 hosts, rs0, majority+journal, retryWrites, autenticación separada y precedencia Pixels
+exit=0
+
+$ bash -n mongo/r3/keyfile-init.sh
+
+exit=0
+
+$ bash -n mongo/r3/rs-init.sh
+
+exit=0
+
+$ node --check mongo/r3/rs-init.js
+
+exit=0
+
+PASS UTF-8/LF y margen derecho en archivos nuevos; Python AST, Bash y JavaScript válidos

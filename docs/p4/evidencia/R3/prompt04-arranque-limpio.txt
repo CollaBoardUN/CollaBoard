@@ -1,0 +1,88 @@
+Prompt 04 | arranque limpio con cinco volúmenes independientes | 2026-12-11T17:20:41.884585+00:00
+
+$ compose (submodelo MongoDB, volúmenes fresh_*) up -d --force-recreate mongo-rs-init
+Volume "p4r3cluster_fresh_mongo_r3_node3_data"  Creating
+Volume "p4r3cluster_fresh_mongo_r3_node3_data"  Created
+Volume "p4r3cluster_fresh_mongo_r3_state"  Creating
+Volume "p4r3cluster_fresh_mongo_r3_state"  Created
+Volume "p4r3cluster_fresh_pixels_mongo_data"  Creating
+Volume "p4r3cluster_fresh_pixels_mongo_data"  Created
+Volume "p4r3cluster_fresh_mongo_r3_node2_data"  Creating
+Volume "p4r3cluster_fresh_mongo_r3_node2_data"  Created
+Volume "p4r3cluster_fresh_mongo_r3_keyfile"  Creating
+Volume "p4r3cluster_fresh_mongo_r3_keyfile"  Created
+Container p4r3cluster-mongo-keyfile-init-1  Recreate
+Container p4r3cluster-mongo-keyfile-init-1  Recreated
+Container p4r3cluster-pixels-nosqldb-1  Recreate
+Container p4r3cluster-mongo-node-2-1  Recreate
+Container p4r3cluster-mongo-node-3-1  Recreate
+Container p4r3cluster-pixels-nosqldb-1  Recreated
+Container p4r3cluster-mongo-node-2-1  Recreated
+Container p4r3cluster-mongo-node-3-1  Recreated
+Container p4r3cluster-mongo-rs-init-1  Recreate
+Container p4r3cluster-mongo-rs-init-1  Recreated
+Container p4r3cluster-mongo-keyfile-init-1  Starting
+Container p4r3cluster-mongo-keyfile-init-1  Started
+Container p4r3cluster-mongo-node-3-1  Starting
+Container p4r3cluster-pixels-nosqldb-1  Starting
+Container p4r3cluster-mongo-node-2-1  Starting
+Container p4r3cluster-mongo-node-3-1  Started
+Container p4r3cluster-pixels-nosqldb-1  Started
+Container p4r3cluster-mongo-node-2-1  Started
+Container p4r3cluster-mongo-rs-init-1  Starting
+Container p4r3cluster-mongo-rs-init-1  Started
+
+$ docker --context desktop-linux wait p4r3cluster-mongo-rs-init-1
+0
+
+$ docker --context desktop-linux logs p4r3cluster-mongo-keyfile-init-1
+R3 volúmenes: generación inicial preparada
+R3 keyfile: verificado con uid:gid=999:999 y modo 0400
+
+$ docker --context desktop-linux logs p4r3cluster-mongo-rs-init-1
+R3 rs0: configuración inicial aceptada
+R3 RBAC chat: lectura propia; lectura y escritura cruzadas y administrativas denegadas
+R3 RBAC collaboard_pixels: lectura propia; lectura y escritura cruzadas y administrativas denegadas
+R3 autenticación: los tres miembros niegan administración sin credenciales
+R3 pixels-nosqldb:27017: PRIMARY
+R3 mongo-node-2:27017: SECONDARY
+R3 mongo-node-3:27017: SECONDARY
+R3 rs0: replicaSetId=6b1c310d54f3040d176946db, elección 3000 ms, 3 votantes, journal majority
+
+$ docker --context desktop-linux inspect --format {{range .Mounts}}{{if eq .Destination "/data/db"}}{{.Name}}{{end}}{{end}} p4r3cluster-pixels-nosqldb-1 p4r3cluster-mongo-node-2-1 p4r3cluster-mongo-node-3-1
+p4r3cluster_fresh_pixels_mongo_data
+p4r3cluster_fresh_mongo_r3_node2_data
+p4r3cluster_fresh_mongo_r3_node3_data
+
+$ docker --context desktop-linux start --attach p4r3cluster-mongo-keyfile-init-1
+R3 keyfile: verificado con uid:gid=999:999 y modo 0400
+
+$ docker --context desktop-linux start --attach p4r3cluster-mongo-rs-init-1
+R3 rs0: configuración existente verificada
+R3 RBAC chat: lectura propia; lectura y escritura cruzadas y administrativas denegadas
+R3 RBAC collaboard_pixels: lectura propia; lectura y escritura cruzadas y administrativas denegadas
+R3 autenticación: los tres miembros niegan administración sin credenciales
+R3 pixels-nosqldb:27017: PRIMARY
+R3 mongo-node-2:27017: SECONDARY
+R3 mongo-node-3:27017: SECONDARY
+R3 rs0: replicaSetId=6b1c310d54f3040d176946db, elección 3000 ms, 3 votantes, journal majority
+
+$ docker --context desktop-linux inspect --format {{.State.Status}} {{.State.ExitCode}} p4r3cluster-mongo-keyfile-init-1 p4r3cluster-mongo-rs-init-1
+exited 0
+exited 0
+
+$ compose (submodelo MongoDB, volúmenes fresh_*) run --rm --no-deps -T mongo-rs-init smoke
+R3 RBAC chat: lectura propia; lectura y escritura cruzadas y administrativas denegadas
+R3 smoke chat: escritura confirmada y presente en pixels-nosqldb:27017
+R3 smoke chat: escritura confirmada y presente en mongo-node-2:27017
+R3 smoke chat: escritura confirmada y presente en mongo-node-3:27017
+R3 RBAC collaboard_pixels: lectura propia; lectura y escritura cruzadas y administrativas denegadas
+R3 smoke collaboard_pixels: escritura confirmada y presente en pixels-nosqldb:27017
+R3 smoke collaboard_pixels: escritura confirmada y presente en mongo-node-2:27017
+R3 smoke collaboard_pixels: escritura confirmada y presente en mongo-node-3:27017
+
+$ python security-tests/r3_mongo_cluster.py --context desktop-linux --project p4r3cluster --mongo-only
+PASS pixels-nosqldb · red interna, sin puertos publicados, keyfile 999:999:0400
+PASS mongo-node-2 · red interna, sin puertos publicados, keyfile 999:999:0400
+PASS mongo-node-3 · red interna, sin puertos publicados, keyfile 999:999:0400
+NOT RUN alcance TCP desde APIs y servicios ajenos (requiere el stack integrado)

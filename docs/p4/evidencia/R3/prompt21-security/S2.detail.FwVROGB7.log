@@ -1,0 +1,39 @@
+S2 · Reverse Proxy — 11 casos contra https://localhost:18443 · corrida 99f410
+UI de Pixels: https://localhost:18443/pixels/ · log/captura: .
+
+  · K01 ok
+  · K02 ok
+  · K03 ok
+  · K04 ok
+  · K05 ok
+  · F01 ok
+  · F02 ok
+  · F03 ok
+  · F04 ok
+  · F05 ok
+  · F06 falla
+
+OK   K01 [Control] GET /healthz
+       → 200 text/plain ok
+OK   K02 [Control] GET /login
+       → 200 text/html <!DOCTYPE html><html lang="es"><head><meta charSet="utf-8"/><meta name…
+OK   K03 [Control] GET /api/boards (sin sesión)
+       → 401 application/json {"detail":"No autenticado"}
+OK   K04 [Control] GET /api/pixels/board
+       → 200 application/json
+OK   K05 [Control] GET <UI de Pixels> (P2 :3000/ · P3 /pixels/)
+       → https://localhost:18443/pixels/ → 200 text/html <!doctype html> <html lang="es"> <head> <meta charset="UTF-8" /> <link…
+OK   F01 [Exposición] GET /s2-no-existe
+       → 404 application/json {"detail":"No encontrado"} · upstream: no (us=- en 1 línea)
+OK   F02 [Exposición] GET /api/s2-no-existe
+       → 404 application/json {"detail":"No encontrado"} · upstream: no (us=- en 1 línea)
+OK   F03 [Exposición] GET /api/canvas/boards/b1/otra-cosa
+       → 404 application/json {"detail":"No encontrado"} · upstream: no (us=- en 1 línea)
+OK   F04 [Exposición] GET a 8 rutas (web, 5 APIs, 404 y UI de Pixels): cabeceras de respuesta
+       → solo «Server: nginx» sin versión
+OK   F05 [Exposición] GET /login, /api/boards, /s2-no-existe y UI de Pixels: cabeceras de seguridad
+       → todas presentes una vez en las 4 respuestas
+FAIL F06 [Exposición] Puertos publicados por el stack (docker compose ps) y TCP desde el host a 3000, 5432, 5672, 8000, 8001, 8002, 8080, 8081, 8090, 15432, 15433, 15434, 15435, 15672, 27017 en 127.0.0.1 y en las IP de la LAN
+       → publicados por el stack: reverse-proxy 127.0.0.1:18088→80, reverse-proxy 127.0.0.1:18443→443 · indebidos: reverse-proxy 127.0.0.1:18088→80, reverse-proxy 127.0.0.1:18443→443 · responden por TCP sin estar permitidos: 127.0.0.1:18088, 127.0.0.1:18443 · IP probadas: 127.0.0.1, 10.40.x.x, 172.18.x.x, 172.19.x.x, 172.20.x.x, 172.21.x.x, 172.22.x.x, 172.23.x.x, 172.24.x.x, 172.25.x.x
+
+Ataques bloqueados o normalizados: 5/6 · controles: 5/5 · rechazos con us=- en el log: 3/3

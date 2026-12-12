@@ -35,6 +35,7 @@ FAILS = []
 OUTPUT_LINES = []
 
 PROBE_IMAGE = "nicolaka/netshoot"
+R3_MONGO = ("mongo-node-2", "mongo-node-3")
 
 # Todos los endpoints TCP internos evaluados
 TARGETS = [
@@ -315,11 +316,26 @@ def build_markdown_matrix(matrix_records, origins, targets):
     return "\n".join(lines)
 
 
+def topology_policy(topology):
+    if topology == "p3":
+        return TARGETS, DATA_AND_BROKER, ALLOWED_MATRIX, EXPECTED_NETWORKS_P3
+    additional = {(name, 27017) for name in R3_MONGO}
+    allowed = {**ALLOWED_MATRIX}
+    for api in ("chat-api", "pixels-api"):
+        allowed[api] = allowed[api] | additional
+    expected = {**EXPECTED_NETWORKS_P3}
+    expected["net-mongo"] = {**expected["net-mongo"],
+                             "members": expected["net-mongo"]["members"] | set(R3_MONGO)}
+    return TARGETS + sorted(additional), DATA_AND_BROKER | additional, allowed, expected
+
+
 def main():
     parser = argparse.ArgumentParser(description="Verifica segmentación de redes S3.")
     parser.add_argument("--project", default=None, help="Nombre del proyecto Docker Compose")
     parser.add_argument("--evidence", default=None, help="Directorio donde guardar evidencia JSON/MD/TXT")
+    parser.add_argument("--topologia", choices=("p3", "r3"), default="p3")
     args = parser.parse_args()
+    targets, data_and_broker, allowed_matrix, network_policy = topology_policy(args.topologia)
 
     services, project = discover_services(args.project)
     if not services:
@@ -362,13 +378,13 @@ def main():
             report(False, f"origen {orig} en ejecución", "contenedor no encontrado")
             continue
 
-        allowed_set = ALLOWED_MATRIX.get(orig, set())
+        allowed_set = allowed_matrix.get(orig, set())
         targets_to_test = [
             (h, p)
-            for h, p in TARGETS
+            for h, p in targets
             if h != orig and (
                 (h, p) in allowed_set
-                or (h, p) in DATA_AND_BROKER
+                or (h, p) in data_and_broker
                 or (
                     orig == "message-worker"
                     and (h, p) in APP_SERVICES
@@ -390,6 +406,8 @@ def main():
 
         for h, p in targets_to_test:
             key = f"{h}:{p}"
+            if args.topologia == "r3" and key not in results:
+                report(False, f"{orig} -> {key}", "sin resultado de la sonda")
             is_open = results.get(key, False)
             if (h, p) in allowed_set:
                 expected = "ALLOW"
@@ -398,11 +416,11 @@ def main():
                     allowed_ok += 1
                 else:
                     orig_allowed_fails.append(key)
-            elif (h, p) in DATA_AND_BROKER or (
+            elif (h, p) in data_and_broker or (
                 orig == "message-worker" and (h, p) in APP_SERVICES and h != "notification-api"
             ):
                 expected = "DENY"
-                if (h, p) in DATA_AND_BROKER:
+                if (h, p) in data_and_broker:
                     denied_data_total += 1
                     if not is_open:
                         denied_data_blocked += 1
@@ -447,9 +465,14 @@ def main():
         matrix_records[orig] = {"targets": orig_targets, "egress_open": egress_open}
 
     # 2. Verificar egreso a Internet en contenedores de datos y broker
-    for db_orig in ("user-db", "board-db", "canvas-db", "notification-db", "pixels-nosqldb", "rabbitmq"):
+    db_origins = ("user-db", "board-db", "canvas-db", "notification-db", "pixels-nosqldb", "rabbitmq")
+    if args.topologia == "r3":
+        db_origins += R3_MONGO
+    for db_orig in db_origins:
         cname = services.get(db_orig)
         if not cname:
+            if args.topologia == "r3" and db_orig in R3_MONGO:
+                report(False, f"{db_orig} en ejecución", "miembro de rs0 no encontrado")
             continue
         _, egress_open, _ = probe_from_container(cname, [], check_egress=True)
         egress_total += 1
@@ -464,7 +487,7 @@ def main():
 
     # 3. Verificar topología de redes Docker (internal: true y membresía exacta)
     nets = inspect_networks(project)
-    for net_name, spec in EXPECTED_NETWORKS_P3.items():
+    for net_name, spec in network_policy.items():
         info = nets.get(net_name)
         if not info:
             report(False, f"red Docker '{net_name}' existe", "no encontrada")
@@ -475,6 +498,9 @@ def main():
         stack_cnames = set(services.values())
         actual_stack_members = actual_containers & stack_cnames
         members_ok = actual_stack_members == expected_containers
+        if args.topologia == "r3" and net_name == "net-mongo":
+            members_ok = (actual_containers == expected_containers
+                          and spec["members"] <= services.keys())
         internal_ok = info["internal"] == spec["internal"]
         detail = (
             f"internal={info['internal']}, miembros={len(actual_stack_members)}"
@@ -488,6 +514,8 @@ def main():
     # Tabla compacta esperado vs observado en consola (requisito S3.C.4)
     log("\nMatriz Esperado vs Observado (destinos de datos/broker + egreso):")
     db_Targets = [("user-db", 5432), ("board-db", 5432), ("canvas-db", 5432), ("notification-db", 5432), ("pixels-nosqldb", 27017), ("rabbitmq", 5672)]
+    if args.topologia == "r3":
+        db_Targets.extend((name, 27017) for name in R3_MONGO)
     hdr = f"{'Origen':<18} | " + " | ".join(f"{h.split('-')[0]:<10}" for h, _ in db_Targets) + " | Internet"
     log(hdr)
     log("-" * len(hdr))
@@ -520,6 +548,7 @@ def main():
         ev_dir.mkdir(parents=True, exist_ok=True)
         summary = {
             "project": project,
+            "topology": args.topologia,
             "allowed": {"ok": allowed_ok, "total": allowed_total},
             "denied_data": {"blocked": denied_data_blocked, "total": denied_data_total},
             "denied_worker_app": {"blocked": denied_worker_app_blocked, "total": denied_worker_app_total},
@@ -531,7 +560,7 @@ def main():
         (ev_dir / "s3-resumen.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
         (ev_dir / "s3-redes.json").write_text(json.dumps(nets, ensure_ascii=False, indent=2), encoding="utf-8")
         (ev_dir / "s3-matriz.md").write_text(
-            build_markdown_matrix(matrix_records, origins, TARGETS), encoding="utf-8"
+            build_markdown_matrix(matrix_records, origins, targets), encoding="utf-8"
         )
         (ev_dir / "s3-salida.txt").write_text("\n".join(OUTPUT_LINES) + "\n", encoding="utf-8")
         log(f"\nEvidencia guardada en {ev_dir}")

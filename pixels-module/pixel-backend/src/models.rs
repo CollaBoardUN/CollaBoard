@@ -62,6 +62,7 @@ pub struct HealthResponse {
     pub engine: &'static str,
     #[serde(rename = "databaseConnected")]
     pub database_connected: bool,
+    pub persistence_state: &'static str,
     #[serde(rename = "onlineUsers")]
     pub online_users: usize,
 }

@@ -1,0 +1,13 @@
+
+SIGKILL Chat | p4r3cluster | prueba aislada Java 21
+T0=1797034189443 ms (die 137, mongo-node-3), T1 observado=1797034214803 ms (mongo-node-2), T2=1797034195313 ms, T4=1797034230161 ms
+Chat T2−T0=5870 ms, primer envío observado 942 ms tras T0; mismo proceso
+Se verificó mayoría antes de reanudar el nodo y se reconciliaron los dos identificadores tras T4.
+R3_CHAT_READY
+R3_CHAT_ATTEMPT status=201
+R3_CHAT_T2 1797034195313 sent=1797034190385 client_id=r3-after-40dabb06-41f9-41e0-9196-2aa39f31eefe message_id=8a78fa22-4c14-4014-a6d2-bac2b036f86f
+R3_CHAT_MAJORITY_BEFORE_AND_AFTER 2/2 duplicates=0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 52.31 s -- in edu.collaboard.chat.ChatR3IntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+exit=0

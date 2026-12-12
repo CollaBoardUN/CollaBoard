@@ -1,0 +1,137 @@
+x-r3-health: &r3-health
+  interval: 5s
+  timeout: 6s
+  retries: 24
+  start_period: 15s
+
+x-r3-node: &r3-node
+  image: ${R3_MONGO_IMAGE:-mongo:7.0.43}
+  cpus: ${R3_MONGO_CPUS:-1.0}
+  mem_limit: ${R3_MONGO_MEMORY_BYTES:-1073741824}
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+  command:
+    - mongod
+    - --replSet
+    - rs0
+    - --bind_ip_all
+    - --keyFile
+    - /etc/mongo-keyfile/keyfile
+    - --setParameter
+    - enableLocalhostAuthBypass=false
+    - --wiredTigerCacheSizeGB
+    - "${R3_WT_CACHE_GB:-0.5}"
+    - --oplogSize
+    - "1024"
+  depends_on:
+    mongo-keyfile-init:
+      condition: service_completed_successfully
+  networks: [net-mongo]
+
+services:
+  mongo-keyfile-init:
+    image: ${R3_MONGO_IMAGE:-mongo:7.0.43}
+    user: "0"
+    restart: "no"
+    network_mode: none
+    entrypoint: [timeout, -k, 5s, 45s, bash, /opt/r3/keyfile-init.sh]
+    volumes:
+      - ./mongo/r3:/opt/r3:ro
+      - mongo_r3_keyfile:/keyfile
+      - mongo_r3_state:/state
+      - pixels_mongo_data:/volumes/pixels-nosqldb
+      - mongo_r3_node2_data:/volumes/mongo-node-2
+      - mongo_r3_node3_data:/volumes/mongo-node-3
+    tmpfs: [/data/db, /data/configdb]
+
+  pixels-nosqldb:
+    <<: *r3-node
+    # Keep the existing root env vars for the official entrypoint on this
+    # node only. Application users are created by mongo-rs-init over rs0.
+    environment:
+      CHAT_MONGO_USER: ""
+      CHAT_MONGO_PASSWORD: ""
+      PIXELS_MONGO_USER: ""
+      PIXELS_MONGO_PASSWORD: ""
+    healthcheck: *r3-health
+    volumes:
+      - pixels_mongo_data:/data/db
+      - mongo_r3_keyfile:/etc/mongo-keyfile:ro
+      - ./mongo/r3/rs-init.sh:/opt/r3/rs-init.sh:ro
+      - type: tmpfs
+        target: /docker-entrypoint-initdb.d
+    tmpfs: [/data/configdb]
+
+  mongo-node-2:
+    <<: *r3-node
+    healthcheck:
+      <<: *r3-health
+      test: [CMD, bash, /opt/r3/rs-init.sh, health]
+    volumes:
+      - mongo_r3_node2_data:/data/db
+      - mongo_r3_keyfile:/etc/mongo-keyfile:ro
+      - ./mongo/r3/rs-init.sh:/opt/r3/rs-init.sh:ro
+    tmpfs: [/data/configdb]
+
+  mongo-node-3:
+    <<: *r3-node
+    healthcheck:
+      <<: *r3-health
+      test: [CMD, bash, /opt/r3/rs-init.sh, health]
+    volumes:
+      - mongo_r3_node3_data:/data/db
+      - mongo_r3_keyfile:/etc/mongo-keyfile:ro
+      - ./mongo/r3/rs-init.sh:/opt/r3/rs-init.sh:ro
+    tmpfs: [/data/configdb]
+
+  mongo-rs-init:
+    image: ${R3_MONGO_IMAGE:-mongo:7.0.43}
+    restart: "no"
+    entrypoint: [bash, /opt/r3/rs-init.sh]
+    environment:
+      MONGO_ROOT_USER: ${MONGO_ROOT_USER:?MONGO_ROOT_USER requerido}
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?MONGO_ROOT_PASSWORD requerido}
+      CHAT_MONGO_USER: ${CHAT_MONGO_USER:?CHAT_MONGO_USER requerido}
+      CHAT_MONGO_PASSWORD: ${CHAT_MONGO_PASSWORD:?CHAT_MONGO_PASSWORD requerido}
+      PIXELS_MONGO_USER: ${PIXELS_MONGO_USER:?PIXELS_MONGO_USER requerido}
+      PIXELS_MONGO_PASSWORD: ${PIXELS_MONGO_PASSWORD:?PIXELS_MONGO_PASSWORD requerido}
+    volumes:
+      - ./mongo/r3:/opt/r3:ro
+      - mongo_r3_state:/state
+    tmpfs: [/data/db, /data/configdb]
+    networks: [net-mongo]
+    depends_on:
+      pixels-nosqldb:
+        condition: service_healthy
+      mongo-node-2:
+        condition: service_healthy
+      mongo-node-3:
+        condition: service_healthy
+
+  chat-api:
+    environment:
+      MONGODB_URI: "mongodb://${CHAT_MONGO_USER}:${CHAT_MONGO_PASSWORD}@pixels-nosqldb:27017,mongo-node-2:27017,mongo-node-3:27017/chat?authSource=chat&replicaSet=rs0&retryWrites=true&w=majority&journal=true"
+    depends_on:
+      mongo-rs-init:
+        condition: service_completed_successfully
+
+  pixels-api:
+    build:
+      context: ./pixels-module
+      dockerfile: pixel-backend/Dockerfile.r3
+    environment:
+      PIXELS_MONGO_URI: &r3-pixels-uri "mongodb://${PIXELS_MONGO_USER}:${PIXELS_MONGO_PASSWORD}@pixels-nosqldb:27017,mongo-node-2:27017,mongo-node-3:27017/collaboard_pixels?authSource=collaboard_pixels&replicaSet=rs0&retryWrites=true&w=majority&journal=true"
+      MONGODB_URL: *r3-pixels-uri
+    depends_on:
+      mongo-rs-init:
+        condition: service_completed_successfully
+
+volumes:
+  mongo_r3_node2_data:
+  mongo_r3_node3_data:
+  mongo_r3_keyfile:
+  mongo_r3_state:

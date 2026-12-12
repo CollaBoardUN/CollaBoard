@@ -1,0 +1,1538 @@
+PASS: dos bindings loopback y límites experimentales aplicados
+ Image p4r3cluster-gateway Building 
+ Image p4r3cluster-message-worker Building 
+ Image p4r3cluster-pixels-ui Building 
+ Image p4r3cluster-web-ssr Building 
+ Image p4r3cluster-pizarra-api Building 
+ Image p4r3cluster-chat-api Building 
+ Image p4r3cluster-collaboration-api Building 
+ Image p4r3cluster-notification-api Building 
+ Image p4r3cluster-rabbitmq Building 
+ Image p4r3cluster-pixels-api Building 
+ Image p4r3cluster-auth-api Building 
+ Image p4r3cluster-reverse-proxy Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 6.05kB done
+#1 DONE 0.0s
+
+#2 [chat-api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 555B done
+#2 DONE 0.0s
+
+#3 [auth-api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 647B done
+#3 DONE 0.0s
+
+#4 [auth-api internal] load metadata for docker.io/library/alpine:3.21
+#4 ...
+
+#5 [auth-api internal] load metadata for docker.io/library/golang:1.23-alpine
+#5 DONE 0.6s
+
+#6 [chat-api internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#6 DONE 0.6s
+
+#7 [chat-api internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#7 DONE 0.6s
+
+#4 [auth-api internal] load metadata for docker.io/library/alpine:3.21
+#4 DONE 0.6s
+
+#8 [chat-api internal] load .dockerignore
+#8 transferring context: 57B done
+#8 DONE 0.0s
+
+#9 [auth-api internal] load .dockerignore
+#9 transferring context: 81B done
+#9 DONE 0.0s
+
+#10 [chat-api internal] load build context
+#10 DONE 0.0s
+
+#11 [chat-api stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#11 ...
+
+#12 [auth-api internal] load build context
+#12 DONE 0.0s
+
+#11 [chat-api stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#11 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#11 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.2s done
+#11 DONE 0.2s
+
+#13 [chat-api build 1/5] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#13 resolve docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 0.2s done
+#13 DONE 0.2s
+
+#14 [auth-api stage-1 1/4] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#14 resolve docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab 0.2s done
+#14 DONE 0.2s
+
+#15 [auth-api build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#15 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.2s done
+#15 DONE 0.2s
+
+#10 [chat-api internal] load build context
+#10 transferring context: 2.70kB done
+#10 DONE 0.0s
+
+#16 [chat-api stage-1 2/4] WORKDIR /app
+#16 CACHED
+
+#17 [chat-api build 4/5] COPY src ./src
+#17 CACHED
+
+#18 [chat-api build 5/5] RUN mvn -B -DskipTests package
+#18 CACHED
+
+#19 [chat-api build 2/5] WORKDIR /workspace
+#19 CACHED
+
+#20 [chat-api build 3/5] COPY pom.xml .
+#20 CACHED
+
+#21 [chat-api stage-1 3/4] COPY --from=build /workspace/target/chat-api-0.1.0.jar /app/chat-api.jar
+#21 CACHED
+
+#22 [chat-api stage-1 4/4] RUN addgroup -S chat && adduser -S -G chat chat
+#22 CACHED
+
+#12 [auth-api internal] load build context
+#12 transferring context: 978B done
+#12 DONE 0.0s
+
+#23 [auth-api build 4/6] COPY go.mod ./
+#23 CACHED
+
+#24 [auth-api build 6/6] RUN go mod download && CGO_ENABLED=0 GOOS=linux go build -mod=mod -trimpath -ldflags="-s -w" -o /out/auth-service ./cmd/server
+#24 CACHED
+
+#25 [auth-api build 2/6] WORKDIR /src
+#25 CACHED
+
+#26 [auth-api build 3/6] RUN apk add --no-cache ca-certificates git
+#26 CACHED
+
+#27 [auth-api stage-1 3/4] WORKDIR /app
+#27 CACHED
+
+#28 [auth-api build 5/6] COPY . .
+#28 CACHED
+
+#29 [auth-api stage-1 2/4] RUN apk add --no-cache ca-certificates && addgroup -S app && adduser -S -G app app
+#29 CACHED
+
+#30 [auth-api stage-1 4/4] COPY --from=build /out/auth-service /app/auth-service
+#30 CACHED
+
+#31 [auth-api] exporting to image
+#31 exporting layers
+#31 exporting layers done
+#31 exporting manifest sha256:37febd1adada89da9bddde96e2430d2f822c28e9a2d73883a6951d2c7dba8b95 0.0s done
+#31 exporting config sha256:1cc63b8dee1570c63816ed77293f4de6a653d0e8591a904540d2a83972c52f95 0.0s done
+#31 exporting attestation manifest sha256:1cd677ccee9e9cc583a5e6af3739cd5674ba3e75fd5f58145930448395eb9a59
+#31 exporting attestation manifest sha256:1cd677ccee9e9cc583a5e6af3739cd5674ba3e75fd5f58145930448395eb9a59 0.1s done
+#31 exporting manifest list sha256:ae2777253a93a698f2db8b4c42ccb5163ecc8428fff59e190226e49b6fc72f75
+#31 exporting manifest list sha256:ae2777253a93a698f2db8b4c42ccb5163ecc8428fff59e190226e49b6fc72f75 0.0s done
+#31 naming to docker.io/library/p4r3cluster-auth-api:latest 0.0s done
+#31 unpacking to docker.io/library/p4r3cluster-auth-api:latest 0.0s done
+#31 DONE 0.3s
+
+#32 [chat-api] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:ef1510263e73ba9c06f8664f513eed1e09b805b558d7c22c57bde86131c8bf48 done
+#32 exporting config sha256:8f946e5f0dd8682784b2e3e5e3b47911cfb010dc0e31fb5046fa69f3b6dc0bfb done
+#32 exporting attestation manifest sha256:305f7d8510dd6da924227e18d8a2bee7c201948d0f9f6db264b9f0162d1f8745 0.1s done
+#32 exporting manifest list sha256:7f61ec1f5b0fb79113b1228737e4e95c57fe5fc820cdf781459f6aec53954f23 0.1s done
+#32 naming to docker.io/library/p4r3cluster-chat-api:latest 0.0s done
+#32 unpacking to docker.io/library/p4r3cluster-chat-api:latest 0.0s done
+#32 DONE 0.3s
+
+#33 [chat-api] resolving provenance for metadata file
+#33 DONE 0.0s
+
+#34 [auth-api] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#35 [collaboration-api internal] load build definition from Dockerfile
+#35 transferring dockerfile: 431B done
+#35 DONE 0.1s
+
+#36 [gateway internal] load build definition from Dockerfile
+#36 transferring dockerfile: 1.91kB done
+#36 DONE 0.1s
+
+#37 [collaboration-api internal] load metadata for docker.io/library/python:3.12-slim
+#37 ...
+
+#38 [gateway internal] load metadata for docker.io/library/nginx:1.27-alpine
+#38 DONE 0.5s
+
+#37 [collaboration-api internal] load metadata for docker.io/library/python:3.12-slim
+#37 DONE 0.5s
+
+#39 [gateway internal] load .dockerignore
+#39 transferring context: 2B done
+#39 DONE 0.0s
+
+#40 [collaboration-api internal] load .dockerignore
+#40 transferring context: 106B done
+#40 DONE 0.0s
+
+#41 [collaboration-api internal] load build context
+#41 DONE 0.0s
+
+#42 [gateway internal] load build context
+#42 transferring context: 893B done
+#42 DONE 0.0s
+
+#43 [collaboration-api 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#43 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#43 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#43 DONE 0.1s
+
+#44 [gateway 1/5] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#44 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.1s done
+#44 DONE 0.1s
+
+#45 [gateway 2/5] COPY nginx.conf /etc/nginx/nginx.conf
+#45 CACHED
+
+#46 [gateway 4/5] COPY templates/ /etc/nginx/templates/
+#46 CACHED
+
+#47 [gateway 3/5] COPY snippets/ /etc/nginx/snippets/
+#47 CACHED
+
+#48 [gateway 5/5] COPY --chmod=755 allowed-hosts.envsh /docker-entrypoint.d/18-allowed-hosts.envsh
+#48 CACHED
+
+#49 [gateway] exporting to image
+#49 exporting layers done
+#49 exporting manifest sha256:85114220ca02f681f9ccf6c95e7558bb96ed1e1c1dd7b2fa4aad49aff7e3891e done
+#49 exporting config sha256:9114bf82e2861a8396437f4e43400ed69d094d2bd38bca533ea98272e0f19b59 0.0s done
+#49 ...
+
+#41 [collaboration-api internal] load build context
+#41 transferring context: 1.35kB done
+#41 DONE 0.0s
+
+#50 [collaboration-api 3/6] COPY requirements.txt .
+#50 CACHED
+
+#51 [collaboration-api 4/6] RUN pip install -r requirements.txt
+#51 CACHED
+
+#52 [collaboration-api 5/6] COPY . .
+#52 CACHED
+
+#53 [collaboration-api 2/6] WORKDIR /app
+#53 CACHED
+
+#54 [collaboration-api 6/6] RUN useradd --create-home appuser
+#54 CACHED
+
+#49 [gateway] exporting to image
+#49 exporting attestation manifest sha256:dbace1454a9e31a48fa65ee2a1db03dd02560959ce5e8d4304e5d12435a07bac 0.1s done
+#49 exporting manifest list sha256:0023d47d16290bf914215914aae40fcf4e3912728267a6a4a63e047667321cf0
+#49 exporting manifest list sha256:0023d47d16290bf914215914aae40fcf4e3912728267a6a4a63e047667321cf0 0.1s done
+#49 naming to docker.io/library/p4r3cluster-gateway:latest 0.0s done
+#49 unpacking to docker.io/library/p4r3cluster-gateway:latest 0.0s done
+#49 DONE 0.3s
+
+#55 [collaboration-api] exporting to image
+#55 exporting layers done
+#55 exporting manifest sha256:115bf70dd4c22f4ce833dc99c8fd3380662cde3800fdae744222a1ea51b6a971 0.0s done
+#55 exporting config sha256:40c35da243234f63f6a2a01d7706622e2465d4f6dc797b92dcdda51a53dd17a5 0.0s done
+#55 exporting attestation manifest sha256:3a9a6e329be1e15775ea5e0cc0c58f3d7f96900613fbe3a51fdaedd3d9192fb3 0.1s done
+#55 exporting manifest list sha256:8da58c61b8fac45095dd3dc968832a35c57b0482df2ee9472f70e24220bd7072 0.1s done
+#55 naming to docker.io/library/p4r3cluster-collaboration-api:latest 0.0s done
+#55 unpacking to docker.io/library/p4r3cluster-collaboration-api:latest 0.0s done
+#55 DONE 0.3s
+
+#56 [gateway] resolving provenance for metadata file
+#56 DONE 0.1s
+
+#57 [collaboration-api] resolving provenance for metadata file
+#57 DONE 0.0s
+
+#58 [message-worker internal] load build definition from Dockerfile.worker
+#58 transferring dockerfile: 599B done
+#58 DONE 0.1s
+
+#59 [notification-api internal] load build definition from Dockerfile.api
+#59 transferring dockerfile: 605B done
+#59 DONE 0.1s
+
+#60 [message-worker internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0
+#60 DONE 0.1s
+
+#61 [message-worker internal] load metadata for mcr.microsoft.com/dotnet/runtime:8.0
+#61 DONE 0.2s
+
+#62 [notification-api internal] load metadata for mcr.microsoft.com/dotnet/aspnet:8.0
+#62 DONE 0.2s
+
+#63 [message-worker internal] load .dockerignore
+#63 transferring context: 77B done
+#63 DONE 0.0s
+
+#64 [notification-api internal] load build context
+#64 DONE 0.0s
+
+#65 [message-worker internal] load build context
+#65 DONE 0.0s
+
+#66 [notification-api stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:8.0@sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520
+#66 resolve mcr.microsoft.com/dotnet/aspnet:8.0@sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520 0.1s done
+#66 DONE 0.1s
+
+#67 [message-worker build 1/7] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#67 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#67 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 0.1s done
+#67 DONE 0.1s
+
+#68 [message-worker stage-1 1/3] FROM mcr.microsoft.com/dotnet/runtime:8.0@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1
+#68 resolve mcr.microsoft.com/dotnet/runtime:8.0@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1 0.1s done
+#68 DONE 0.1s
+
+#64 [notification-api internal] load build context
+#64 transferring context: 851B done
+#64 DONE 0.0s
+
+#65 [message-worker internal] load build context
+#65 transferring context: 851B done
+#65 DONE 0.0s
+
+#69 [message-worker build 5/7] RUN dotnet restore src/Notification.Worker/Notification.Worker.csproj
+#69 CACHED
+
+#70 [message-worker stage-1 2/3] WORKDIR /app
+#70 CACHED
+
+#71 [message-worker build 3/7] COPY src/Notification.Shared/Notification.Shared.csproj src/Notification.Shared/
+#71 CACHED
+
+#72 [message-worker build 4/7] COPY src/Notification.Worker/Notification.Worker.csproj src/Notification.Worker/
+#72 CACHED
+
+#73 [message-worker build 6/7] COPY src/ src/
+#73 CACHED
+
+#74 [message-worker build 7/7] RUN dotnet publish src/Notification.Worker/Notification.Worker.csproj -c Release --no-restore -o /out
+#74 CACHED
+
+#75 [message-worker stage-1 3/3] COPY --from=build /out ./
+#75 CACHED
+
+#76 [notification-api build 6/7] COPY src/ src/
+#76 CACHED
+
+#77 [notification-api build 7/7] RUN dotnet publish src/Notification.Api/Notification.Api.csproj -c Release --no-restore -o /out
+#77 CACHED
+
+#78 [notification-api build 4/7] COPY src/Notification.Api/Notification.Api.csproj src/Notification.Api/
+#78 CACHED
+
+#79 [notification-api build 3/7] COPY src/Notification.Shared/Notification.Shared.csproj src/Notification.Shared/
+#79 CACHED
+
+#80 [notification-api build 5/7] RUN dotnet restore src/Notification.Api/Notification.Api.csproj
+#80 CACHED
+
+#81 [notification-api build 2/7] WORKDIR /src
+#81 CACHED
+
+#82 [notification-api stage-1 2/3] WORKDIR /app
+#82 CACHED
+
+#83 [notification-api stage-1 3/3] COPY --from=build /out ./
+#83 CACHED
+
+#84 [notification-api] exporting to image
+#84 exporting layers done
+#84 exporting manifest sha256:9bc7b2a4a30f907af86d89d33ba94b8cef04c47eb6551afe3c9931673379a04e 0.0s done
+#84 exporting config sha256:0e37440136eb37c67f7047483b48c16a0dd87098f877508b311127148e91cfbd
+#84 exporting config sha256:0e37440136eb37c67f7047483b48c16a0dd87098f877508b311127148e91cfbd 0.0s done
+#84 exporting attestation manifest sha256:1262fcbe0703cd20d6b74e4f088f45863bb331100d737b0e827d5ad07b3e2b04
+#84 exporting attestation manifest sha256:1262fcbe0703cd20d6b74e4f088f45863bb331100d737b0e827d5ad07b3e2b04 0.1s done
+#84 exporting manifest list sha256:8965fa301092527497fa5db368cd8ce635c14831094632df8ec3462f08a3d7c8
+#84 exporting manifest list sha256:8965fa301092527497fa5db368cd8ce635c14831094632df8ec3462f08a3d7c8 0.1s done
+#84 naming to docker.io/library/p4r3cluster-notification-api:latest done
+#84 unpacking to docker.io/library/p4r3cluster-notification-api:latest 0.0s done
+#84 DONE 0.3s
+
+#85 [message-worker] exporting to image
+#85 exporting layers done
+#85 exporting manifest sha256:f2763e99a039177d2cfa3ec786d361ccdc91d07357cc782e36d24370dc7e3949 0.0s done
+#85 exporting config sha256:00b4360023bc312edd47d08465a30b1dd3e74c288f8e1aca6e3c147bb9199a83 0.0s done
+#85 exporting attestation manifest sha256:02951e5a021fbdb66423b242ac5eee6a4b03c13722b2fb9173aceb0d74792751 0.1s done
+#85 exporting manifest list sha256:c0cc72d91e1ec846896e711bf3d981bdd833c65607b6460e6efaa30d337255d9 0.1s done
+#85 naming to docker.io/library/p4r3cluster-message-worker:latest 0.0s done
+#85 unpacking to docker.io/library/p4r3cluster-message-worker:latest 0.0s done
+#85 DONE 0.3s
+
+#86 [message-worker] resolving provenance for metadata file
+#86 DONE 0.1s
+
+#87 [notification-api] resolving provenance for metadata file
+#87 DONE 0.0s
+
+#88 [pixels-api internal] load build definition from Dockerfile.r3
+#88 transferring dockerfile: 622B done
+#88 DONE 0.1s
+
+#89 [pixels-ui internal] load build definition from Dockerfile
+#89 transferring dockerfile: 903B done
+#89 DONE 0.1s
+
+#90 [pixels-api internal] load metadata for docker.io/library/alpine:3.20
+#90 DONE 0.2s
+
+#91 [pixels-ui internal] load metadata for docker.io/library/nginx:alpine
+#91 DONE 0.2s
+
+#92 [pixels-ui internal] load metadata for docker.io/library/node:20-alpine
+#92 ...
+
+#93 [pixels-api internal] load metadata for docker.io/library/rust:alpine3.20
+#93 DONE 0.4s
+
+#94 [pixels-api internal] load .dockerignore
+#94 transferring context: 2B done
+#94 DONE 0.0s
+
+#95 [pixels-api internal] load build context
+#95 DONE 0.0s
+
+#96 [pixels-api stage-1 1/4] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#96 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.1s done
+#96 DONE 0.1s
+
+#97 [pixels-api builder 1/7] FROM docker.io/library/rust:alpine3.20@sha256:6b1a8a05a7d4863f87c383ceb645bf038c5dba41e5a43fb7c7cc4a252b313a35
+#97 resolve docker.io/library/rust:alpine3.20@sha256:6b1a8a05a7d4863f87c383ceb645bf038c5dba41e5a43fb7c7cc4a252b313a35 0.1s done
+#97 DONE 0.1s
+
+#92 [pixels-ui internal] load metadata for docker.io/library/node:20-alpine
+#92 DONE 0.6s
+
+#95 [pixels-api internal] load build context
+#95 transferring context: 774B done
+#95 DONE 0.0s
+
+#98 [pixels-ui internal] load .dockerignore
+#98 transferring context: 2B done
+#98 DONE 0.0s
+
+#99 [pixels-api builder 3/7] WORKDIR /app
+#99 CACHED
+
+#100 [pixels-api builder 5/7] COPY pixel-backend/Cargo.toml ./pixel-backend/
+#100 CACHED
+
+#101 [pixels-api builder 2/7] RUN apk add --no-cache musl-dev gcc
+#101 CACHED
+
+#102 [pixels-api builder 4/7] COPY Cargo.toml Cargo.lock ./
+#102 CACHED
+
+#103 [pixels-api builder 6/7] COPY pixel-backend/src ./pixel-backend/src
+#103 CACHED
+
+#104 [pixels-ui internal] load build context
+#104 transferring context: 1.10kB done
+#104 DONE 0.0s
+
+#105 [pixels-ui stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
+#105 resolve docker.io/library/nginx:alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb 0.1s done
+#105 DONE 0.2s
+
+#106 [pixels-ui build 1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#106 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 0.1s done
+#106 DONE 0.2s
+
+#107 [pixels-ui build 5/6] COPY . .
+#107 CACHED
+
+#108 [pixels-ui stage-1 2/3] COPY --from=build /app/dist /usr/share/nginx/html
+#108 CACHED
+
+#109 [pixels-ui build 6/6] RUN npm run build
+#109 CACHED
+
+#110 [pixels-ui build 3/6] COPY package.json ./
+#110 CACHED
+
+#111 [pixels-ui build 4/6] RUN npm install
+#111 CACHED
+
+#112 [pixels-ui build 2/6] WORKDIR /app
+#112 CACHED
+
+#113 [pixels-ui stage-1 3/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#113 CACHED
+
+#114 [pixels-ui] exporting to image
+#114 exporting layers done
+#114 exporting manifest sha256:73b4db8691b4c4d8f3229cc603a47d55c00942b9e0637e896220085911c64ba4 done
+#114 exporting config sha256:170b50a1b2cb759cb01db76429f9d4d3107017b828744e8aaf0ff5941cd46250 done
+#114 exporting attestation manifest sha256:540b9762c02e00ed7d6d105e7741926d36a0b69e09a36458a03260cc848cdb69 0.1s done
+#114 exporting manifest list sha256:755f1b296c1afb0645a955cb3ebfaa56cb0a8dfcba38cb87f86207dcfc0f3081 0.0s done
+#114 naming to docker.io/library/p4r3cluster-pixels-ui:latest 0.0s done
+#114 unpacking to docker.io/library/p4r3cluster-pixels-ui:latest 0.0s done
+#114 DONE 0.2s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 0.453     Updating crates.io index
+#115 ...
+
+#116 [pixels-ui] resolving provenance for metadata file
+#116 DONE 0.0s
+
+#117 [pizarra-api internal] load build definition from Dockerfile
+#117 transferring dockerfile: 431B done
+#117 DONE 0.1s
+
+#37 [pizarra-api internal] load metadata for docker.io/library/python:3.12-slim
+#37 DONE 0.7s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 ...
+
+#118 [pizarra-api internal] load .dockerignore
+#118 transferring context: 106B done
+#118 DONE 0.0s
+
+#119 [pizarra-api internal] load build context
+#119 DONE 0.0s
+
+#43 [pizarra-api 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#43 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#43 DONE 0.2s
+
+#119 [pizarra-api internal] load build context
+#119 transferring context: 1.83kB done
+#119 DONE 0.0s
+
+#120 [pizarra-api 4/6] RUN pip install -r requirements.txt
+#120 CACHED
+
+#121 [pizarra-api 5/6] COPY . .
+#121 CACHED
+
+#122 [pizarra-api 3/6] COPY requirements.txt .
+#122 CACHED
+
+#53 [pizarra-api 2/6] WORKDIR /app
+#53 CACHED
+
+#123 [pizarra-api 6/6] RUN useradd --create-home appuser
+#123 CACHED
+
+#124 [pizarra-api] exporting to image
+#124 exporting layers done
+#124 exporting manifest sha256:7eb372c20c5bca2648eaa6db18820122e24f12c1cfe07c64b7031c98acf56802 done
+#124 exporting config sha256:d05686896cc6cdeb63ce7e80a8094ee588d781de3249378d7325fc3b81eba13d done
+#124 exporting attestation manifest sha256:635914a9498f9c04c0f6fa6fcd12b8637903d7a87a166cdc9bab797ff9d3600d
+#124 exporting attestation manifest sha256:635914a9498f9c04c0f6fa6fcd12b8637903d7a87a166cdc9bab797ff9d3600d 0.1s done
+#124 exporting manifest list sha256:7579104d5eaf12544f6e94094cf96ac53859c3bf7335ee69a8d108697fa34229 0.0s done
+#124 naming to docker.io/library/p4r3cluster-pizarra-api:latest done
+#124 unpacking to docker.io/library/p4r3cluster-pizarra-api:latest 0.0s done
+#124 DONE 0.2s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 ...
+
+#125 [pizarra-api] resolving provenance for metadata file
+#125 DONE 0.0s
+
+#126 [rabbitmq internal] load build definition from Dockerfile
+#126 transferring dockerfile: 738B done
+#126 DONE 0.0s
+
+#127 [rabbitmq internal] load metadata for docker.io/library/rabbitmq:3.13-management-alpine
+#127 DONE 0.5s
+
+#128 [rabbitmq internal] load .dockerignore
+#128 transferring context: 2B done
+#128 DONE 0.0s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 1.792  Downloading crates ...
+#115 1.870   Downloaded macro_magic v0.5.1
+#115 1.873   Downloaded macro_magic_core_macros v0.5.1
+#115 1.875   Downloaded matchers v0.2.0
+#115 1.878   Downloaded lock_api v0.4.14
+#115 1.882   Downloaded md-5 v0.11.0
+#115 1.886   Downloaded powerfmt v0.2.1
+#115 1.889   Downloaded generic-array v0.14.7
+#115 1.894   Downloaded rustls-pki-types v1.15.1
+#115 1.902   Downloaded rand_core v0.6.4
+#115 1.904   Downloaded bitflags v2.13.2
+#115 1.913   Downloaded darling v0.24.1
+#115 1.931   Downloaded writeable v0.6.4
+#115 1.939   Downloaded rand_chacha v0.9.0
+#115 1.944   Downloaded proc-macro2 v1.0.107
+#115 1.957   Downloaded wyz v0.5.1
+#115 1.970   Downloaded zerofrom-derive v0.1.8
+#115 1.978   Downloaded zerofrom v0.1.8
+#115 1.982   Downloaded yoke v0.8.4
+#115 1.987   Downloaded tracing-core v0.1.36
+#115 ...
+
+#129 [rabbitmq 1/5] FROM docker.io/library/rabbitmq:3.13-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
+#129 resolve docker.io/library/rabbitmq:3.13-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281 0.0s done
+#129 DONE 0.0s
+
+#130 [rabbitmq internal] load build context
+#130 transferring context: 121B done
+#130 DONE 0.0s
+
+#131 [rabbitmq 2/5] COPY rabbitmq.conf /etc/rabbitmq/rabbitmq.conf
+#131 CACHED
+
+#132 [rabbitmq 4/5] COPY render-definitions.sh /usr/local/bin/render-definitions.sh
+#132 CACHED
+
+#133 [rabbitmq 3/5] COPY definitions.template.json /etc/rabbitmq/definitions.template.json
+#133 CACHED
+
+#134 [rabbitmq 5/5] RUN sed -i 's/\r$//' /usr/local/bin/render-definitions.sh /etc/rabbitmq/rabbitmq.conf /etc/rabbitmq/definitions.template.json     && chmod +x /usr/local/bin/render-definitions.sh
+#134 CACHED
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 1.997   Downloaded zmij v1.0.23
+#115 2.001   Downloaded memchr v2.8.3
+#115 2.012   Downloaded zerovec-derive v0.11.7
+#115 2.016   Downloaded zerovec v0.11.9
+#115 2.026   Downloaded serde_json v1.0.154
+#115 2.039   Downloaded idna v1.1.0
+#115 2.044   Downloaded url v2.5.8
+#115 2.048   Downloaded webpki-roots v1.0.11
+#115 2.052   Downloaded typenum v1.20.1
+#115 2.058   Downloaded time v0.3.55
+#115 2.086   Downloaded regex-syntax v0.8.11
+#115 2.097   Downloaded syn v2.0.119
+#115 2.114   Downloaded moka v0.12.16
+#115 2.130   Downloaded tracing-subscriber v0.3.23
+#115 2.149   Downloaded syn v3.0.9
+#115 2.172   Downloaded serde_with v3.24.0
+#115 2.201   Downloaded zerotrie v0.2.5
+#115 ...
+
+#135 [rabbitmq] exporting to image
+#135 exporting layers done
+#135 exporting manifest sha256:2c6300bd5adefce4bceb6abef640dc325c3b80b6801626b377fe989b8bdad113 done
+#135 exporting config sha256:1d6058b1756e0fcd39f380982ed0392319d211d428560c9f56757d3691de858e 0.0s done
+#135 exporting attestation manifest sha256:9f65bdb8d3cc602c118426d22c0dc3fd2dc9b2db0015152342dd1429afb691b0 0.0s done
+#135 exporting manifest list sha256:eec02e74e3a376725330ecb4c9ce43758824936e80787fc93dd72e4105809630 0.0s done
+#135 naming to docker.io/library/p4r3cluster-rabbitmq:latest done
+#135 unpacking to docker.io/library/p4r3cluster-rabbitmq:latest 0.0s done
+#135 DONE 0.2s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 2.208   Downloaded unicode-segmentation v1.13.3
+#115 2.213   Downloaded rustls v0.23.46
+#115 2.231   Downloaded mongodb v3.9.1
+#115 2.270   Downloaded unicode-normalization v0.1.26
+#115 2.276   Downloaded tracing v0.1.44
+#115 2.307   Downloaded zerocopy v0.8.63
+#115 2.367   Downloaded tokio-util v0.7.20
+#115 2.381   Downloaded zeroize v1.9.1
+#115 2.384   Downloaded regex-automata v0.4.18
+#115 2.406   Downloaded yoke-derive v0.8.4
+#115 2.409   Downloaded uuid v1.29.0
+#115 2.414   Downloaded utf-8 v0.7.6
+#115 2.416   Downloaded tungstenite v0.24.0
+#115 2.421   Downloaded tower-http v0.5.2
+#115 2.436   Downloaded tower v0.5.3
+#115 2.460   Downloaded tower v0.4.13
+#115 2.483   Downloaded portable-atomic v1.15.0
+#115 2.502   Downloaded libc v0.2.191
+#115 ...
+
+#136 [rabbitmq] resolving provenance for metadata file
+#136 DONE 0.0s
+
+#137 [reverse-proxy internal] load build definition from Dockerfile
+#137 transferring dockerfile: 1.44kB done
+#137 DONE 0.0s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 2.596   Downloaded untrusted v0.9.0
+#115 2.600   Downloaded serde v1.0.229
+#115 2.607   Downloaded rand v0.10.3
+#115 2.616   Downloaded mio v1.2.4
+#115 2.629   Downloaded icu_normalizer v2.4.0
+#115 2.645   Downloaded tokio v1.54.1
+#115 2.736   Downloaded tinyvec v1.13.3
+#115 ...
+
+#38 [reverse-proxy internal] load metadata for docker.io/library/nginx:1.27-alpine
+#38 DONE 0.7s
+
+#138 [reverse-proxy internal] load .dockerignore
+#138 transferring context: 2B done
+#138 DONE 0.0s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 2.742   Downloaded socket2 v0.6.5
+#115 2.745   Downloaded serde_core v1.0.229
+#115 2.749   Downloaded ryu v1.0.23
+#115 2.757   Downloaded rand v0.9.5
+#115 2.765   Downloaded pin-project v1.1.13
+#115 2.793   Downloaded once_cell v1.21.4
+#115 2.798   Downloaded num-traits v0.2.19
+#115 2.804   Downloaded unicode-ident v1.0.27
+#115 2.809   Downloaded unicode-bidi v0.3.18
+#115 2.813   Downloaded try-lock v0.2.5
+#115 2.816   Downloaded tracing-attributes v0.1.31
+#115 2.827   Downloaded tokio-tungstenite v0.24.0
+#115 2.833   Downloaded smallvec v1.16.4
+#115 2.835   Downloaded sharded-slab v0.1.7
+#115 ...
+
+#139 [reverse-proxy internal] load build context
+#139 transferring context: 879B done
+#139 DONE 0.0s
+
+#44 [reverse-proxy 1/7] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#44 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done
+#44 DONE 0.2s
+
+#140 [reverse-proxy 2/7] RUN apk add --no-cache openssl
+#140 CACHED
+
+#141 [reverse-proxy 4/7] COPY snippets/ /etc/nginx/snippets/
+#141 CACHED
+
+#142 [reverse-proxy 5/7] COPY templates/ /etc/nginx/templates/
+#142 CACHED
+
+#143 [reverse-proxy 6/7] COPY --chmod=755 gen-dev-cert.sh /docker-entrypoint.d/15-gen-dev-cert.sh
+#143 CACHED
+
+#144 [reverse-proxy 3/7] COPY nginx.conf /etc/nginx/nginx.conf
+#144 CACHED
+
+#145 [reverse-proxy 7/7] COPY --chmod=755 allowed-hosts.envsh /docker-entrypoint.d/18-allowed-hosts.envsh
+#145 CACHED
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 2.842   Downloaded serde_with_macros v3.24.0
+#115 2.847   Downloaded serde_derive v1.0.229
+#115 2.853   Downloaded rustls-webpki v0.103.16
+#115 2.861   Downloaded pin-project-lite v0.2.17
+#115 2.872   Downloaded parking_lot_core v0.9.12
+#115 2.876   Downloaded parking_lot v0.12.5
+#115 2.882   Downloaded mongocrypt v0.4.0
+#115 2.886   Downloaded utf8_iter v1.0.4
+#115 2.888   Downloaded tracing-log v0.2.0
+#115 2.891   Downloaded tokio-rustls v0.26.6
+#115 2.894   Downloaded tinystr v0.8.5
+#115 2.900   Downloaded tiny-keccak v2.0.2
+#115 2.905   Downloaded thread_local v1.1.10
+#115 2.908   Downloaded ring v0.17.14
+#115 2.987   Downloaded thiserror-impl v2.0.21
+#115 2.991   Downloaded thiserror-impl v1.0.69
+#115 2.998   Downloaded thiserror v2.0.21
+#115 3.011   Downloaded thiserror v1.0.69
+#115 3.023   Downloaded sync_wrapper v1.0.2
+#115 3.025   Downloaded stringprep v0.1.5
+#115 3.028   Downloaded slab v0.4.12
+#115 3.031   Downloaded signal-hook-registry v1.4.8
+#115 3.034   Downloaded shlex v2.0.1
+#115 3.035   Downloaded serde_urlencoded v0.7.1
+#115 3.039   Downloaded serde_path_to_error v0.1.20
+#115 3.043   Downloaded serde_bytes v0.11.19
+#115 3.047   Downloaded rand_core v0.10.1
+#115 3.051   Downloaded prefix-trie v0.8.4
+#115 3.059   Downloaded pin-project-internal v1.1.13
+#115 3.062   Downloaded pbkdf2 v0.13.0
+#115 3.066   Downloaded num-conv v0.2.2
+#115 3.068   Downloaded nu-ansi-term v0.50.3
+#115 3.073   Downloaded#115 ...
+
+#146 [reverse-proxy] exporting to image
+#146 exporting layers done
+#146 exporting manifest sha256:bef6ee6eee63d79c9bfc55ac8e2308ff14f50f8876fe89a4df2df1dca838518a done
+#146 exporting config sha256:442b2ad7b05dd832307158c09976de793c833c2b353b83257a80ea69112b8d81 done
+#146 exporting attestation manifest sha256:869d9e7bec77a5c863545c8facbac269dcdfb38ae381551fadca80108ef457e9 0.0s done
+#146 exporting manifest list sha256:e8d1eab0f8a4b685983e85358b877a838391dc58e2245e2420e8759e1fdbdc40 0.0s done
+#146 naming to docker.io/library/p4r3cluster-reverse-proxy:latest done
+#146 unpacking to docker.io/library/p4r3cluster-reverse-proxy:latest 0.0s done
+#146 DONE 0.2s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 3.073   Downloaded mongodb-internal-macros v3.9.1
+#115 3.076   Downloaded mongocrypt-sys v0.1.6+1.18.2
+#115 3.078   Downloaded mime v0.3.17
+#115 3.080   Downloaded indexmap v2.14.2
+#115 3.090   Downloaded icu_collections v2.4.0
+#115 3.104   Downloaded hickory-net v0.26.3
+#115 3.116   Downloaded derive_more v2.1.1
+#115 3.142   Downloaded want v0.3.2
+#115 3.143   Downloaded version_check v0.9.5
+#115 3.145   Downloaded unicode-properties v0.1.4
+#115 3.148   Downloaded typed-builder-macro v0.22.0
+#115 3.151   Downloaded typed-builder v0.22.0
+#115 3.154   Downloaded tower-service v0.3.3
+#115 3.155   Downloaded tower-layer v0.3.3
+#115 3.157   Downloaded tap v1.0.1
+#115 3.158   Downloaded take_mut v0.2.2
+#115 3.159   Downloaded tagptr v0.2.0
+#115 3.161   Downloaded subtle v2.6.1
+#115 3.164   Downloaded strsim v0.11.1
+#115 3.166   Downloaded stable_deref_trait v1.2.1
+#115 3.167   Downloaded sha2 v0.11.1
+#115 3.173   Downloaded sha1 v0.11.0
+#115 3.176   Downloaded scopeguard v1.2.0
+#115 3.178   Downloaded rustc_version v0.4.1
+#115 3.181   Downloaded rand v0.8.8
+#115 3.185   Downloaded percent-encoding v2.3.2
+#115 3.187   Downloaded iana-time-zone v0.1.65
+#115 3.192   Downloaded hyper-util v0.1.21
+#115 3.203   Downloaded http v1.5.0
+#115 3.209   Downloaded futures-io v0.3.34
+#115 3.210   Downloaded chrono v0.4.45
+#115 3.219   Downloaded bitvec v1.1.1
+#115 3.247   Downloaded unicode-xid v0.2.6
+#115 3.249   Downloaded tokio-macros v2.7.2
+#115 3.251   Downloaded time-macros v0.2.32
+#115 3.255   Downloaded time-core v0.1.9
+#115 3.257   Downloaded synstructure v0.14.0
+#115 3.259   Downloaded sha1 v0.10.7
+#115 3.262   Downloaded semver v1.0.28
+#115 3.266   Downloaded rustversion v1.0.23
+#115 3.272   Downloaded rustc_version_runtime v0.3.0
+#115 3.273   Downloaded resolv-conf v0.7.6
+#115 3.276   Downloaded rand_core v0.9.5
+#115 ...
+
+#147 [reverse-proxy] resolving provenance for metadata file
+#147 DONE 0.0s
+
+#148 [web-ssr internal] load build definition from Dockerfile
+#148 transferring dockerfile: 1.05kB done
+#148 DONE 0.0s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 3.279   Downloaded radium v0.7.0
+#115 3.281   Downloaded itoa v1.0.18
+#115 3.283   Downloaded http-body v1.1.0
+#115 3.285   Downloaded getrandom v0.2.17
+#115 3.291   Downloaded futures-util v0.3.34
+#115 3.319   Downloaded futures-core v0.3.34
+#115 3.322   Downloaded displaydoc v0.2.7
+#115 3.326   Downloaded digest v0.11.3
+#115 3.331   Downloaded digest v0.10.7
+#115 3.335   Downloaded darling_macro v0.24.1
+#115 3.336   Downloaded cc v1.10.0
+#115 3.343   Downloaded block-buffer v0.12.1
+#115 3.345   Downloaded litemap v0.8.3
+#115 3.348   Downloaded lazy_static v1.5.1
+#115 3.351   Downloaded icu_properties_data v2.4.0
+#115 3.371   Downloaded icu_properties v2.4.0
+#115 3.376   Downloaded icu_normalizer_data v2.4.0
+#115 3.379   Downloaded hyper v1.12.0
+#115 3.389   Downloaded hickory-resolver v0.26.3
+#115 3.396   Downloaded h2 v0.4.20
+#115 3.406   Downloaded futures-channel v0.3.34
+#115 3.408   Downloaded find-msvc-tools v0.1.15
+#115 3.411   Downloaded derive_more-impl v2.1.1
+#115 3.419   Downloaded deranged v0.5.9
+#115 3.421   Downloaded ctutils v0.4.7
+#115 3.424   Downloaded crunchy v0.2.4
+#115 3.425   Downloaded crossbeam-epoch v0.9.21
+#115 3.429   Downloaded crossbeam-channel v0.5.17
+#115 3.435   Downloaded convert_case v0.10.0
+#115 3.438   Downloaded bson v2.15.0
+#115 3.446   Downloaded idna_adapter v1.2.2
+#115 3.447   Downloaded icu_provider v2.4.0
+#115 3.451   Downloaded httparse v1.10.1
+#115 3.455   Downloaded http-body-util v0.1.5
+#115 3.458   Downloaded hmac v0.13.0
+#115 3.461   Downloaded hex v0.4.3
+#115 3.464   Downloaded hashbrown v0.17.1
+#115 3.472   Downloaded hashbrown v0.14.5
+#115 3.478   Downloaded getrandom v0.3.4
+#115 3.484   Downloaded futures-task v0.3.34
+#115 ...
+
+#149 [web-ssr internal] load metadata for docker.io/library/node:22-alpine
+#149 DONE 0.2s
+
+#150 [web-ssr internal] load .dockerignore
+#150 transferring context: 121B done
+#150 DONE 0.0s
+
+#151 [web-ssr internal] load build context
+#151 DONE 0.0s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 3.486   Downloaded futures-sink v0.3.34
+#115 3.487   Downloaded funty v2.0.0
+#115 3.488   Downloaded form_urlencoded v1.2.2
+#115 3.490   Downloaded foldhash v0.2.0
+#115 3.492   Downloaded errno v0.3.14
+#115 3.494   Downloaded either v1.19.0
+#115 3.496   Downloaded derive-where v1.7.0
+#115 3.503   Downloaded data-encoding v2.11.1
+#115 3.505   Downloaded dashmap v6.2.1
+#115 3.509   Downloaded darling_core v0.24.1
+#115 3.518   Downloaded crossbeam-utils v0.8.23
+#115 3.524   Downloaded cpufeatures v0.3.1
+#115 3.526   Downloaded cpufeatures v0.2.17
+#115 3.529   Downloaded const-random v0.1.18
+#115 3.531   Downloaded const-oid v0.10.2
+#115 3.534   Downloaded cmov v0.5.4
+#115 3.537   Downloaded bytes v1.12.1
+#115 3.542   Downloaded byteorder v1.5.0
+#115 3.545   Downloaded ipnet v2.12.2
+#115 3.548   Downloaded ident_case v1.0.1
+#115 3.550   Downloaded httpdate v1.0.3
+#115 3.553   Downloaded futures-macro v0.3.34
+#115 3.555   Downloaded fnv v1.0.7
+#115 3.556   Downloaded crypto-common v0.2.2
+#115 3.558   Downloaded cfg-if v1.0.5
+#115 3.562   Downloaded block-buffer v0.10.4
+#115 3.563   Downloaded const-random-macro v0.1.16
+#115 3.565   Downloaded chacha20 v0.10.2
+#115 3.569   Downloaded base64 v0.23.1
+#115 3.575   Downloaded axum v0.7.9
+#115 3.587   Downloaded aho-corasick v1.1.5
+#115 ...
+
+#152 [web-ssr deps 1/4] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#152 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 0.0s done
+#152 DONE 0.0s
+
+#151 [web-ssr internal] load build context
+#151 transferring context: 6.64kB done
+#151 DONE 0.0s
+
+#153 [web-ssr deps 2/4] WORKDIR /app
+#153 CACHED
+
+#154 [web-ssr deps 3/4] COPY package.json package-lock.json ./
+#154 CACHED
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 3.594   Downloaded rand_chacha v0.3.1
+#115 3.597   Downloaded ppv-lite86 v0.2.21
+#115 3.599   Downloaded icu_locale_core v2.4.0
+#115 3.614   Downloaded hickory-proto v0.26.3
+#115 3.630   Downloaded getrandom v0.4.3
+#115 3.636   Downloaded critical-section v1.2.0
+#115 3.639   Downloaded base64 v0.22.1
+#115 3.645   Downloaded autocfg v1.5.1
+#115 3.648   Downloaded async-trait v0.1.92
+#115 3.654   Downloaded ahash v0.8.12
+#115 3.658   Downloaded quote v1.0.47
+#115 3.662   Downloaded potential_utf v0.1.6
+#115 3.663   Downloaded hybrid-array v0.4.15
+#115 3.667   Downloaded derive-syn-parse v0.2.0
+#115 3.669   Downloaded axum-core v0.4.5
+#115 3.672   Downloaded equivalent v1.0.3
+#115 3.674   Downloaded crypto-common v0.1.7
+#115 3.676   Downloaded macro_magic_macros v0.5.1
+#115 3.678   Downloaded log v0.4.34
+#115 3.683   Downloaded matchit v0.7.3
+#115 3.687   Downloaded atomic-waker v1.1.2
+#115 3.691   Downloaded macro_magic_core v0.5.1
+#115 3.916    Compiling proc-macro2 v1.0.107
+#115 3.916    Compiling unicode-ident v1.0.27
+#115 3.916    Compiling quote v1.0.47
+#115 4.138    Compiling cfg-if v1.0.5
+#115 4.260    Compiling libc v0.2.191
+#115 4.499    Compiling portable-atomic v1.15.0
+#115 6.190    Compiling smallvec v1.16.4
+#115 8.474    Compiling syn v3.0.9
+#115 9.199    Compiling syn v2.0.119
+#115 9.785    Compiling pin-project-lite v0.2.17
+#115 9.928    Compiling critical-section v1.2.0
+#115 10.23    Compiling serde_core v1.0.229
+#115 12.04    Compiling once_cell v1.21.4
+#115 12.97    Compiling typenum v1.20.1
+#115 ...
+
+#155 [web-ssr deps 4/4] RUN npm ci
+#155 19.73 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#155 ...
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 26.19    Compiling synstructure v0.14.0
+#115 26.71    Compiling stable_deref_trait v1.2.1
+#115 26.79    Compiling bytes v1.12.1
+#115 27.88    Compiling parking_lot_core v0.9.12
+#115 28.08    Compiling zerofrom-derive v0.1.8
+#115 28.29    Compiling yoke-derive v0.8.4
+#115 29.89    Compiling log v0.4.34
+#115 30.97    Compiling zerovec-derive v0.11.7
+#115 31.55    Compiling itoa v1.0.18
+#115 32.00    Compiling scopeguard v1.2.0
+#115 32.11    Compiling version_check v0.9.5
+#115 32.15    Compiling zerofrom v0.1.8
+#115 32.35    Compiling yoke v0.8.4
+#115 32.66    Compiling futures-core v0.3.34
+#115 32.76    Compiling lock_api v0.4.14
+#115 33.37    Compiling displaydoc v0.2.7
+#115 33.61    Compiling zerocopy v0.8.63
+#115 34.22    Compiling zerovec v0.11.9
+#115 34.34    Compiling parking_lot v0.12.5
+#115 35.64    Compiling tracing-core v0.1.36
+#115 36.14    Compiling errno v0.3.14
+#115 36.71    Compiling serde v1.0.229
+#115 37.53    Compiling memchr v2.8.3
+#115 37.82    Compiling signal-hook-registry v1.4.8
+#115 38.85    Compiling tinystr v0.8.5
+#115 39.35    Compiling tokio-macros v2.7.2
+#115 41.39    Compiling serde_derive v1.0.229
+#115 41.47    Compiling tracing-attributes v0.1.31
+#115 45.29    Compiling getrandom v0.2.17
+#115 45.92    Compiling mio v1.2.4
+#115 48.48    Compiling socket2 v0.6.5
+#115 51.73    Compiling crunchy v0.2.4
+#115 52.06    Compiling writeable v0.6.4
+#115 53.00    Compiling litemap v0.8.3
+#115 53.32    Compiling tokio v1.54.1
+#115 53.56    Compiling icu_locale_core v2.4.0
+#115 55.42    Compiling tracing v0.1.44
+#115 57.13    Compiling potential_utf v0.1.6
+#115 57.46    Compiling zerotrie v0.2.5
+#115 58.42    Compiling futures-macro v0.3.34
+#115 61.29    Compiling tiny-keccak v2.0.2
+#115 61.71    Compiling slab v0.4.12
+#115 62.53    Compiling icu_properties_data v2.4.0
+#115 62.84    Compiling rand_core v0.10.1
+#115 63.14    Compiling getrandom v0.4.3
+#115 63.44    Compiling utf8_iter v1.0.4
+#115 63.68    Compiling futures-sink v0.3.34
+#115 63.82    Compiling icu_normalizer_data v2.4.0
+#115 64.09    Compiling futures-io v0.3.34
+#115 64.40    Compiling futures-task v0.3.34
+#115 64.52    Compiling icu_collections v2.4.0
+#115 64.66    Compiling futures-util v0.3.34
+#115 66.95    Compiling icu_provider v2.4.0
+#115 73.06    Compiling ppv-lite86 v0.2.21
+#115 74.73    Compiling generic-array v0.14.7
+#115 74.99    Compiling http v1.5.0
+#115 75.58    Compiling hybrid-array v0.4.15
+#115 76.91    Compiling find-msvc-tools v0.1.15
+#115 77.47    Compiling shlex v2.0.1
+#115 78.21    Compiling autocfg v1.5.1
+#115 79.19    Compiling num-traits v0.2.19
+#115 79.50    Compiling cc v1.10.0
+#115 83.23    Compiling cpufeatures v0.3.1
+#115 83.32    Compiling crossbeam-utils v0.8.23
+#115 84.05    Compiling percent-encoding v2.3.2
+#115 84.88    Compiling cmov v0.5.4
+#115 85.35    Compiling getrandom v0.3.4
+#115 85.70    Compiling const-random-macro v0.1.16
+#115 86.14    Compiling ring v0.17.14
+#115 86.69    Compiling ctutils v0.4.7
+#115 87.36    Compiling form_urlencoded v1.2.2
+#115 87.61    Compiling icu_normalizer v2.4.0
+#115 87.94    Compiling icu_properties v2.4.0
+#115 94.43    Compiling crypto-common v0.2.2
+#115 95.04    Compiling block-buffer v0.12.1
+#115 95.34    Compiling data-encoding v2.11.1
+#115 97.38    Compiling httparse v1.10.1
+#115 98.41    Compiling const-oid v0.10.2
+#115 98.98    Compiling equivalent v1.0.3
+#115 99.10    Compiling digest v0.11.3
+#115 99.46    Compiling idna_adapter v1.2.2
+#115 102.3    Compiling const-random v0.1.18
+#115 102.8    Compiling http-body v1.1.0
+#115 103.1    Compiling derive-syn-parse v0.2.0
+#115 105.3    Compiling macro_magic_core_macros v0.5.1
+#115 105.3    Compiling ident_case v1.0.1
+#115 105.5    Compiling thiserror v2.0.21
+#115 105.8    Compiling strsim v0.11.1
+#115 106.2    Compiling tinyvec v1.13.3
+#115 106.5    Compiling zmij v1.0.23
+#115 107.3    Compiling zeroize v1.9.1
+#115 107.5    Compiling tower-service v0.3.3
+#115 107.7    Compiling rustls-pki-types v1.15.1
+#115 107.9    Compiling darling_core v0.24.1
+#115 110.8    Compiling macro_magic_core v0.5.1
+#115 111.7    Compiling idna v1.1.0
+#115 ...
+
+#155 [web-ssr deps 4/4] RUN npm ci
+#155 113.5 
+#155 113.5 added 471 packages, and audited 472 packages in 2m
+#155 113.5 
+#155 113.5 172 packages are looking for funding
+#155 113.5   run `npm fund` for details
+#155 114.2 
+#155 114.2 9 vulnerabilities (8 moderate, 1 critical)
+#155 114.2 
+#155 114.2 To address issues that do not require attention, run:
+#155 114.2   npm audit fix
+#155 114.2 
+#155 114.2 To address all issues, run:
+#155 114.2   npm audit fix --force
+#155 114.2 
+#155 114.2 Run `npm audit` for details.
+#155 114.2 npm notice
+#155 114.2 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#155 114.2 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#155 114.2 npm notice To update run: npm install -g npm@12.2.3
+#155 114.2 npm notice
+#155 DONE 116.0s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 119.0    Compiling crypto-common v0.1.7
+#115 119.0    Compiling block-buffer v0.10.4
+#115 119.2    Compiling chacha20 v0.10.2
+#115 119.3    Compiling ipnet v2.12.2
+#115 119.8    Compiling rand_core v0.6.4
+#115 120.3    Compiling async-trait v0.1.92
+#115 120.4    Compiling thiserror-impl v2.0.21
+#115 122.8    Compiling radium v0.7.0
+#115 123.1    Compiling serde_json v1.0.154
+#115 123.6    Compiling tower-layer v0.3.3
+#115 123.6    Compiling crossbeam-epoch v0.9.21
+#115 123.9    Compiling thiserror v1.0.69
+#115 124.1    Compiling hashbrown v0.17.1
+#115 124.1    Compiling either v1.19.0
+#115 124.3    Compiling untrusted v0.9.0
+#115 124.6    Compiling semver v1.0.28
+#115 124.7    Compiling prefix-trie v0.8.4
+#115 125.1    Compiling rustc_version v0.4.1
+#115 ...
+
+#156 [web-ssr build 3/5] COPY --from=deps /app/node_modules ./node_modules
+#156 CACHED
+
+#157 [web-ssr build 4/5] COPY . .
+#157 DONE 0.2s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 126.2    Compiling indexmap v2.14.2
+#115 126.9    Compiling rand_chacha v0.3.1
+#115 130.1    Compiling rand v0.10.3
+#115 130.3    Compiling digest v0.10.7
+#115 130.9    Compiling darling_macro v0.24.1
+#115 132.6    Compiling url v2.5.8
+#115 133.2    Compiling macro_magic_macros v0.5.1
+#115 ...
+
+#158 [web-ssr build 5/5] RUN npm run build
+#158 1.103 
+#158 1.103 > collaboard-web-ssr@2.0.0 build
+#158 1.103 > next build
+#158 1.103 
+#158 2.275 ▲ Next.js 16.4.3 (Turbopack)
+#158 2.473 ✓ Running next.config.ts took 193ms
+#158 2.498 
+#158 2.586   Creating an optimized production build ...
+#158 ...
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 136.3    Compiling rand_core v0.9.5
+#115 136.9    Compiling uuid v1.29.0
+#115 139.3    Compiling ahash v0.8.12
+#115 140.1    Compiling thiserror-impl v1.0.69
+#115 142.7    Compiling rustversion v1.0.23
+#115 143.6    Compiling num-conv v0.2.2
+#115 143.7    Compiling cpufeatures v0.2.17
+#115 143.8    Compiling unicode-segmentation v1.13.3
+#115 144.1    Compiling foldhash v0.2.0
+#115 ...
+
+#158 [web-ssr build 5/5] RUN npm run build
+#158 17.94 ✓ Compiled successfully in 15.3s
+#158 17.94   Running TypeScript ...
+#158 ...
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 144.9    Compiling rustls v0.23.46
+#115 145.3    Compiling tap v1.0.1
+#115 145.3    Compiling time-core v0.1.9
+#115 145.6    Compiling wyz v0.5.1
+#115 145.8    Compiling convert_case v0.10.0
+#115 146.2    Compiling time-macros v0.2.32
+#115 146.5    Compiling sha1 v0.10.7
+#115 148.5    Compiling rand_chacha v0.9.0
+#115 150.2    Compiling hickory-proto v0.26.3
+#115 150.8    Compiling darling v0.24.1
+#115 150.9    Compiling rustls-webpki v0.103.16
+#115 157.4    Compiling rand v0.8.8
+#115 160.9    Compiling rustc_version_runtime v0.3.0
+#115 ...
+
+#158 [web-ssr build 5/5] RUN npm run build
+#158 35.07   Finished TypeScript in 17.1s ...
+#158 35.08   Collecting page data using 3 workers ...
+#158 37.55   Generating static pages using 3 workers (0/4) ...
+#158 37.82   Generating static pages using 3 workers (1/4) 
+#158 37.83   Generating static pages using 3 workers (2/4) 
+#158 37.92   Generating static pages using 3 workers (3/4) 
+#158 37.94 ✓ Generating static pages using 3 workers (4/4) in 386ms
+#158 37.95   Finalizing page optimization ...
+#158 38.69 
+#158 38.69 Route (app)
+#158 38.69 ┌ ƒ /
+#158 38.69 ├ ○ /_not-found
+#158 38.69 ├ ƒ /bff/[...path]
+#158 38.69 ├ ƒ /boards/[boardId]
+#158 38.69 ├ ƒ /healthz
+#158 38.69 ├ ƒ /join/[token]
+#158 38.69 ├ ƒ /login
+#158 38.69 ├ ƒ /register
+#158 38.69 ├ ƒ /session/expired
+#158 38.69 ├ ƒ /session/logout
+#158 38.69 └ ƒ /session/refresh
+#158 38.69 
+#158 38.69 
+#158 38.69 ƒ Proxy (Middleware)
+#158 38.69 
+#158 38.69 ○  (Static)   prerendered as static content
+#158 38.69 ƒ  (Dynamic)  server-rendered on demand
+#158 38.69 
+#158 38.79 npm notice
+#158 38.79 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#158 38.79 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#158 38.79 npm notice To update run: npm install -g npm@12.2.3
+#158 38.79 npm notice
+#158 DONE 39.4s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 161.4    Compiling http-body-util v0.1.5
+#115 161.8    Compiling crossbeam-channel v0.5.17
+#115 162.9    Compiling futures-channel v0.3.34
+#115 164.4    Compiling subtle v2.6.1
+#115 164.6    Compiling regex-syntax v0.8.11
+#115 164.9    Compiling base64 v0.22.1
+#115 166.6    Compiling byteorder v1.5.0
+#115 167.3    Compiling#115 ...
+
+#153 [web-ssr deps 2/4] WORKDIR /app
+#153 CACHED
+
+#159 [web-ssr run 3/5] COPY --from=build --chown=node:node /app/public ./public
+#159 DONE 0.1s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 167.3    Compiling tagptr v0.2.0
+#115 ...
+
+#160 [web-ssr run 4/5] COPY --from=build --chown=node:node /app/.next/standalone ./
+#160 DONE 1.1s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 ...
+
+#161 [web-ssr run 5/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static
+#161 DONE 0.2s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 ...
+
+#162 [web-ssr] exporting to image
+#162 exporting layers
+#162 exporting layers 4.4s done
+#162 exporting manifest sha256:6abfa58ad95e7b71b5a44713b37a9e2a22b965501c688146153425447dc400cb 0.0s done
+#162 exporting config sha256:5eccfda3f9cee2e84f62d4c23d6283f2beb939f925bf14116e1761542f12eedc 0.0s done
+#162 exporting attestation manifest sha256:01ddaaeb1b8719febec697cfd960570772711817ae53c7a42a65857b1ecdcee7
+#162 exporting attestation manifest sha256:01ddaaeb1b8719febec697cfd960570772711817ae53c7a42a65857b1ecdcee7 0.0s done
+#162 exporting manifest list sha256:7938a314238e2f62a800ba23f12bcbc108159d02b107cbc37e42d1f5fb1e29cf 0.0s done
+#162 naming to docker.io/library/p4r3cluster-web-ssr:latest done
+#162 unpacking to docker.io/library/p4r3cluster-web-ssr:latest
+#162 unpacking to docker.io/library/p4r3cluster-web-ssr:latest 1.6s done
+#162 DONE 6.3s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 169.9    Compiling powerfmt v0.2.1
+#115 170.3    Compiling deranged v0.5.9
+#115 ...
+
+#163 [web-ssr] resolving provenance for metadata file
+#163 DONE 0.0s
+
+#115 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#115 175.3    Compiling httpdate v1.0.3
+#115 176.0    Compiling unicode-xid v0.2.6
+#115 176.1    Compiling sync_wrapper v1.0.2
+#115 176.2    Compiling funty v2.0.0
+#115 179.3    Compiling atomic-waker v1.1.2
+#115 179.5    Compiling utf-8 v0.7.6
+#115 179.8    Compiling tungstenite v0.24.0
+#115 182.5    Compiling hyper v1.12.0
+#115 182.9    Compiling bitvec v1.1.1
+#115 186.4    Compiling derive_more-impl v2.1.1
+#115 189.7    Compiling time v0.3.55
+#115 191.4    Compiling regex-automata v0.4.18
+#115 192.1    Compiling moka v0.12.16
+#115 198.7    Compiling hickory-net v0.26.3
+#115 205.5    Compiling serde_with_macros v3.24.0
+#115 208.2    Compiling rand v0.9.5
+#115 211.7    Compiling macro_magic v0.5.1
+#115 211.8    Compiling unicode-normalization v0.1.26
+#115 212.8    Compiling pin-project-internal v1.1.13
+#115 214.0    Compiling typed-builder-macro v0.22.0
+#115 215.5    Compiling serde_bytes v0.11.19
+#115 216.1    Compiling mime v0.3.17
+#115 217.0    Compiling hex v0.4.3
+#115 217.0    Compiling bitflags v2.13.2
+#115 217.4    Compiling resolv-conf v0.7.6
+#115 217.7    Compiling unicode-properties v0.1.4
+#115 218.2    Compiling ryu v1.0.23
+#115 218.7    Compiling lazy_static v1.5.1
+#115 218.8    Compiling unicode-bidi v0.3.18
+#115 218.9    Compiling sharded-slab v0.1.7
+#115 220.9    Compiling stringprep v0.1.5
+#115 222.3    Compiling serde_urlencoded v0.7.1
+#115 222.8    Compiling hickory-resolver v0.26.3
+#115 226.3    Compiling bson v2.15.0
+#115 244.5    Compiling typed-builder v0.22.0
+#115 244.6    Compiling axum-core v0.4.5
+#115 246.8    Compiling pin-project v1.1.13
+#115 246.9    Compiling mongodb-internal-macros v3.9.1
+#115 248.4    Compiling serde_with v3.24.0
+#115 251.2    Compiling tokio-rustls v0.26.6
+#115 251.4    Compiling matchers v0.2.0
+#115 251.6    Compiling derive_more v2.1.1
+#115 251.7    Compiling hyper-util v0.1.21
+#115 251.7    Compiling tokio-tungstenite v0.24.0
+#115 252.2    Compiling tower v0.5.3
+#115 252.3    Compiling webpki-roots v1.0.11
+#115 252.5    Compiling sha2 v0.11.1
+#115 253.1    Compiling md-5 v0.11.0
+#115 253.7    Compiling hmac v0.13.0
+#115 254.0    Compiling pbkdf2 v0.13.0
+#115 254.1    Compiling sha1 v0.11.0
+#115 255.0    Compiling tokio-util v0.7.20
+#115 257.1    Compiling tracing-log v0.2.0
+#115 257.8    Compiling serde_path_to_error v0.1.20
+#115 257.9    Compiling derive-where v1.7.0
+#115 258.6    Compiling thread_local v1.1.10
+#115 259.0    Compiling iana-time-zone v0.1.65
+#115 259.9    Compiling nu-ansi-term v0.50.3
+#115 260.8    Compiling take_mut v0.2.2
+#115 260.9    Compiling matchit v0.7.3
+#115 261.0    Compiling hashbrown v0.14.5
+#115 262.0    Compiling axum v0.7.9
+#115 262.8    Compiling mongodb v3.9.1
+#115 263.0    Compiling dashmap v6.2.1
+#115 264.3    Compiling tracing-subscriber v0.3.23
+#115 279.3    Compiling chrono v0.4.45
+#115 281.9    Compiling tower v0.4.13
+#115 282.7    Compiling tower-http v0.5.2
+#115 299.0    Compiling collaboard-pixel-backend v0.2.0 (/app/pixel-backend)
+#115 444.5     Finished `release` profile [optimized] target(s) in 7m 24s
+#115 DONE 444.7s
+
+#164 [pixels-api stage-1 3/4] WORKDIR /app
+#164 CACHED
+
+#165 [pixels-api stage-1 2/4] RUN apk add --no-cache ca-certificates tzdata
+#165 CACHED
+
+#166 [pixels-api stage-1 4/4] COPY --from=builder /app/target/release/collaboard-pixel-backend /app/pixel-backend
+#166 CACHED
+
+#167 [pixels-api] exporting to image
+#167 exporting layers done
+#167 exporting manifest sha256:143423858d5744e1fe2af90e79ed4e5642a9920daf9c65c0258271011939dad4 done
+#167 exporting config sha256:07798ea2446ad52759e5f6ea39863a045234543589a85c34ef97ef3e13f5e1e7 done
+#167 exporting attestation manifest sha256:85ce65ac0aacf1ca22a1f3e667f919a87019a076b21feebc3e5775e23de388ce 0.0s done
+#167 exporting manifest list sha256:1852661168111eb6837e1fc9b9a405e8def683de55f6b9d51ee3623c3d128b83 0.0s done
+#167 naming to docker.io/library/p4r3cluster-pixels-api:latest done
+#167 unpacking to docker.io/library/p4r3cluster-pixels-api:latest
+#167 unpacking to docker.io/library/p4r3cluster-pixels-api:latest 0.0s done
+#167 DONE 0.1s
+
+#168 [pixels-api] resolving provenance for metadata file
+#168 DONE 0.0s
+ Image p4r3cluster-pizarra-api Built 
+ Image p4r3cluster-web-ssr Built 
+ Image p4r3cluster-rabbitmq Built 
+ Image p4r3cluster-notification-api Built 
+ Image p4r3cluster-pixels-ui Built 
+ Image p4r3cluster-reverse-proxy Built 
+ Image p4r3cluster-message-worker Built 
+ Image p4r3cluster-auth-api Built 
+ Image p4r3cluster-pixels-api Built 
+ Image p4r3cluster-collaboration-api Built 
+ Image p4r3cluster-gateway Built 
+ Image p4r3cluster-chat-api Built 
+ Container p4r3cluster-message-worker-1 Running 
+ Container p4r3cluster-collaboration-api-1 Running 
+ Container p4r3cluster-canvas-db-1 Running 
+ Container p4r3cluster-pixels-api-1 Running 
+ Container p4r3cluster-pizarra-api-1 Running 
+ Container p4r3cluster-mongo-node-2-1 Running 
+ Container p4r3cluster-notification-api-1 Running 
+ Container p4r3cluster-board-db-1 Running 
+ Container p4r3cluster-notification-db-1 Running 
+ Container p4r3cluster-pixels-ui-1 Running 
+ Container p4r3cluster-auth-api-1 Running 
+ Container p4r3cluster-rabbitmq-1 Running 
+ Container p4r3cluster-mongo-node-3-1 Running 
+ Container p4r3cluster-user-db-1 Running 
+ Container p4r3cluster-pixels-nosqldb-1 Running 
+ Container p4r3cluster-chat-api-1 Recreate 
+ Container p4r3cluster-web-ssr-1 Recreate 
+ Container p4r3cluster-web-ssr-1 Recreated 
+ Container p4r3cluster-chat-api-1 Recreated 
+ Container p4r3cluster-gateway-1 Recreate 
+ Container p4r3cluster-gateway-1 Recreated 
+ Container p4r3cluster-reverse-proxy-1 Recreate 
+ Container p4r3cluster-reverse-proxy-1 Recreated 
+ Container p4r3cluster-mongo-keyfile-init-1 Starting 
+ Container p4r3cluster-canvas-db-1 Waiting 
+ Container p4r3cluster-user-db-1 Waiting 
+ Container p4r3cluster-web-ssr-1 Starting 
+ Container p4r3cluster-notification-db-1 Waiting 
+ Container p4r3cluster-rabbitmq-1 Waiting 
+ Container p4r3cluster-board-db-1 Waiting 
+ Container p4r3cluster-notification-db-1 Healthy 
+ Container p4r3cluster-user-db-1 Healthy 
+ Container p4r3cluster-auth-api-1 Waiting 
+ Container p4r3cluster-canvas-db-1 Healthy 
+ Container p4r3cluster-rabbitmq-1 Healthy 
+ Container p4r3cluster-pizarra-api-1 Waiting 
+ Container p4r3cluster-board-db-1 Healthy 
+ Container p4r3cluster-collaboration-api-1 Waiting 
+ Container p4r3cluster-auth-api-1 Healthy 
+ Container p4r3cluster-pizarra-api-1 Healthy 
+ Container p4r3cluster-collaboration-api-1 Healthy 
+ Container p4r3cluster-mongo-keyfile-init-1 Started 
+ Container p4r3cluster-mongo-keyfile-init-1 Waiting 
+ Container p4r3cluster-web-ssr-1 Started 
+ Container p4r3cluster-web-ssr-1 Waiting 
+ Container p4r3cluster-mongo-keyfile-init-1 Exited 
+ Container p4r3cluster-mongo-node-2-1 Waiting 
+ Container p4r3cluster-mongo-node-3-1 Waiting 
+ Container p4r3cluster-pixels-nosqldb-1 Waiting 
+ Container p4r3cluster-mongo-node-2-1 Healthy 
+ Container p4r3cluster-pixels-nosqldb-1 Healthy 
+ Container p4r3cluster-mongo-node-3-1 Healthy 
+ Container p4r3cluster-mongo-rs-init-1 Starting 
+ Container p4r3cluster-mongo-rs-init-1 Started 
+ Container p4r3cluster-mongo-rs-init-1 Waiting 
+ Container p4r3cluster-mongo-rs-init-1 Exited 
+ Container p4r3cluster-chat-api-1 Starting 
+ Container p4r3cluster-pixels-api-1 Waiting 
+ Container p4r3cluster-pixels-api-1 Healthy 
+ Container p4r3cluster-chat-api-1 Started 
+ Container p4r3cluster-chat-api-1 Waiting 
+ Container p4r3cluster-web-ssr-1 Healthy 
+ Container p4r3cluster-chat-api-1 Healthy 
+ Container p4r3cluster-gateway-1 Starting 
+ Container p4r3cluster-gateway-1 Started 
+ Container p4r3cluster-gateway-1 Waiting 
+ Container p4r3cluster-gateway-1 Healthy 
+ Container p4r3cluster-reverse-proxy-1 Starting 
+ Container p4r3cluster-reverse-proxy-1 Started 
+ Container p4r3cluster-notification-db-1 Waiting 
+ Container p4r3cluster-pixels-ui-1 Waiting 
+ Container p4r3cluster-mongo-node-3-1 Waiting 
+ Container p4r3cluster-reverse-proxy-1 Waiting 
+ Container p4r3cluster-message-worker-1 Waiting 
+ Container p4r3cluster-web-ssr-1 Waiting 
+ Container p4r3cluster-mongo-node-2-1 Waiting 
+ Container p4r3cluster-notification-api-1 Waiting 
+ Container p4r3cluster-auth-api-1 Waiting 
+ Container p4r3cluster-pixels-nosqldb-1 Waiting 
+ Container p4r3cluster-collaboration-api-1 Waiting 
+ Container p4r3cluster-canvas-db-1 Waiting 
+ Container p4r3cluster-board-db-1 Waiting 
+ Container p4r3cluster-chat-api-1 Waiting 
+ Container p4r3cluster-user-db-1 Waiting 
+ Container p4r3cluster-mongo-keyfile-init-1 Waiting 
+ Container p4r3cluster-pixels-api-1 Waiting 
+ Container p4r3cluster-pizarra-api-1 Waiting 
+ Container p4r3cluster-gateway-1 Waiting 
+ Container p4r3cluster-mongo-rs-init-1 Waiting 
+ Container p4r3cluster-rabbitmq-1 Waiting 
+ Container p4r3cluster-mongo-keyfile-init-1 Exited 
+ Container p4r3cluster-mongo-rs-init-1 Exited 
+ Container p4r3cluster-pixels-ui-1 Healthy 
+ Container p4r3cluster-web-ssr-1 Healthy 
+ Container p4r3cluster-auth-api-1 Healthy 
+ Container p4r3cluster-mongo-node-3-1 Healthy 
+ Container p4r3cluster-gateway-1 Healthy 
+ Container p4r3cluster-pizarra-api-1 Healthy 
+ Container p4r3cluster-rabbitmq-1 Healthy 
+ Container p4r3cluster-mongo-node-2-1 Healthy 
+ Container p4r3cluster-pixels-nosqldb-1 Healthy 
+ Container p4r3cluster-chat-api-1 Healthy 
+ Container p4r3cluster-notification-db-1 Healthy 
+ Container p4r3cluster-board-db-1 Healthy 
+ Container p4r3cluster-pixels-api-1 Healthy 
+ Container p4r3cluster-canvas-db-1 Healthy 
+ Container p4r3cluster-message-worker-1 Healthy 
+ Container p4r3cluster-collaboration-api-1 Healthy 
+ Container p4r3cluster-user-db-1 Healthy 
+ Container p4r3cluster-notification-api-1 Healthy 
+ Container p4r3cluster-reverse-proxy-1 Healthy 
+NAME                               IMAGE                                                                     COMMAND                  SERVICE              CREATED          STATUS                      PORTS
+p4r3cluster-auth-api-1             sha256:5d05eb3835c12faf5bffbe33acd8877c2beaa3fe5afa4ec88c4bb08b89ffc88e   "/app/auth-service"      auth-api             16 minutes ago   Up 16 minutes (healthy)     8001/tcp
+p4r3cluster-board-db-1             postgres:16-alpine                                                        "docker-entrypoint.s…"   board-db             34 minutes ago   Up 34 minutes (healthy)     5432/tcp
+p4r3cluster-canvas-db-1            postgres:16-alpine                                                        "docker-entrypoint.s…"   canvas-db            34 minutes ago   Up 34 minutes (healthy)     5432/tcp
+p4r3cluster-chat-api-1             p4r3cluster-chat-api                                                      "java -jar /app/chat…"   chat-api             26 seconds ago   Up 21 seconds (healthy)     8090/tcp
+p4r3cluster-collaboration-api-1    sha256:5e7dc09185a5380c4750ebbfdae4f38662f349922506c0ce87bbe1c1b0b0d919   "sh -c 'alembic upgr…"   collaboration-api    25 minutes ago   Up 25 minutes (healthy)     8000/tcp
+p4r3cluster-gateway-1              p4r3cluster-gateway                                                       "/docker-entrypoint.…"   gateway              25 seconds ago   Up 10 seconds (healthy)     80/tcp, 8081/tcp
+p4r3cluster-message-worker-1       sha256:7841577ea1c98024115519411b9b834cc0458511457919721b9673b6f72df957   "dotnet Notification…"   message-worker       34 minutes ago   Up 25 minutes               
+p4r3cluster-mongo-keyfile-init-1   mongo:7.0.43                                                              "timeout -k 5s 45s b…"   mongo-keyfile-init   34 minutes ago   Exited (0) 23 seconds ago   
+p4r3cluster-mongo-node-2-1         mongo:7.0.43                                                              "docker-entrypoint.s…"   mongo-node-2         34 minutes ago   Up 34 minutes (healthy)     27017/tcp
+p4r3cluster-mongo-node-3-1         mongo:7.0.43                                                              "docker-entrypoint.s…"   mongo-node-3         34 minutes ago   Up 34 minutes (healthy)     27017/tcp
+p4r3cluster-mongo-rs-init-1        mongo:7.0.43                                                              "bash /opt/r3/rs-ini…"   mongo-rs-init        34 minutes ago   Exited (0) 22 seconds ago   
+p4r3cluster-notification-api-1     sha256:bfcebe089b9240b8815a7f8fdfea450d4484a35100fe5830948a587ae17502bf   "dotnet Notification…"   notification-api     34 minutes ago   Up 25 minutes               
+p4r3cluster-notification-db-1      postgres:16-alpine                                                        "docker-entrypoint.s…"   notification-db      34 minutes ago   Up 34 minutes (healthy)     5432/tcp
+p4r3cluster-pixels-api-1           sha256:34639c7658a0c2807b46f93a7fa1590039f83bebd9ea4cd06789ceae5b480b14   "/app/pixel-backend"     pixels-api           34 minutes ago   Up 25 minutes (healthy)     8000/tcp
+p4r3cluster-pixels-nosqldb-1       mongo:7.0.43                                                              "docker-entrypoint.s…"   pixels-nosqldb       34 minutes ago   Up 34 minutes (healthy)     27017/tcp
+p4r3cluster-pixels-ui-1            sha256:2627a43299fd9c4cbfe820f4699be72587be969b2862118117a6e7347abdc76c   "/docker-entrypoint.…"   pixels-ui            25 minutes ago   Up 25 minutes               80/tcp
+p4r3cluster-pizarra-api-1          sha256:2bf9a66f0205767c69bf72a427c6bdf7ac4c9ece9cda589fed0ca02ea7dcc0fa   "sh -c 'alembic upgr…"   pizarra-api          25 minutes ago   Up 25 minutes (healthy)     8000/tcp
+p4r3cluster-rabbitmq-1             sha256:75f2ed09848dc39f7a85f3f239f2b2a506df339afee6bf74f6f37ba2e077e79f   "render-definitions.…"   rabbitmq             25 minutes ago   Up 25 minutes (healthy)     4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+p4r3cluster-reverse-proxy-1        p4r3cluster-reverse-proxy                                                 "/docker-entrypoint.…"   reverse-proxy        25 seconds ago   Up 5 seconds (healthy)      127.0.0.1:18088->80/tcp, 127.0.0.1:18443->443/tcp
+p4r3cluster-user-db-1              postgres:16-alpine                                                        "docker-entrypoint.s…"   user-db              34 minutes ago   Up 34 minutes (healthy)     5432/tcp
+p4r3cluster-web-ssr-1              p4r3cluster-web-ssr                                                       "docker-entrypoint.s…"   web-ssr              26 seconds ago   Up 23 seconds (healthy)     3000/tcp
+CONTAINER                          REPOSITORY                  TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+p4r3cluster-auth-api-1             <none>                      <none>              unknown             5d05eb3835c1        0B                  N/A
+p4r3cluster-board-db-1             postgres                    16-alpine           linux/amd64         38fc304aa5b1        435MB               4 days ago
+p4r3cluster-canvas-db-1            postgres                    16-alpine           linux/amd64         38fc304aa5b1        435MB               4 days ago
+p4r3cluster-chat-api-1             p4r3cluster-chat-api        latest              linux/amd64         7f61ec1f5b0f        361MB               21 minutes ago
+p4r3cluster-collaboration-api-1    <none>                      <none>              unknown             5e7dc09185a5        0B                  N/A
+p4r3cluster-gateway-1              p4r3cluster-gateway         latest              linux/amd64         0023d47d1629        73.7MB              21 minutes ago
+p4r3cluster-message-worker-1       <none>                      <none>              unknown             7841577ea1c9        0B                  N/A
+p4r3cluster-mongo-keyfile-init-1   mongo                       7.0.43              linux/amd64         1f995ad6fdb9        1.18GB              2 months ago
+p4r3cluster-mongo-node-2-1         mongo                       7.0.43              linux/amd64         1f995ad6fdb9        1.18GB              2 months ago
+p4r3cluster-mongo-node-3-1         mongo                       7.0.43              linux/amd64         1f995ad6fdb9        1.18GB              2 months ago
+p4r3cluster-mongo-rs-init-1        mongo                       7.0.43              linux/amd64         1f995ad6fdb9        1.18GB              2 months ago
+p4r3cluster-notification-api-1     <none>                      <none>              unknown             bfcebe089b92        0B                  N/A
+p4r3cluster-notification-db-1      postgres                    16-alpine           linux/amd64         38fc304aa5b1        435MB               4 days ago
+p4r3cluster-pixels-api-1           <none>                      <none>              unknown             34639c7658a0        0B                  N/A
+p4r3cluster-pixels-nosqldb-1       mongo                       7.0.43              linux/amd64         1f995ad6fdb9        1.18GB              2 months ago
+p4r3cluster-pixels-ui-1            <none>                      <none>              unknown             2627a43299fd        0B                  N/A
+p4r3cluster-pizarra-api-1          <none>                      <none>              unknown             2bf9a66f0205        0B                  N/A
+p4r3cluster-rabbitmq-1             <none>                      <none>              unknown             75f2ed09848d        0B                  N/A
+p4r3cluster-reverse-proxy-1        p4r3cluster-reverse-proxy   latest              linux/amd64         e8d1eab0f8a4        83.3MB              21 minutes ago
+p4r3cluster-user-db-1              postgres                    16-alpine           linux/amd64         38fc304aa5b1        435MB               4 days ago
+p4r3cluster-web-ssr-1              p4r3cluster-web-ssr         latest              linux/amd64         7938a314238e        337MB               5 minutes ago
+ok
+
+/p4r3cluster-auth-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-board-db-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-canvas-db-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-chat-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-collaboration-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-gateway-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-message-worker-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-mongo-node-2-1 cpuset=0-1 nanocpus=1000000000 mem=1073741824
+/p4r3cluster-mongo-node-3-1 cpuset=0-1 nanocpus=1000000000 mem=1073741824
+/p4r3cluster-notification-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-notification-db-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-pixels-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-pixels-nosqldb-1 cpuset=0-1 nanocpus=1000000000 mem=1073741824
+/p4r3cluster-pixels-ui-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-pizarra-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-rabbitmq-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-reverse-proxy-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-user-db-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3cluster-web-ssr-1 cpuset=0-1 nanocpus=0 mem=0
+PASS: cuentas read y clusterMonitor aprovisionadas en el fixture

@@ -1,0 +1,975 @@
+PASS: dos bindings loopback y límites experimentales aplicados
+ Image p4r3control-collaboration-api Building 
+ Image p4r3control-pixels-api Building 
+ Image p4r3control-message-worker Building 
+ Image p4r3control-gateway Building 
+ Image p4r3control-reverse-proxy Building 
+ Image p4r3control-pixels-ui Building 
+ Image p4r3control-rabbitmq Building 
+ Image p4r3control-web-ssr Building 
+ Image p4r3control-chat-api Building 
+ Image p4r3control-auth-api Building 
+ Image p4r3control-pizarra-api Building 
+ Image p4r3control-notification-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 6.05kB done
+#1 DONE 0.0s
+
+#2 [auth-api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 647B done
+#2 DONE 0.0s
+
+#3 [chat-api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 555B done
+#3 DONE 0.0s
+
+#4 [chat-api internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#4 ...
+
+#5 [chat-api internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#5 DONE 0.6s
+
+#6 [auth-api internal] load metadata for docker.io/library/golang:1.23-alpine
+#6 DONE 0.6s
+
+#7 [auth-api internal] load metadata for docker.io/library/alpine:3.21
+#7 DONE 0.6s
+
+#8 [auth-api internal] load .dockerignore
+#8 transferring context: 81B done
+#8 DONE 0.0s
+
+#9 [auth-api internal] load build context
+#9 DONE 0.0s
+
+#10 [auth-api stage-1 1/4] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#10 resolve docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab 0.1s done
+#10 DONE 0.1s
+
+#11 [auth-api build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#11 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.1s done
+#11 DONE 0.1s
+
+#4 [chat-api internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#4 DONE 0.7s
+
+#9 [auth-api internal] load build context
+#9 transferring context: 978B done
+#9 DONE 0.0s
+
+#12 [auth-api build 5/6] COPY . .
+#12 CACHED
+
+#13 [auth-api build 2/6] WORKDIR /src
+#13 CACHED
+
+#14 [auth-api build 3/6] RUN apk add --no-cache ca-certificates git
+#14 CACHED
+
+#15 [auth-api build 6/6] RUN go mod download && CGO_ENABLED=0 GOOS=linux go build -mod=mod -trimpath -ldflags="-s -w" -o /out/auth-service ./cmd/server
+#15 CACHED
+
+#16 [auth-api build 4/6] COPY go.mod ./
+#16 CACHED
+
+#17 [auth-api stage-1 3/4] WORKDIR /app
+#17 CACHED
+
+#18 [auth-api stage-1 2/4] RUN apk add --no-cache ca-certificates && addgroup -S app && adduser -S -G app app
+#18 CACHED
+
+#19 [auth-api stage-1 4/4] COPY --from=build /out/auth-service /app/auth-service
+#19 CACHED
+
+#20 [chat-api internal] load .dockerignore
+#20 transferring context: 57B done
+#20 DONE 0.0s
+
+#21 [chat-api internal] load build context
+#21 DONE 0.0s
+
+#22 [auth-api] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:f25b4d6864df03a1e7e32f9a0822c80d37a48978fd711b4b5483b94b9a7acdbc 0.0s done
+#22 exporting config sha256:668713936e4d83a4b43b3162b3c165ef6e7871dfb9d4ae7d7aba1e3b92ff3210
+#22 exporting config sha256:668713936e4d83a4b43b3162b3c165ef6e7871dfb9d4ae7d7aba1e3b92ff3210 0.1s done
+#22 exporting attestation manifest sha256:e920e8156aeb567d7dff0360f7e654c10f41828af399562a237137ee01abb04b
+#22 ...
+
+#23 [chat-api stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#23 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.1s done
+#23 DONE 0.2s
+
+#24 [chat-api build 1/5] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#24 resolve docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 0.1s done
+#24 DONE 0.2s
+
+#21 [chat-api internal] load build context
+#21 transferring context: 2.70kB done
+#21 DONE 0.0s
+
+#25 [chat-api stage-1 2/4] WORKDIR /app
+#25 CACHED
+
+#26 [chat-api build 5/5] RUN mvn -B -DskipTests package
+#26 CACHED
+
+#27 [chat-api build 2/5] WORKDIR /workspace
+#27 CACHED
+
+#28 [chat-api build 4/5] COPY src ./src
+#28 CACHED
+
+#29 [chat-api build 3/5] COPY pom.xml .
+#29 CACHED
+
+#30 [chat-api stage-1 3/4] COPY --from=build /workspace/target/chat-api-0.1.0.jar /app/chat-api.jar
+#30 CACHED
+
+#31 [chat-api stage-1 4/4] RUN addgroup -S chat && adduser -S -G chat chat
+#31 CACHED
+
+#22 [auth-api] exporting to image
+#22 exporting attestation manifest sha256:e920e8156aeb567d7dff0360f7e654c10f41828af399562a237137ee01abb04b 0.1s done
+#22 exporting manifest list sha256:c1d6a4036e01e3937f9f7b23e6c43c658eb81458ff62a045e42fe907da58c19f 0.1s done
+#22 naming to docker.io/library/p4r3control-auth-api:latest 0.0s done
+#22 unpacking to docker.io/library/p4r3control-auth-api:latest
+#22 unpacking to docker.io/library/p4r3control-auth-api:latest 0.0s done
+#22 DONE 0.3s
+
+#32 [chat-api] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:e84d41a3522e1b8893d58b31482f1eddd05e50646d66e688fd8675658e92f610 0.0s done
+#32 exporting config sha256:069a6ea25c2f316246cdc6a6bd4120df52ff358e97376b977b9ce61e019be9d2 0.0s done
+#32 exporting attestation manifest sha256:f91935b05eed001913d64bc1f2a185bccda5c6bc9a47c25d8c5cfa2790302537 0.1s done
+#32 exporting manifest list sha256:7302ad902e87ba99b55fe6eed1320420b3a70ba5f8ddd21d03a619ad7fb2dfe4
+#32 exporting manifest list sha256:7302ad902e87ba99b55fe6eed1320420b3a70ba5f8ddd21d03a619ad7fb2dfe4 0.0s done
+#32 naming to docker.io/library/p4r3control-chat-api:latest 0.0s done
+#32 unpacking to docker.io/library/p4r3control-chat-api:latest 0.0s done
+#32 DONE 0.3s
+
+#33 [auth-api] resolving provenance for metadata file
+#33 DONE 0.0s
+
+#34 [chat-api] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#35 [collaboration-api internal] load build definition from Dockerfile
+#35 transferring dockerfile: 431B done
+#35 DONE 0.0s
+
+#36 [gateway internal] load build definition from Dockerfile
+#36 transferring dockerfile: 1.91kB done
+#36 DONE 0.1s
+
+#37 [gateway internal] load metadata for docker.io/library/nginx:1.27-alpine
+#37 ...
+
+#38 [collaboration-api internal] load metadata for docker.io/library/python:3.12-slim
+#38 DONE 0.5s
+
+#37 [gateway internal] load metadata for docker.io/library/nginx:1.27-alpine
+#37 DONE 0.5s
+
+#39 [collaboration-api internal] load .dockerignore
+#39 transferring context: 106B done
+#39 DONE 0.0s
+
+#40 [collaboration-api internal] load build context
+#40 DONE 0.0s
+
+#41 [gateway internal] load .dockerignore
+#41 transferring context: 2B done
+#41 DONE 0.0s
+
+#42 [gateway internal] load build context
+#42 transferring context: 893B done
+#42 DONE 0.0s
+
+#43 [collaboration-api 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#43 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#43 DONE 0.1s
+
+#44 [gateway 1/5] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#44 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.1s done
+#44 DONE 0.1s
+
+#45 [gateway 4/5] COPY templates/ /etc/nginx/templates/
+#45 CACHED
+
+#46 [gateway 2/5] COPY nginx.conf /etc/nginx/nginx.conf
+#46 CACHED
+
+#47 [gateway 3/5] COPY snippets/ /etc/nginx/snippets/
+#47 CACHED
+
+#48 [gateway 5/5] COPY --chmod=755 allowed-hosts.envsh /docker-entrypoint.d/18-allowed-hosts.envsh
+#48 CACHED
+
+#40 [collaboration-api internal] load build context
+#40 transferring context: 1.35kB done
+#40 DONE 0.0s
+
+#49 [collaboration-api 4/6] RUN pip install -r requirements.txt
+#49 CACHED
+
+#50 [collaboration-api 3/6] COPY requirements.txt .
+#50 CACHED
+
+#51 [collaboration-api 5/6] COPY . .
+#51 CACHED
+
+#52 [collaboration-api 2/6] WORKDIR /app
+#52 CACHED
+
+#53 [collaboration-api 6/6] RUN useradd --create-home appuser
+#53 CACHED
+
+#54 [collaboration-api] exporting to image
+#54 exporting layers done
+#54 exporting manifest sha256:c2044b85327f531d7076c445a269b40bea8cb030c86df0f83ec15e2a29299b6c 0.0s done
+#54 exporting config sha256:976d13355206d39dda30bb1b65860d999d98594732dd8e725af1e4edde3e3791
+#54 exporting config sha256:976d13355206d39dda30bb1b65860d999d98594732dd8e725af1e4edde3e3791 0.1s done
+#54 exporting attestation manifest sha256:cf2c7f636cd33ae98b0f3fd29da17a17f3ecc4ee3297f4aa90b01dfced96e828
+#54 exporting attestation manifest sha256:cf2c7f636cd33ae98b0f3fd29da17a17f3ecc4ee3297f4aa90b01dfced96e828 0.1s done
+#54 exporting manifest list sha256:6904820efc1937ecc97acb5db97614fa6d650e14ebd8450cf50e12b48ae9fad8 0.0s done
+#54 naming to docker.io/library/p4r3control-collaboration-api:latest
+#54 naming to docker.io/library/p4r3control-collaboration-api:latest done
+#54 unpacking to docker.io/library/p4r3control-collaboration-api:latest 0.0s done
+#54 DONE 0.3s
+
+#55 [gateway] exporting to image
+#55 exporting layers done
+#55 exporting manifest sha256:b655329815b1429fe792cffa338bcf15d325d07cb3df6b47a9735bff4f71281c 0.0s done
+#55 exporting config sha256:cf28c8a3c388b4837c60dae81174ff5f9d618fd6acfce9b5b0ba0debf9865f50 0.1s done
+#55 exporting attestation manifest sha256:80a60e97b65b33adaa049b5e9a1bb892ceae3dbde29c7529bd030f5347db6b75 0.1s done
+#55 exporting manifest list sha256:3db65af86a2612359d3f68a14510c5b01845a3ad84bf23312c1ae7bc157a03a8 0.0s done
+#55 naming to docker.io/library/p4r3control-gateway:latest 0.0s done
+#55 unpacking to docker.io/library/p4r3control-gateway:latest 0.0s done
+#55 DONE 0.3s
+
+#56 [gateway] resolving provenance for metadata file
+#56 DONE 0.1s
+
+#57 [message-worker internal] load build definition from Dockerfile.worker
+#57 transferring dockerfile: 599B done
+#57 DONE 0.0s
+
+#58 [collaboration-api] resolving provenance for metadata file
+#58 DONE 0.0s
+
+#59 [notification-api internal] load build definition from Dockerfile.api
+#59 transferring dockerfile: 605B done
+#59 DONE 0.1s
+
+#60 [notification-api internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0
+#60 DONE 0.1s
+
+#61 [notification-api internal] load metadata for mcr.microsoft.com/dotnet/aspnet:8.0
+#61 DONE 0.1s
+
+#62 [message-worker internal] load metadata for mcr.microsoft.com/dotnet/runtime:8.0
+#62 DONE 0.1s
+
+#63 [message-worker internal] load .dockerignore
+#63 transferring context: 77B done
+#63 DONE 0.0s
+
+#64 [message-worker internal] load build context
+#64 DONE 0.0s
+
+#65 [notification-api internal] load build context
+#65 DONE 0.0s
+
+#66 [message-worker build 1/7] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#66 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#66 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 0.1s done
+#66 DONE 0.1s
+
+#67 [notification-api stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:8.0@sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520
+#67 resolve mcr.microsoft.com/dotnet/aspnet:8.0@sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520 0.1s done
+#67 DONE 0.1s
+
+#68 [message-worker stage-1 1/3] FROM mcr.microsoft.com/dotnet/runtime:8.0@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1
+#68 resolve mcr.microsoft.com/dotnet/runtime:8.0@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1 0.1s done
+#68 DONE 0.1s
+
+#65 [notification-api internal] load build context
+#65 transferring context: 851B done
+#65 DONE 0.0s
+
+#64 [message-worker internal] load build context
+#64 transferring context: 851B done
+#64 DONE 0.0s
+
+#69 [message-worker build 6/7] COPY src/ src/
+#69 CACHED
+
+#70 [message-worker build 3/7] COPY src/Notification.Shared/Notification.Shared.csproj src/Notification.Shared/
+#70 CACHED
+
+#71 [message-worker build 4/7] COPY src/Notification.Worker/Notification.Worker.csproj src/Notification.Worker/
+#71 CACHED
+
+#72 [message-worker build 7/7] RUN dotnet publish src/Notification.Worker/Notification.Worker.csproj -c Release --no-restore -o /out
+#72 CACHED
+
+#73 [message-worker stage-1 2/3] WORKDIR /app
+#73 CACHED
+
+#74 [message-worker build 5/7] RUN dotnet restore src/Notification.Worker/Notification.Worker.csproj
+#74 CACHED
+
+#75 [message-worker stage-1 3/3] COPY --from=build /out ./
+#75 CACHED
+
+#76 [notification-api build 7/7] RUN dotnet publish src/Notification.Api/Notification.Api.csproj -c Release --no-restore -o /out
+#76 CACHED
+
+#77 [notification-api build 5/7] RUN dotnet restore src/Notification.Api/Notification.Api.csproj
+#77 CACHED
+
+#78 [notification-api build 4/7] COPY src/Notification.Api/Notification.Api.csproj src/Notification.Api/
+#78 CACHED
+
+#79 [notification-api stage-1 2/3] WORKDIR /app
+#79 CACHED
+
+#80 [notification-api build 6/7] COPY src/ src/
+#80 CACHED
+
+#81 [notification-api build 3/7] COPY src/Notification.Shared/Notification.Shared.csproj src/Notification.Shared/
+#81 CACHED
+
+#82 [message-worker build 2/7] WORKDIR /src
+#82 CACHED
+
+#83 [notification-api stage-1 3/3] COPY --from=build /out ./
+#83 CACHED
+
+#84 [notification-api] exporting to image
+#84 exporting layers done
+#84 exporting manifest sha256:aa879a504b2f665cd066898a09e142e7fd3ee4382a4b0f6aabf61023e5439db9 0.1s done
+#84 exporting config sha256:7d1a3749f103c0991e6415031a8f5239f3792fa019dfedcaa549d335a25f1f88
+#84 exporting config sha256:7d1a3749f103c0991e6415031a8f5239f3792fa019dfedcaa549d335a25f1f88 0.0s done
+#84 exporting attestation manifest sha256:ad3b651d2ede8ab995f1563a63c9daecc9a184be4bb85c04239ba2cb6a6e0b9d
+#84 exporting attestation manifest sha256:ad3b651d2ede8ab995f1563a63c9daecc9a184be4bb85c04239ba2cb6a6e0b9d 0.1s done
+#84 exporting manifest list sha256:a56d980f699c46c38b11c511b68bd1d3800aca8daac905191179c221026f3b98 0.1s done
+#84 naming to docker.io/library/p4r3control-notification-api:latest
+#84 naming to docker.io/library/p4r3control-notification-api:latest 0.0s done
+#84 unpacking to docker.io/library/p4r3control-notification-api:latest 0.0s done
+#84 DONE 0.3s
+
+#85 [message-worker] exporting to image
+#85 exporting layers done
+#85 exporting manifest sha256:d1ff2b2d16bbe7b40cbedf67da8f378a1a30aeaab3b58e88a2347fe2571a8eca 0.1s done
+#85 exporting config sha256:33bb40ab115d4eb7262484dbe22de4c0f86341dfdf7e2c1a7f5be34acf82b655 0.0s done
+#85 exporting attestation manifest sha256:eeb1d646d867f4620854c676695fe21f3d1c92cefc49fd863a0c4e75f241386f 0.1s done
+#85 exporting manifest list sha256:06fe3484ed16bbf07846d6526cd6cf809f7af88a13bdf94ce2f6779fb9316e82 0.1s done
+#85 naming to docker.io/library/p4r3control-message-worker:latest done
+#85 unpacking to docker.io/library/p4r3control-message-worker:latest 0.0s done
+#85 DONE 0.3s
+
+#86 [notification-api] resolving provenance for metadata file
+#86 DONE 0.1s
+
+#87 [message-worker] resolving provenance for metadata file
+#87 DONE 0.0s
+
+#88 [pixels-api internal] load build definition from Dockerfile.r3
+#88 transferring dockerfile: 622B done
+#88 DONE 0.1s
+
+#89 [pixels-ui internal] load build definition from Dockerfile
+#89 transferring dockerfile: 903B done
+#89 DONE 0.1s
+
+#90 [pixels-ui internal] load metadata for docker.io/library/node:20-alpine
+#90 ...
+
+#91 [pixels-api internal] load metadata for docker.io/library/alpine:3.20
+#91 DONE 0.2s
+
+#92 [pixels-ui internal] load metadata for docker.io/library/nginx:alpine
+#92 DONE 0.2s
+
+#93 [pixels-api internal] load metadata for docker.io/library/rust:alpine3.20
+#93 DONE 0.5s
+
+#90 [pixels-ui internal] load metadata for docker.io/library/node:20-alpine
+#90 DONE 0.5s
+
+#94 [pixels-api internal] load .dockerignore
+#94 transferring context: 2B done
+#94 DONE 0.0s
+
+#95 [pixels-api internal] load build context
+#95 DONE 0.0s
+
+#96 [pixels-ui internal] load .dockerignore
+#96 transferring context: 2B done
+#96 DONE 0.0s
+
+#97 [pixels-ui internal] load build context
+#97 transferring context: 1.10kB done
+#97 DONE 0.0s
+
+#98 [pixels-ui stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
+#98 resolve docker.io/library/nginx:alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
+#98 resolve docker.io/library/nginx:alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb 0.2s done
+#98 DONE 0.3s
+
+#99 [pixels-api builder 1/7] FROM docker.io/library/rust:alpine3.20@sha256:6b1a8a05a7d4863f87c383ceb645bf038c5dba41e5a43fb7c7cc4a252b313a35
+#99 resolve docker.io/library/rust:alpine3.20@sha256:6b1a8a05a7d4863f87c383ceb645bf038c5dba41e5a43fb7c7cc4a252b313a35 0.2s done
+#99 DONE 0.3s
+
+#100 [pixels-api stage-1 1/4] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#100 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.2s done
+#100 DONE 0.3s
+
+#95 [pixels-api internal] load build context
+#95 transferring context: 774B done
+#95 DONE 0.0s
+
+#101 [pixels-ui build 1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#101 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 0.2s done
+#101 DONE 0.3s
+
+#102 [pixels-api builder 3/7] WORKDIR /app
+#102 CACHED
+
+#103 [pixels-api builder 5/7] COPY pixel-backend/Cargo.toml ./pixel-backend/
+#103 CACHED
+
+#104 [pixels-api builder 2/7] RUN apk add --no-cache musl-dev gcc
+#104 CACHED
+
+#105 [pixels-api builder 6/7] COPY pixel-backend/src ./pixel-backend/src
+#105 CACHED
+
+#106 [pixels-api builder 4/7] COPY Cargo.toml Cargo.lock ./
+#106 CACHED
+
+#107 [pixels-api stage-1 2/4] RUN apk add --no-cache ca-certificates tzdata
+#107 CACHED
+
+#108 [pixels-api builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#108 CACHED
+
+#109 [pixels-api stage-1 3/4] WORKDIR /app
+#109 CACHED
+
+#110 [pixels-api stage-1 4/4] COPY --from=builder /app/target/release/collaboard-pixel-backend /app/pixel-backend
+#110 CACHED
+
+#111 [pixels-ui build 3/6] COPY package.json ./
+#111 CACHED
+
+#112 [pixels-ui build 4/6] RUN npm install
+#112 CACHED
+
+#113 [pixels-ui stage-1 2/3] COPY --from=build /app/dist /usr/share/nginx/html
+#113 CACHED
+
+#114 [pixels-ui build 2/6] WORKDIR /app
+#114 CACHED
+
+#115 [pixels-ui build 5/6] COPY . .
+#115 CACHED
+
+#116 [pixels-ui build 6/6] RUN npm run build
+#116 CACHED
+
+#117 [pixels-ui stage-1 3/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#117 CACHED
+
+#118 [pixels-api] exporting to image
+#118 exporting layers done
+#118 exporting manifest sha256:5b2a166c1c4751c7bdf51d9dc3c3132b2203ae3740d7c44e697f99b14f54858a 0.1s done
+#118 exporting config sha256:6fdf075068e7f499054719195f68b40690914590118d03ea215e91a86ddfec2f
+#118 exporting config sha256:6fdf075068e7f499054719195f68b40690914590118d03ea215e91a86ddfec2f 0.1s done
+#118 exporting attestation manifest sha256:177ecaacef6bcd30cfa07caf5c771a0d916b6beb4bf39dfab31065c6b00caf96 0.1s done
+#118 exporting manifest list sha256:0f43b1bf6726c14dd3a903709a11a1e79b968c600c4540a775b0080e26e4947b
+#118 exporting manifest list sha256:0f43b1bf6726c14dd3a903709a11a1e79b968c600c4540a775b0080e26e4947b 0.1s done
+#118 naming to docker.io/library/p4r3control-pixels-api:latest 0.0s done
+#118 unpacking to docker.io/library/p4r3control-pixels-api:latest 0.0s done
+#118 DONE 0.4s
+
+#119 [pixels-ui] exporting to image
+#119 exporting layers done
+#119 exporting manifest sha256:5278458c406058b8e231c1cd33d50f8ec32db5c50ccdff19998252664d4fd154 0.1s done
+#119 exporting config sha256:84c27240488410710a2b793655ae5ef9efe8ef63b021edd1e4ff6b7a00e46bd5 0.0s done
+#119 exporting attestation manifest sha256:255e03e3b216816965653286b86e54fab55907f7463306551c4a616411fb76c6 0.1s done
+#119 exporting manifest list sha256:ae5647977a97e6d114103fe321b126ac2823a97419001d71ad0f0e91de858530 0.1s done
+#119 naming to docker.io/library/p4r3control-pixels-ui:latest done
+#119 unpacking to docker.io/library/p4r3control-pixels-ui:latest 0.0s done
+#119 DONE 0.4s
+
+#120 [pixels-api] resolving provenance for metadata file
+#120 DONE 0.1s
+
+#121 [pixels-ui] resolving provenance for metadata file
+#121 DONE 0.0s
+
+#122 [rabbitmq internal] load build definition from Dockerfile
+#122 transferring dockerfile: 738B done
+#122 DONE 0.1s
+
+#123 [pizarra-api internal] load build definition from Dockerfile
+#123 transferring dockerfile: 431B done
+#123 DONE 0.0s
+
+#38 [pizarra-api internal] load metadata for docker.io/library/python:3.12-slim
+#38 DONE 0.6s
+
+#124 [rabbitmq internal] load metadata for docker.io/library/rabbitmq:3.13-management-alpine
+#124 ...
+
+#125 [pizarra-api internal] load .dockerignore
+#125 transferring context: 106B done
+#125 DONE 0.1s
+
+#43 [pizarra-api 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#43 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#43 DONE 0.1s
+
+#126 [pizarra-api internal] load build context
+#126 transferring context: 1.83kB done
+#126 DONE 0.0s
+
+#127 [pizarra-api 4/6] RUN pip install -r requirements.txt
+#127 CACHED
+
+#52 [pizarra-api 2/6] WORKDIR /app
+#52 CACHED
+
+#128 [pizarra-api 3/6] COPY requirements.txt .
+#128 CACHED
+
+#129 [pizarra-api 5/6] COPY . .
+#129 CACHED
+
+#130 [pizarra-api 6/6] RUN useradd --create-home appuser
+#130 CACHED
+
+#124 [rabbitmq internal] load metadata for docker.io/library/rabbitmq:3.13-management-alpine
+#124 DONE 0.6s
+
+#131 [rabbitmq internal] load .dockerignore
+#131 transferring context: 2B done
+#131 DONE 0.0s
+
+#132 [rabbitmq internal] load build context
+#132 DONE 0.0s
+
+#133 [pizarra-api] exporting to image
+#133 exporting layers done
+#133 exporting manifest sha256:3a7fc8d894edf50ff49f803e1622c9d74315a8c84bf5436edfa54dc271546753 0.0s done
+#133 exporting config sha256:e4fa476943f776ec909ff9463e9939b72af42c6ce7c7b7e4431938960877c1b2 0.0s done
+#133 exporting attestation manifest sha256:6b16d7fcb4ee5f79b68263f3f790116b84abefb40ac0a29c7c33b3b5ba790695 0.0s done
+#133 exporting manifest list sha256:3d60d2acf39f8727219f147007be8b0b11fcd39361cef53e4414bb27eb871bbd 0.0s done
+#133 naming to docker.io/library/p4r3control-pizarra-api:latest 0.0s done
+#133 unpacking to docker.io/library/p4r3control-pizarra-api:latest 0.0s done
+#133 DONE 0.2s
+
+#134 [rabbitmq 1/5] FROM docker.io/library/rabbitmq:3.13-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
+#134 resolve docker.io/library/rabbitmq:3.13-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281 0.1s done
+#134 DONE 0.1s
+
+#132 [rabbitmq internal] load build context
+#132 transferring context: 121B done
+#132 DONE 0.0s
+
+#135 [rabbitmq 4/5] COPY render-definitions.sh /usr/local/bin/render-definitions.sh
+#135 CACHED
+
+#136 [rabbitmq 2/5] COPY rabbitmq.conf /etc/rabbitmq/rabbitmq.conf
+#136 CACHED
+
+#137 [rabbitmq 3/5] COPY definitions.template.json /etc/rabbitmq/definitions.template.json
+#137 CACHED
+
+#138 [rabbitmq 5/5] RUN sed -i 's/\r$//' /usr/local/bin/render-definitions.sh /etc/rabbitmq/rabbitmq.conf /etc/rabbitmq/definitions.template.json     && chmod +x /usr/local/bin/render-definitions.sh
+#138 CACHED
+
+#139 [rabbitmq] exporting to image
+#139 exporting layers done
+#139 exporting manifest sha256:aece91da7b22e8beba82dc6535079e49320140a22051fa0de899d9733c6f0de7 0.0s done
+#139 exporting config sha256:9293b8d54920e66afb22f03601d8ea708a2d3f2f332305442671f373762e4841 0.0s done
+#139 exporting attestation manifest sha256:19a5300b7a117d068b5876bca8e1d3a7a11c24e97b26d211a43db1c1277ab98e 0.0s done
+#139 exporting manifest list sha256:f461ef4148952f72a8434df983be51709a5da2cacad6964d986b8b841716f4cc 0.0s done
+#139 naming to docker.io/library/p4r3control-rabbitmq:latest
+#139 naming to docker.io/library/p4r3control-rabbitmq:latest done
+#139 unpacking to docker.io/library/p4r3control-rabbitmq:latest 0.0s done
+#139 DONE 0.2s
+
+#140 [pizarra-api] resolving provenance for metadata file
+#140 DONE 0.0s
+
+#141 [reverse-proxy internal] load build definition from Dockerfile
+#141 transferring dockerfile: 1.44kB done
+#141 DONE 0.0s
+
+#37 [reverse-proxy internal] load metadata for docker.io/library/nginx:1.27-alpine
+#37 DONE 0.7s
+
+#142 [rabbitmq] resolving provenance for metadata file
+#142 DONE 0.0s
+
+#143 [web-ssr internal] load build definition from Dockerfile
+#143 transferring dockerfile: 1.05kB done
+#143 DONE 0.1s
+
+#144 [reverse-proxy internal] load .dockerignore
+#144 transferring context: 2B done
+#144 DONE 0.0s
+
+#145 [reverse-proxy internal] load build context
+#145 transferring context: 879B done
+#145 DONE 0.0s
+
+#44 [reverse-proxy 1/7] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#44 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done
+#44 DONE 0.1s
+
+#146 [reverse-proxy 4/7] COPY snippets/ /etc/nginx/snippets/
+#146 CACHED
+
+#147 [reverse-proxy 5/7] COPY templates/ /etc/nginx/templates/
+#147 CACHED
+
+#148 [reverse-proxy 3/7] COPY nginx.conf /etc/nginx/nginx.conf
+#148 CACHED
+
+#149 [reverse-proxy 6/7] COPY --chmod=755 gen-dev-cert.sh /docker-entrypoint.d/15-gen-dev-cert.sh
+#149 CACHED
+
+#150 [reverse-proxy 2/7] RUN apk add --no-cache openssl
+#150 CACHED
+
+#151 [reverse-proxy 7/7] COPY --chmod=755 allowed-hosts.envsh /docker-entrypoint.d/18-allowed-hosts.envsh
+#151 CACHED
+
+#152 [reverse-proxy] exporting to image
+#152 exporting layers done
+#152 exporting manifest sha256:f7213832235a6bf878ba647f789c57077f898575c556415c3fba1acf862061e1 0.1s done
+#152 exporting config sha256:9c86083bdd4988d12b53f8253416ba2578338815945987941547b537dccc5831 0.0s done
+#152 exporting attestation manifest sha256:b76d850684a52820c852248009a1cc303df013680d78fb033527d78d88ca7465 0.1s done
+#152 exporting manifest list sha256:8299098c0a90370d3e9ad82b6cd116cef259d848f0ea3dcd9a7a43d628d64dc1
+#152 exporting manifest list sha256:8299098c0a90370d3e9ad82b6cd116cef259d848f0ea3dcd9a7a43d628d64dc1 0.0s done
+#152 naming to docker.io/library/p4r3control-reverse-proxy:latest 0.0s done
+#152 unpacking to docker.io/library/p4r3control-reverse-proxy:latest 0.0s done
+#152 DONE 0.3s
+
+#153 [web-ssr internal] load metadata for docker.io/library/node:22-alpine
+#153 DONE 0.3s
+
+#154 [web-ssr internal] load .dockerignore
+#154 transferring context: 121B done
+#154 DONE 0.0s
+
+#155 [web-ssr internal] load build context
+#155 DONE 0.0s
+
+#156 [web-ssr deps 1/4] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#156 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#156 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 0.1s done
+#156 DONE 0.1s
+
+#155 [web-ssr internal] load build context
+#155 transferring context: 6.64kB done
+#155 DONE 0.0s
+
+#157 [web-ssr build 5/5] RUN npm run build
+#157 CACHED
+
+#158 [web-ssr deps 4/4] RUN npm ci
+#158 CACHED
+
+#159 [web-ssr build 3/5] COPY --from=deps /app/node_modules ./node_modules
+#159 CACHED
+
+#160 [web-ssr run 4/5] COPY --from=build --chown=node:node /app/.next/standalone ./
+#160 CACHED
+
+#161 [web-ssr run 3/5] COPY --from=build --chown=node:node /app/public ./public
+#161 CACHED
+
+#162 [web-ssr deps 2/4] WORKDIR /app
+#162 CACHED
+
+#163 [web-ssr deps 3/4] COPY package.json package-lock.json ./
+#163 CACHED
+
+#164 [web-ssr build 4/5] COPY . .
+#164 CACHED
+
+#165 [web-ssr run 5/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static
+#165 CACHED
+
+#166 [web-ssr] exporting to image
+#166 exporting layers done
+#166 exporting manifest sha256:333861b0acc6e8533eb0ef07facbffe5478a85523229af993ca2e91749258c64 0.0s done
+#166 exporting config sha256:52555b41dbb5a33632f34591d8dffdea1a9b6b5390b4359cc7698473fbcd09a7 0.0s done
+#166 exporting attestation manifest sha256:abc3b4a18c72508538e93790c42a90faa1fe0db301a9e3e4ca1e042e43c6f349 0.1s done
+#166 exporting manifest list sha256:cf7ad3f12aefab60a506f32583c1a218f8cc1dcaf577e9a4c7a709ad78cd47a0 0.0s done
+#166 naming to docker.io/library/p4r3control-web-ssr:latest
+#166 naming to docker.io/library/p4r3control-web-ssr:latest done
+#166 unpacking to docker.io/library/p4r3control-web-ssr:latest 0.0s done
+#166 DONE 0.3s
+
+#167 [reverse-proxy] resolving provenance for metadata file
+#167 DONE 0.0s
+
+#168 [web-ssr] resolving provenance for metadata file
+#168 DONE 0.0s
+ Image p4r3control-collaboration-api Built 
+ Image p4r3control-notification-api Built 
+ Image p4r3control-web-ssr Built 
+ Image p4r3control-pixels-api Built 
+ Image p4r3control-chat-api Built 
+ Image p4r3control-auth-api Built 
+ Image p4r3control-rabbitmq Built 
+ Image p4r3control-message-worker Built 
+ Image p4r3control-pizarra-api Built 
+ Image p4r3control-pixels-ui Built 
+ Image p4r3control-gateway Built 
+ Image p4r3control-reverse-proxy Built 
+ Network p4r3control_net-mq Creating 
+ Network p4r3control_net-board Creating 
+ Network p4r3control_net-mq Created 
+ Network p4r3control_net-notif Creating 
+ Network p4r3control_net-board Created 
+ Network p4r3control_net-user Creating 
+ Network p4r3control_net-notif Created 
+ Volume p4r3control_a_board_db_data Creating 
+ Volume p4r3control_a_board_db_data Created 
+ Volume p4r3control_a_canvas_db_data Creating 
+ Volume p4r3control_a_canvas_db_data Created 
+ Volume p4r3control_a_fixture_tls Creating 
+ Volume p4r3control_a_fixture_tls Created 
+ Volume p4r3control_mongo_r3_control_data Creating 
+ Volume p4r3control_mongo_r3_control_data Created 
+ Volume p4r3control_mongo_r3_control_keyfile Creating 
+ Network p4r3control_net-user Created 
+ Volume p4r3control_mongo_r3_control_state Creating 
+ Volume p4r3control_mongo_r3_control_keyfile Created 
+ Network p4r3control_net-canvas Creating 
+ Volume p4r3control_mongo_r3_control_state Created 
+ Network p4r3control_app Creating 
+ Network p4r3control_net-canvas Created 
+ Network p4r3control_edge Creating 
+ Network p4r3control_app Created 
+ Network p4r3control_net-mongo Creating 
+ Network p4r3control_edge Created 
+ Volume p4r3control_a_notification_db_data Creating 
+ Volume p4r3control_a_notification_db_data Created 
+ Volume p4r3control_a_rabbitmq_data Creating 
+ Volume p4r3control_a_rabbitmq_data Created 
+ Volume p4r3control_a_user_db_data Creating 
+ Volume p4r3control_a_user_db_data Created 
+ Container p4r3control-board-db-1 Creating 
+ Network p4r3control_net-mongo Created 
+ Container p4r3control-mongo-keyfile-init-1 Creating 
+ Container p4r3control-board-db-1 Created 
+ Container p4r3control-canvas-db-1 Creating 
+ Container p4r3control-mongo-keyfile-init-1 Created 
+ Container p4r3control-web-ssr-1 Creating 
+ Container p4r3control-web-ssr-1 Created 
+ Container p4r3control-pixels-ui-1 Creating 
+ Container p4r3control-canvas-db-1 Created 
+ Container p4r3control-notification-db-1 Creating 
+ Container p4r3control-pixels-ui-1 Created 
+ Container p4r3control-rabbitmq-1 Creating 
+ Container p4r3control-notification-db-1 Created 
+ Container p4r3control-user-db-1 Creating 
+ Container p4r3control-rabbitmq-1 Created 
+ Container p4r3control-collaboration-api-1 Creating 
+ Container p4r3control-user-db-1 Created 
+ Container p4r3control-pixels-nosqldb-1 Creating 
+ Container p4r3control-collaboration-api-1 Created 
+ Container p4r3control-pizarra-api-1 Creating 
+ Container p4r3control-pixels-nosqldb-1 Created 
+ Container p4r3control-notification-api-1 Creating 
+ Container p4r3control-pizarra-api-1 Created 
+ Container p4r3control-auth-api-1 Creating 
+ Container p4r3control-notification-api-1 Created 
+ Container p4r3control-mongo-rs-init-1 Creating 
+ Container p4r3control-auth-api-1 Created 
+ Container p4r3control-message-worker-1 Creating 
+ Container p4r3control-mongo-rs-init-1 Created 
+ Container p4r3control-pixels-api-1 Creating 
+ Container p4r3control-message-worker-1 Created 
+ Container p4r3control-chat-api-1 Creating 
+ Container p4r3control-pixels-api-1 Created 
+ Container p4r3control-chat-api-1 Created 
+ Container p4r3control-gateway-1 Creating 
+ Container p4r3control-gateway-1 Created 
+ Container p4r3control-reverse-proxy-1 Creating 
+ Container p4r3control-reverse-proxy-1 Created 
+ Container p4r3control-canvas-db-1 Starting 
+ Container p4r3control-rabbitmq-1 Starting 
+ Container p4r3control-canvas-db-1 Started 
+ Container p4r3control-canvas-db-1 Waiting 
+ Container p4r3control-mongo-keyfile-init-1 Starting 
+ Container p4r3control-rabbitmq-1 Started 
+ Container p4r3control-rabbitmq-1 Waiting 
+ Container p4r3control-notification-db-1 Starting 
+ Container p4r3control-mongo-keyfile-init-1 Started 
+ Container p4r3control-mongo-keyfile-init-1 Waiting 
+ Container p4r3control-pixels-ui-1 Starting 
+ Container p4r3control-notification-db-1 Started 
+ Container p4r3control-notification-db-1 Waiting 
+ Container p4r3control-user-db-1 Starting 
+ Container p4r3control-mongo-keyfile-init-1 Exited 
+ Container p4r3control-pixels-ui-1 Started 
+ Container p4r3control-board-db-1 Starting 
+ Container p4r3control-board-db-1 Started 
+ Container p4r3control-board-db-1 Waiting 
+ Container p4r3control-web-ssr-1 Starting 
+ Container p4r3control-user-db-1 Started 
+ Container p4r3control-pixels-nosqldb-1 Starting 
+ Container p4r3control-user-db-1 Waiting 
+ Container p4r3control-web-ssr-1 Started 
+ Container p4r3control-web-ssr-1 Waiting 
+ Container p4r3control-pixels-nosqldb-1 Started 
+ Container p4r3control-pixels-nosqldb-1 Waiting 
+ Container p4r3control-canvas-db-1 Healthy 
+ Container p4r3control-pizarra-api-1 Starting 
+ Container p4r3control-pizarra-api-1 Started 
+ Container p4r3control-pizarra-api-1 Waiting 
+ Container p4r3control-rabbitmq-1 Healthy 
+ Container p4r3control-notification-db-1 Healthy 
+ Container p4r3control-notification-api-1 Starting 
+ Container p4r3control-notification-api-1 Started 
+ Container p4r3control-message-worker-1 Starting 
+ Container p4r3control-web-ssr-1 Healthy 
+ Container p4r3control-board-db-1 Healthy 
+ Container p4r3control-collaboration-api-1 Starting 
+ Container p4r3control-message-worker-1 Started 
+ Container p4r3control-user-db-1 Healthy 
+ Container p4r3control-auth-api-1 Starting 
+ Container p4r3control-collaboration-api-1 Started 
+ Container p4r3control-collaboration-api-1 Waiting 
+ Container p4r3control-auth-api-1 Started 
+ Container p4r3control-auth-api-1 Waiting 
+ Container p4r3control-pixels-nosqldb-1 Healthy 
+ Container p4r3control-mongo-rs-init-1 Starting 
+ Container p4r3control-mongo-rs-init-1 Started 
+ Container p4r3control-mongo-rs-init-1 Waiting 
+ Container p4r3control-pizarra-api-1 Healthy 
+ Container p4r3control-mongo-rs-init-1 Exited 
+ Container p4r3control-chat-api-1 Starting 
+ Container p4r3control-pixels-api-1 Starting 
+ Container p4r3control-chat-api-1 Started 
+ Container p4r3control-chat-api-1 Waiting 
+ Container p4r3control-pixels-api-1 Started 
+ Container p4r3control-pixels-api-1 Waiting 
+ Container p4r3control-auth-api-1 Healthy 
+ Container p4r3control-collaboration-api-1 Healthy 
+ Container p4r3control-pixels-api-1 Healthy 
+ Container p4r3control-chat-api-1 Healthy 
+ Container p4r3control-gateway-1 Starting 
+ Container p4r3control-gateway-1 Started 
+ Container p4r3control-gateway-1 Waiting 
+ Container p4r3control-gateway-1 Healthy 
+ Container p4r3control-reverse-proxy-1 Starting 
+ Container p4r3control-reverse-proxy-1 Started 
+ Container p4r3control-pixels-ui-1 Waiting 
+ Container p4r3control-notification-db-1 Waiting 
+ Container p4r3control-collaboration-api-1 Waiting 
+ Container p4r3control-pixels-nosqldb-1 Waiting 
+ Container p4r3control-reverse-proxy-1 Waiting 
+ Container p4r3control-mongo-keyfile-init-1 Waiting 
+ Container p4r3control-pixels-api-1 Waiting 
+ Container p4r3control-web-ssr-1 Waiting 
+ Container p4r3control-user-db-1 Waiting 
+ Container p4r3control-message-worker-1 Waiting 
+ Container p4r3control-notification-api-1 Waiting 
+ Container p4r3control-chat-api-1 Waiting 
+ Container p4r3control-mongo-rs-init-1 Waiting 
+ Container p4r3control-rabbitmq-1 Waiting 
+ Container p4r3control-canvas-db-1 Waiting 
+ Container p4r3control-auth-api-1 Waiting 
+ Container p4r3control-board-db-1 Waiting 
+ Container p4r3control-pizarra-api-1 Waiting 
+ Container p4r3control-gateway-1 Waiting 
+ Container p4r3control-mongo-rs-init-1 Exited 
+ Container p4r3control-mongo-keyfile-init-1 Exited 
+ Container p4r3control-chat-api-1 Healthy 
+ Container p4r3control-pixels-ui-1 Healthy 
+ Container p4r3control-board-db-1 Healthy 
+ Container p4r3control-pixels-nosqldb-1 Healthy 
+ Container p4r3control-user-db-1 Healthy 
+ Container p4r3control-message-worker-1 Healthy 
+ Container p4r3control-pizarra-api-1 Healthy 
+ Container p4r3control-notification-db-1 Healthy 
+ Container p4r3control-notification-api-1 Healthy 
+ Container p4r3control-web-ssr-1 Healthy 
+ Container p4r3control-auth-api-1 Healthy 
+ Container p4r3control-collaboration-api-1 Healthy 
+ Container p4r3control-rabbitmq-1 Healthy 
+ Container p4r3control-pixels-api-1 Healthy 
+ Container p4r3control-canvas-db-1 Healthy 
+ Container p4r3control-gateway-1 Healthy 
+ Container p4r3control-reverse-proxy-1 Healthy 
+NAME                               IMAGE                           COMMAND                  SERVICE              CREATED          STATUS                      PORTS
+p4r3control-auth-api-1             p4r3control-auth-api            "/app/auth-service"      auth-api             33 seconds ago   Up 24 seconds (healthy)     8001/tcp
+p4r3control-board-db-1             postgres:16-alpine              "docker-entrypoint.s…"   board-db             34 seconds ago   Up 31 seconds (healthy)     5432/tcp
+p4r3control-canvas-db-1            postgres:16-alpine              "docker-entrypoint.s…"   canvas-db            34 seconds ago   Up 33 seconds (healthy)     5432/tcp
+p4r3control-chat-api-1             p4r3control-chat-api            "java -jar /app/chat…"   chat-api             33 seconds ago   Up 21 seconds (healthy)     8090/tcp
+p4r3control-collaboration-api-1    p4r3control-collaboration-api   "sh -c 'alembic upgr…"   collaboration-api    34 seconds ago   Up 24 seconds (healthy)     8000/tcp
+p4r3control-gateway-1              p4r3control-gateway             "/docker-entrypoint.…"   gateway              33 seconds ago   Up 10 seconds (healthy)     80/tcp, 8081/tcp
+p4r3control-message-worker-1       p4r3control-message-worker      "dotnet Notification…"   message-worker       33 seconds ago   Up 25 seconds               
+p4r3control-mongo-keyfile-init-1   mongo:7.0.43                    "timeout -k 5s 45s b…"   mongo-keyfile-init   34 seconds ago   Exited (0) 32 seconds ago   
+p4r3control-mongo-rs-init-1        mongo:7.0.43                    "bash /opt/r3/rs-ini…"   mongo-rs-init        33 seconds ago   Exited (0) 21 seconds ago   
+p4r3control-notification-api-1     p4r3control-notification-api    "dotnet Notification…"   notification-api     34 seconds ago   Up 25 seconds               
+p4r3control-notification-db-1      postgres:16-alpine              "docker-entrypoint.s…"   notification-db      34 seconds ago   Up 32 seconds (healthy)     5432/tcp
+p4r3control-pixels-api-1           p4r3control-pixels-api          "/app/pixel-backend"     pixels-api           33 seconds ago   Up 21 seconds (healthy)     8000/tcp
+p4r3control-pixels-nosqldb-1       mongo:7.0.43                    "docker-entrypoint.s…"   pixels-nosqldb       34 seconds ago   Up 30 seconds (healthy)     27017/tcp
+p4r3control-pixels-ui-1            p4r3control-pixels-ui           "/docker-entrypoint.…"   pixels-ui            34 seconds ago   Up 32 seconds               80/tcp
+p4r3control-pizarra-api-1          p4r3control-pizarra-api         "sh -c 'alembic upgr…"   pizarra-api          34 seconds ago   Up 29 seconds (healthy)     8000/tcp
+p4r3control-rabbitmq-1             p4r3control-rabbitmq            "render-definitions.…"   rabbitmq             34 seconds ago   Up 32 seconds (healthy)     4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+p4r3control-reverse-proxy-1        p4r3control-reverse-proxy       "/docker-entrypoint.…"   reverse-proxy        33 seconds ago   Up 5 seconds (healthy)      127.0.0.1:18088->80/tcp, 127.0.0.1:18443->443/tcp
+p4r3control-user-db-1              postgres:16-alpine              "docker-entrypoint.s…"   user-db              34 seconds ago   Up 31 seconds (healthy)     5432/tcp
+p4r3control-web-ssr-1              p4r3control-web-ssr             "docker-entrypoint.s…"   web-ssr              34 seconds ago   Up 31 seconds (healthy)     3000/tcp
+CONTAINER                          REPOSITORY                      TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+p4r3control-auth-api-1             p4r3control-auth-api            latest              linux/amd64         c1d6a4036e01        28.7MB              58 minutes ago
+p4r3control-board-db-1             postgres                        16-alpine           linux/amd64         38fc304aa5b1        435MB               4 days ago
+p4r3control-canvas-db-1            postgres                        16-alpine           linux/amd64         38fc304aa5b1        435MB               4 days ago
+p4r3control-chat-api-1             p4r3control-chat-api            latest              linux/amd64         7302ad902e87        361MB               38 minutes ago
+p4r3control-collaboration-api-1    p4r3control-collaboration-api   latest              linux/amd64         6904820efc19        298MB               42 minutes ago
+p4r3control-gateway-1              p4r3control-gateway             latest              linux/amd64         3db65af86a26        73.7MB              38 minutes ago
+p4r3control-message-worker-1       p4r3control-message-worker      latest              linux/amd64         06fe3484ed16        292MB               58 minutes ago
+p4r3control-mongo-keyfile-init-1   mongo                           7.0.43              linux/amd64         1f995ad6fdb9        1.18GB              2 months ago
+p4r3control-mongo-rs-init-1        mongo                           7.0.43              linux/amd64         1f995ad6fdb9        1.18GB              2 months ago
+p4r3control-notification-api-1     p4r3control-notification-api    latest              linux/amd64         a56d980f699c        326MB               58 minutes ago
+p4r3control-notification-db-1      postgres                        16-alpine           linux/amd64         38fc304aa5b1        435MB               4 days ago
+p4r3control-pixels-api-1           p4r3control-pixels-api          latest              linux/amd64         0f43b1bf6726        32.7MB              51 minutes ago
+p4r3control-pixels-nosqldb-1       mongo                           7.0.43              linux/amd64         1f995ad6fdb9        1.18GB              2 months ago
+p4r3control-pixels-ui-1            p4r3control-pixels-ui           latest              linux/amd64         ae5647977a97        102MB               42 minutes ago
+p4r3control-pizarra-api-1          p4r3control-pizarra-api         latest              linux/amd64         3d60d2acf39f        298MB               42 minutes ago
+p4r3control-rabbitmq-1             p4r3control-rabbitmq            latest              linux/amd64         f461ef414895        275MB               42 minutes ago
+p4r3control-reverse-proxy-1        p4r3control-reverse-proxy       latest              linux/amd64         8299098c0a90        83.3MB              38 minutes ago
+p4r3control-user-db-1              postgres                        16-alpine           linux/amd64         38fc304aa5b1        435MB               4 days ago
+p4r3control-web-ssr-1              p4r3control-web-ssr             latest              linux/amd64         cf7ad3f12aef        337MB               22 minutes ago
+ok
+
+/p4r3control-auth-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-board-db-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-canvas-db-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-chat-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-collaboration-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-gateway-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-message-worker-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-notification-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-notification-db-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-pixels-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-pixels-nosqldb-1 cpuset=0-1 nanocpus=1000000000 mem=1073741824
+/p4r3control-pixels-ui-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-pizarra-api-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-rabbitmq-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-reverse-proxy-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-user-db-1 cpuset=0-1 nanocpus=0 mem=0
+/p4r3control-web-ssr-1 cpuset=0-1 nanocpus=0 mem=0
+PASS: cuentas read y clusterMonitor aprovisionadas en el fixture

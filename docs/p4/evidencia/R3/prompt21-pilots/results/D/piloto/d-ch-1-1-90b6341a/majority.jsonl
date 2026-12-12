@@ -1,0 +1,254 @@
+{"kind": "identity", "mono": 5483946156401, "utc": 1797107168173275188, "set": "rs0", "version": "7.0.43"}
+{"kind": "ready", "mono": 5483947891657, "utc": 1797107168175010373, "service": "chat"}
+{"kind": "commit", "mono": 5499697380038, "utc": 1797107183924499065, "service": "chat", "value": ["d-ch-1-1-90b6341a-0", "dcb10fce-7ae0-4540-8338-272617982760"]}
+{"kind": "commit", "mono": 5500731935601, "utc": 1797107184959054478, "service": "chat", "value": ["d-ch-1-1-90b6341a-1", "b8cbd88b-f3f8-4430-ab27-300cc7aba63d"]}
+{"kind": "commit", "mono": 5501750530510, "utc": 1797107185977649357, "service": "chat", "value": ["d-ch-1-1-90b6341a-2", "58703693-271c-4f68-9c67-dc569bb8cbea"]}
+{"kind": "commit", "mono": 5502794364111, "utc": 1797107187021482878, "service": "chat", "value": ["d-ch-1-1-90b6341a-3", "5bf1f6af-dd24-402d-ad18-7a598a4e03b3"]}
+{"kind": "commit", "mono": 5503817927484, "utc": 1797107188045046241, "service": "chat", "value": ["d-ch-1-1-90b6341a-4", "11968869-ab0f-424f-96b6-35b9d2f512bf"]}
+{"kind": "commit", "mono": 5504882849913, "utc": 1797107189109968670, "service": "chat", "value": ["d-ch-1-1-90b6341a-5", "4485eb40-4e8e-435c-95bd-27895ad94649"]}
+{"kind": "commit", "mono": 5505935550425, "utc": 1797107190162669172, "service": "chat", "value": ["d-ch-1-1-90b6341a-6", "3396df6f-8d00-4d65-a2af-b8d8eeb4ab59"]}
+{"kind": "commit", "mono": 5507010349733, "utc": 1797107191237468640, "service": "chat", "value": ["d-ch-1-1-90b6341a-7", "f7a676d3-88e6-40f7-9d16-d592727d5e20"]}
+{"kind": "commit", "mono": 5508037265127, "utc": 1797107192264383914, "service": "chat", "value": ["d-ch-1-1-90b6341a-8", "3790e8e7-1474-4945-9f56-2d1d5e1596a6"]}
+{"kind": "commit", "mono": 5509060470474, "utc": 1797107193287589341, "service": "chat", "value": ["d-ch-1-1-90b6341a-9", "31c73895-7549-48de-b45f-803f08e00aec"]}
+{"kind": "commit", "mono": 5510089480898, "utc": 1797107194316599715, "service": "chat", "value": ["d-ch-1-1-90b6341a-10", "821cddea-2300-4d1e-bf0e-3033fda001e6"]}
+{"kind": "commit", "mono": 5511140274985, "utc": 1797107195367394213, "service": "chat", "value": ["d-ch-1-1-90b6341a-11", "2ad4d49b-05df-4e72-b083-aea808c0d399"]}
+{"kind": "commit", "mono": 5512171205965, "utc": 1797107196398324722, "service": "chat", "value": ["d-ch-1-1-90b6341a-12", "7a07e69f-1b9c-47d0-88cc-2a7142f1ee31"]}
+{"kind": "commit", "mono": 5513204277618, "utc": 1797107197431396385, "service": "chat", "value": ["d-ch-1-1-90b6341a-13", "92c0ca11-c790-421e-ad2c-b2ce40986a2b"]}
+{"kind": "commit", "mono": 5514229860282, "utc": 1797107198456979149, "service": "chat", "value": ["d-ch-1-1-90b6341a-14", "c92840c8-8fc4-4b9f-a38e-3a916c23f0ac"]}
+{"kind": "commit", "mono": 5515258887154, "utc": 1797107199486005931, "service": "chat", "value": ["d-ch-1-1-90b6341a-15", "f1491db8-857e-4b8d-b249-094120eb5477"]}
+{"kind": "commit", "mono": 5516287136348, "utc": 1797107200514255155, "service": "chat", "value": ["d-ch-1-1-90b6341a-16", "cd7cdb2e-a1b4-47d9-8711-a7bbc03bcb2e"]}
+{"kind": "hello", "mono": 5516695788912, "utc": 1797107200922907508, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5516692515631}
+{"kind": "hello", "mono": 5516696249295, "utc": 1797107200923367762, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5516693274435}
+{"kind": "hello", "mono": 5516768216499, "utc": 1797107200995335275, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5516767615644}
+{"kind": "hello", "mono": 5516768935467, "utc": 1797107200996054004, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5516768374585}
+{"kind": "hello", "mono": 5516844380577, "utc": 1797107201071499344, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5516843450853}
+{"kind": "hello", "mono": 5516844534937, "utc": 1797107201071653553, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5516842714341}
+{"kind": "hello", "mono": 5516919385824, "utc": 1797107201146504531, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5516918531702}
+{"kind": "hello", "mono": 5516919607049, "utc": 1797107201146725555, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5516917800951}
+{"kind": "hello", "mono": 5516993587168, "utc": 1797107201220705935, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5516992901993}
+{"kind": "hello", "mono": 5516994143041, "utc": 1797107201221262008, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5516993657500}
+{"kind": "hello", "mono": 5517069252183, "utc": 1797107201296370970, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517068736974}
+{"kind": "hello", "mono": 5517070754160, "utc": 1797107201297872717, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517068013687}
+{"kind": "hello", "mono": 5517144121593, "utc": 1797107201371240399, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517143104515}
+{"kind": "hello", "mono": 5517144339952, "utc": 1797107201371458509, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517143822511}
+{"kind": "hello", "mono": 5517219537175, "utc": 1797107201446656032, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517218193494}
+{"kind": "hello", "mono": 5517219836126, "utc": 1797107201446954702, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517218900220}
+{"kind": "hello", "mono": 5517294058053, "utc": 1797107201521176750, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517293284652}
+{"kind": "hello", "mono": 5517294710838, "utc": 1797107201521829394, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517294118456}
+{"kind": "commit", "mono": 5517352578674, "utc": 1797107201579697421, "service": "chat", "value": ["d-ch-1-1-90b6341a-17", "3edb6a5d-f14e-4329-905f-7a9c27fb62d5"]}
+{"kind": "hello", "mono": 5517368907045, "utc": 1797107201596025832, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517368370548}
+{"kind": "hello", "mono": 5517369617838, "utc": 1797107201596736374, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517369193793}
+{"kind": "hello", "mono": 5517444113056, "utc": 1797107201671231923, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517443459640}
+{"kind": "hello", "mono": 5517445211635, "utc": 1797107201672330161, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517444282494}
+{"kind": "hello", "mono": 5517519312475, "utc": 1797107201746431332, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517518561514}
+{"kind": "hello", "mono": 5517520330795, "utc": 1797107201747449321, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517519384029}
+{"kind": "hello", "mono": 5517594168359, "utc": 1797107201821287036, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517593651237}
+{"kind": "hello", "mono": 5517594877790, "utc": 1797107201821996277, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517594469153}
+{"kind": "hello", "mono": 5517669611152, "utc": 1797107201896730009, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517668744326}
+{"kind": "hello", "mono": 5517670293913, "utc": 1797107201897412489, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517669658230}
+{"kind": "hello", "mono": 5517744401687, "utc": 1797107201971520474, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517743833450}
+{"kind": "hello", "mono": 5517745161009, "utc": 1797107201972279495, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517744732527}
+{"kind": "hello", "mono": 5517819567310, "utc": 1797107202046685976, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517818925465}
+{"kind": "hello", "mono": 5517820346474, "utc": 1797107202047465040, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517819815455}
+{"kind": "hello", "mono": 5517894487267, "utc": 1797107202121605873, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517894025350}
+{"kind": "hello", "mono": 5517895329787, "utc": 1797107202122448284, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517894890854}
+{"kind": "hello", "mono": 5517969699497, "utc": 1797107202196818174, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5517969106766}
+{"kind": "hello", "mono": 5517970456097, "utc": 1797107202197574563, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5517969968352}
+{"kind": "hello", "mono": 5518044726805, "utc": 1797107202271845352, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518044200157}
+{"kind": "hello", "mono": 5518045394909, "utc": 1797107202272514046, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518045029994}
+{"kind": "hello", "mono": 5518119649335, "utc": 1797107202346767861, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518119276375}
+{"kind": "hello", "mono": 5518120437985, "utc": 1797107202347556511, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518120103677}
+{"kind": "hello", "mono": 5518194892105, "utc": 1797107202422010752, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518194362291}
+{"kind": "hello", "mono": 5518195573744, "utc": 1797107202422692230, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518195178943}
+{"kind": "hello", "mono": 5518269970755, "utc": 1797107202497089412, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518269458444}
+{"kind": "hello", "mono": 5518270608001, "utc": 1797107202497726507, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518270253626}
+{"kind": "hello", "mono": 5518344993663, "utc": 1797107202572112260, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518344568616}
+{"kind": "hello", "mono": 5518345652018, "utc": 1797107202572770525, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518345326107}
+{"kind": "commit", "mono": 5518368793823, "utc": 1797107202595912830, "service": "chat", "value": ["d-ch-1-1-90b6341a-18", "daa1bfc3-8bef-4a47-83a7-044446efb821"]}
+{"kind": "hello", "mono": 5518420256291, "utc": 1797107202647374967, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518419667095}
+{"kind": "hello", "mono": 5518420829586, "utc": 1797107202647948153, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518420420188}
+{"kind": "hello", "mono": 5518495356594, "utc": 1797107202722475310, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518494753743}
+{"kind": "hello", "mono": 5518496035808, "utc": 1797107202723154515, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518495532033}
+{"kind": "hello", "mono": 5518570460766, "utc": 1797107202797579543, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518569852295}
+{"kind": "hello", "mono": 5518571059299, "utc": 1797107202798177805, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518570624413}
+{"kind": "hello", "mono": 5518645426384, "utc": 1797107202872545181, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518644936054}
+{"kind": "hello", "mono": 5518646139183, "utc": 1797107202873257720, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518645702041}
+{"kind": "hello", "mono": 5518720505470, "utc": 1797107202947624116, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518720020460}
+{"kind": "hello", "mono": 5518721189520, "utc": 1797107202948308017, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518720779203}
+{"kind": "hello", "mono": 5518795644603, "utc": 1797107203022763640, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518795123565}
+{"kind": "hello", "mono": 5518796272080, "utc": 1797107203023390677, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518795833758}
+{"kind": "hello", "mono": 5518870663714, "utc": 1797107203097782270, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518870229439}
+{"kind": "hello", "mono": 5518871354840, "utc": 1797107203098473327, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518870912119}
+{"kind": "hello", "mono": 5518945699916, "utc": 1797107203172818443, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5518945306348}
+{"kind": "hello", "mono": 5518946357981, "utc": 1797107203173476457, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5518945986253}
+{"kind": "hello", "mono": 5519020866355, "utc": 1797107203247984912, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519020423775}
+{"kind": "hello", "mono": 5519021426165, "utc": 1797107203248544652, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519021038077}
+{"kind": "hello", "mono": 5519095957311, "utc": 1797107203323075897, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519095532704}
+{"kind": "hello", "mono": 5519096569369, "utc": 1797107203323687935, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519096145193}
+{"kind": "hello", "mono": 5519171082949, "utc": 1797107203398201456, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519170619019}
+{"kind": "hello", "mono": 5519171637319, "utc": 1797107203398755845, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519171238230}
+{"kind": "hello", "mono": 5519246197291, "utc": 1797107203473316047, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519245706871}
+{"kind": "hello", "mono": 5519246707889, "utc": 1797107203473826385, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519246353985}
+{"kind": "hello", "mono": 5519321273947, "utc": 1797107203548392523, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519320815256}
+{"kind": "hello", "mono": 5519321877108, "utc": 1797107203548995685, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519321434308}
+{"kind": "commit", "mono": 5519391709992, "utc": 1797107203618828649, "service": "chat", "value": ["d-ch-1-1-90b6341a-19", "75d3768d-1825-483e-ac85-2e6e46594e94"]}
+{"kind": "hello", "mono": 5519396267149, "utc": 1797107203623385626, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519395894180}
+{"kind": "hello", "mono": 5519396818393, "utc": 1797107203623936889, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519396510095}
+{"kind": "hello", "mono": 5519471471089, "utc": 1797107203698589936, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519470956503}
+{"kind": "hello", "mono": 5519472042701, "utc": 1797107203699161197, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519471629406}
+{"kind": "hello", "mono": 5519546555811, "utc": 1797107203773674598, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519546055883}
+{"kind": "hello", "mono": 5519547135360, "utc": 1797107203774253856, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519546715720}
+{"kind": "hello", "mono": 5519621501075, "utc": 1797107203848619651, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519621138414}
+{"kind": "hello", "mono": 5519622133100, "utc": 1797107203849251597, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519621785348}
+{"kind": "hello", "mono": 5519696757849, "utc": 1797107203923876676, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519696240518}
+{"kind": "hello", "mono": 5519697319693, "utc": 1797107203924438259, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519696865591}
+{"kind": "hello", "mono": 5519772850325, "utc": 1797107203999969202, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519771942773}
+{"kind": "hello", "mono": 5519775635778, "utc": 1797107204002754345, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519771337708}
+{"kind": "hello", "mono": 5519847264619, "utc": 1797107204074383466, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519846437517}
+{"kind": "hello", "mono": 5519847448494, "utc": 1797107204074567010, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519847034517}
+{"kind": "hello", "mono": 5519922150369, "utc": 1797107204149269116, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519921522141}
+{"kind": "hello", "mono": 5519922669664, "utc": 1797107204149788160, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519922206665}
+{"kind": "hello", "mono": 5519997156466, "utc": 1797107204224275122, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5519996604600}
+{"kind": "hello", "mono": 5519997766260, "utc": 1797107204224884846, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5519997338427}
+{"kind": "hello", "mono": 5520072319248, "utc": 1797107204299438015, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520071708813}
+{"kind": "hello", "mono": 5520073302200, "utc": 1797107204300420696, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520072428643}
+{"kind": "hello", "mono": 5520147849618, "utc": 1797107204374968405, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520147508899}
+{"kind": "hello", "mono": 5520162582826, "utc": 1797107204389701413, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520146791533}
+{"kind": "hello", "mono": 5520223100651, "utc": 1797107204450219308, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520222587819}
+{"kind": "hello", "mono": 5520223283735, "utc": 1797107204450402301, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520221882156}
+{"kind": "hello", "mono": 5520297415954, "utc": 1797107204524534470, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520296966821}
+{"kind": "hello", "mono": 5520298034685, "utc": 1797107204525153201, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520297665252}
+{"kind": "hello", "mono": 5520372573003, "utc": 1797107204599691860, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520372063778}
+{"kind": "hello", "mono": 5520373179328, "utc": 1797107204600297815, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520372764623}
+{"kind": "commit", "mono": 5520421260585, "utc": 1797107204648379372, "service": "chat", "value": ["d-ch-1-1-90b6341a-20", "3397c8e4-6546-4cce-908c-a13cd21411ae"]}
+{"kind": "hello", "mono": 5520447738368, "utc": 1797107204674857115, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520447137251}
+{"kind": "hello", "mono": 5520448295824, "utc": 1797107204675414400, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520447842343}
+{"kind": "hello", "mono": 5520522819806, "utc": 1797107204749938613, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520522233687}
+{"kind": "hello", "mono": 5520523372683, "utc": 1797107204750491169, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520522921066}
+{"kind": "hello", "mono": 5520598416929, "utc": 1797107204825535896, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520597328276}
+{"kind": "hello", "mono": 5520598606044, "utc": 1797107204825724600, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520597995227}
+{"kind": "hello", "mono": 5520673258206, "utc": 1797107204900376973, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520672435633}
+{"kind": "hello", "mono": 5520673517662, "utc": 1797107204900636249, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520673026842}
+{"kind": "hello", "mono": 5520748173704, "utc": 1797107204975292631, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520747528324}
+{"kind": "hello", "mono": 5520748760615, "utc": 1797107204975879111, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520748251690}
+{"kind": "hello", "mono": 5520823249599, "utc": 1797107205050368356, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520822626410}
+{"kind": "hello", "mono": 5520823830419, "utc": 1797107205050948955, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520823343205}
+{"kind": "hello", "mono": 5520898394867, "utc": 1797107205125513463, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520897710515}
+{"kind": "hello", "mono": 5520898905154, "utc": 1797107205126023670, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520898459628}
+{"kind": "hello", "mono": 5520973684126, "utc": 1797107205200802943, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5520972795539}
+{"kind": "hello", "mono": 5520974339105, "utc": 1797107205201457701, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5520973753496}
+{"kind": "hello", "mono": 5521049326474, "utc": 1797107205276445261, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521048834563}
+{"kind": "hello", "mono": 5521062639548, "utc": 1797107205289758014, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521047932301}
+{"kind": "hello", "mono": 5521123482505, "utc": 1797107205350601142, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521123026850}
+{"kind": "hello", "mono": 5521124379508, "utc": 1797107205351497974, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521123911309}
+{"kind": "hello", "mono": 5521198762798, "utc": 1797107205425881735, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521198122777}
+{"kind": "hello", "mono": 5521199449737, "utc": 1797107205426568263, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521198994933}
+{"kind": "hello", "mono": 5521276363760, "utc": 1797107205503482627, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521273218840}
+{"kind": "hello", "mono": 5521276667420, "utc": 1797107205503785986, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521274031124}
+{"kind": "hello", "mono": 5521349580820, "utc": 1797107205576699657, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521348430562}
+{"kind": "hello", "mono": 5521350176708, "utc": 1797107205577295294, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521349631174}
+{"kind": "hello", "mono": 5521424216193, "utc": 1797107205651335060, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521423482637}
+{"kind": "hello", "mono": 5521425173789, "utc": 1797107205652292376, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521424718215}
+{"kind": "hello", "mono": 5521499226374, "utc": 1797107205726345151, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521498578120}
+{"kind": "hello", "mono": 5521500175405, "utc": 1797107205727293921, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521499794029}
+{"kind": "hello", "mono": 5521574325137, "utc": 1797107205801443894, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521573674825}
+{"kind": "hello", "mono": 5521575727227, "utc": 1797107205802845723, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521574869558}
+{"kind": "hello", "mono": 5521649373623, "utc": 1797107205876492510, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521648771122}
+{"kind": "hello", "mono": 5521650310079, "utc": 1797107205877428566, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521649944794}
+{"kind": "hello", "mono": 5521724467501, "utc": 1797107205951586178, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521723861735}
+{"kind": "hello", "mono": 5521725455507, "utc": 1797107205952574063, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521725033826}
+{"kind": "hello", "mono": 5521799416761, "utc": 1797107206026535498, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521798939015}
+{"kind": "hello", "mono": 5521800469035, "utc": 1797107206027587602, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521800109170}
+{"kind": "hello", "mono": 5521874606582, "utc": 1797107206101725409, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521874037654}
+{"kind": "hello", "mono": 5521875556043, "utc": 1797107206102674519, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521875185097}
+{"kind": "hello", "mono": 5521949488527, "utc": 1797107206176607044, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5521949117732}
+{"kind": "hello", "mono": 5521950577060, "utc": 1797107206177695526, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5521950259113}
+{"kind": "hello", "mono": 5522024537424, "utc": 1797107206251655950, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522024198929}
+{"kind": "hello", "mono": 5522025630043, "utc": 1797107206252748540, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522025333397}
+{"kind": "hello", "mono": 5522099700885, "utc": 1797107206326819381, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522099306635}
+{"kind": "hello", "mono": 5522100735153, "utc": 1797107206327853649, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522100409582}
+{"kind": "hello", "mono": 5522174789867, "utc": 1797107206401908414, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522174392061}
+{"kind": "hello", "mono": 5522175789202, "utc": 1797107206402907698, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522175485472}
+{"kind": "hello", "mono": 5522250270231, "utc": 1797107206477388887, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522249501278}
+{"kind": "hello", "mono": 5522251091051, "utc": 1797107206478209587, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522250572989}
+{"kind": "hello", "mono": 5522325050836, "utc": 1797107206552169683, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522324587978}
+{"kind": "hello", "mono": 5522325992793, "utc": 1797107206553111269, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522325665609}
+{"kind": "hello", "mono": 5522400039327, "utc": 1797107206627157854, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522399665997}
+{"kind": "hello", "mono": 5522401079188, "utc": 1797107206628197694, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522400739551}
+{"kind": "hello", "mono": 5522475182613, "utc": 1797107206702301150, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522474745333}
+{"kind": "hello", "mono": 5522476181505, "utc": 1797107206703300021, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522475820219}
+{"kind": "hello", "mono": 5522550475505, "utc": 1797107206777595464, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522549846705}
+{"kind": "hello", "mono": 5522551328936, "utc": 1797107206778447483, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522550898458}
+{"kind": "hello", "mono": 5522625550262, "utc": 1797107206852669099, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522624949135}
+{"kind": "hello", "mono": 5522626407631, "utc": 1797107206853526117, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522625978406}
+{"kind": "hello", "mono": 5522700627071, "utc": 1797107206927745808, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522700039529}
+{"kind": "hello", "mono": 5522703304411, "utc": 1797107206930422978, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522701034716}
+{"kind": "hello", "mono": 5522777327756, "utc": 1797107207004446503, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522776113128}
+{"kind": "hello", "mono": 5522778249806, "utc": 1797107207005368483, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522775136375}
+{"kind": "hello", "mono": 5522850924246, "utc": 1797107207078043103, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522850237277}
+{"kind": "hello", "mono": 5522851668673, "utc": 1797107207078787580, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522851203420}
+{"kind": "hello", "mono": 5522927157667, "utc": 1797107207154276353, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5522926298713}
+{"kind": "hello", "mono": 5522927335290, "utc": 1797107207154453816, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5522925323794}
+{"kind": "hello", "mono": 5523001420376, "utc": 1797107207228539243, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523000420310}
+{"kind": "hello", "mono": 5523002326859, "utc": 1797107207229445556, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523001484998}
+{"kind": "hello", "mono": 5523076421674, "utc": 1797107207303540441, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523075516025}
+{"kind": "hello", "mono": 5523077334659, "utc": 1797107207304453255, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523076575012}
+{"kind": "hello", "mono": 5523151297158, "utc": 1797107207378415935, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523150606663}
+{"kind": "hello", "mono": 5523152218204, "utc": 1797107207379336770, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523151650751}
+{"kind": "hello", "mono": 5523226414842, "utc": 1797107207453533639, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523225694841}
+{"kind": "hello", "mono": 5523227309302, "utc": 1797107207454427999, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523226681111}
+{"kind": "hello", "mono": 5523302278026, "utc": 1797107207529396783, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523301761607}
+{"kind": "hello", "mono": 5523302561107, "utc": 1797107207529679654, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523300772023}
+{"kind": "hello", "mono": 5523376897407, "utc": 1797107207604016224, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523375873126}
+{"kind": "hello", "mono": 5523377511389, "utc": 1797107207604629955, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523376960996}
+{"kind": "hello", "mono": 5523452438798, "utc": 1797107207679557565, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523452024631}
+{"kind": "hello", "mono": 5523455235286, "utc": 1797107207682353833, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523450961948}
+{"kind": "hello", "mono": 5523526756366, "utc": 1797107207753875253, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523526038840}
+{"kind": "hello", "mono": 5523528057807, "utc": 1797107207755176543, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523527104939}
+{"kind": "hello", "mono": 5523601737125, "utc": 1797107207828856082, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523601131368}
+{"kind": "hello", "mono": 5523602597519, "utc": 1797107207829716045, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523602181548}
+{"kind": "hello", "mono": 5523676805428, "utc": 1797107207903924185, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523676228666}
+{"kind": "hello", "mono": 5523677638230, "utc": 1797107207904756807, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523677258177}
+{"kind": "hello", "mono": 5523751793278, "utc": 1797107207978912005, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523751315522}
+{"kind": "hello", "mono": 5523752676855, "utc": 1797107207979795362, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523752337830}
+{"kind": "hello", "mono": 5523826726059, "utc": 1797107208053844526, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523826395349}
+{"kind": "hello", "mono": 5523827705998, "utc": 1797107208054824474, "host": "mongo-node-3:27017", "primary": false, "set": "rs0", "started": 5523827412698}
+{"kind": "hello", "mono": 5523903074745, "utc": 1797107208130193882, "host": "pixels-nosqldb:27017", "primary": false, "set": "rs0", "started": 5523902085910}
+{"kind": "hello", "mono": 5523904155332, "utc": 1797107208131273908, "host": "mongo-node-3:27017", "primary": true, "set": "rs0", "started": 5523902498674}
+{"kind": "commit", "mono": 5523914096380, "utc": 1797107208141215047, "service": "chat", "value": ["d-ch-1-1-90b6341a-21", "6eea07c4-840d-4cc1-8ca6-ed7ea5abdc45"]}
+{"kind": "commit", "mono": 5524940497562, "utc": 1797107209167616418, "service": "chat", "value": ["d-ch-1-1-90b6341a-22", "1fa8132a-2ce4-465b-ba8e-792dbdc7ceb6"]}
+{"kind": "commit", "mono": 5525959456293, "utc": 1797107210186575170, "service": "chat", "value": ["d-ch-1-1-90b6341a-23", "1d956670-0b20-4da8-9526-705604a98b80"]}
+{"kind": "commit", "mono": 5527007119993, "utc": 1797107211234238760, "service": "chat", "value": ["d-ch-1-1-90b6341a-24", "d5452a94-5f3f-4627-9bcc-8bfc0b0add22"]}
+{"kind": "commit", "mono": 5528026507760, "utc": 1797107212253626517, "service": "chat", "value": ["d-ch-1-1-90b6341a-25", "5a95a128-f66b-43c7-b4fe-be5e4d12fd8d"]}
+{"kind": "commit", "mono": 5529070650635, "utc": 1797107213297769522, "service": "chat", "value": ["d-ch-1-1-90b6341a-26", "ac0dd187-e8d9-4845-aff2-8adfc715d427"]}
+{"kind": "commit", "mono": 5530088764274, "utc": 1797107214315883261, "service": "chat", "value": ["d-ch-1-1-90b6341a-27", "18a156ea-a49d-4da5-82e9-68b60ac918f7"]}
+{"kind": "commit", "mono": 5531121371156, "utc": 1797107215348489934, "service": "chat", "value": ["d-ch-1-1-90b6341a-28", "5d335de5-bac2-4242-8c7f-968bf3447b6c"]}
+{"kind": "commit", "mono": 5532139130063, "utc": 1797107216366248910, "service": "chat", "value": ["d-ch-1-1-90b6341a-29", "a7b3a0a7-ade8-46cf-874e-e8d9d867ba3d"]}
+{"kind": "commit", "mono": 5533181960341, "utc": 1797107217409079528, "service": "chat", "value": ["d-ch-1-1-90b6341a-30", "4c7bddf3-3b43-47b8-8331-638efee9d502"]}
+{"kind": "commit", "mono": 5534204552199, "utc": 1797107218431670936, "service": "chat", "value": ["d-ch-1-1-90b6341a-31", "815b6075-7ac8-482f-80f1-0192f16c1f6e"]}
+{"kind": "commit", "mono": 5535266650074, "utc": 1797107219493768871, "service": "chat", "value": ["d-ch-1-1-90b6341a-32", "f795bde7-3186-4a12-acf8-cc5e7ed455a1"]}
+{"kind": "commit", "mono": 5536286981071, "utc": 1797107220514099848, "service": "chat", "value": ["d-ch-1-1-90b6341a-33", "23b1d793-97a9-42e6-b90d-0b8473a54ef8"]}
+{"kind": "commit", "mono": 5537310963172, "utc": 1797107221538081950, "service": "chat", "value": ["d-ch-1-1-90b6341a-34", "61843278-4663-43ba-89a1-29ffa3b1daec"]}
+{"kind": "commit", "mono": 5538330515710, "utc": 1797107222557634467, "service": "chat", "value": ["d-ch-1-1-90b6341a-35", "9c0170d7-e82d-49bd-9097-c4f12bec53ed"]}
+{"kind": "commit", "mono": 5539353649090, "utc": 1797107223580767887, "service": "chat", "value": ["d-ch-1-1-90b6341a-36", "cfb14fe1-0bb3-4fa7-93b6-7e85b5458e40"]}
+{"kind": "commit", "mono": 5540379092763, "utc": 1797107224606211610, "service": "chat", "value": ["d-ch-1-1-90b6341a-37", "a248f89c-6e43-49eb-b14f-880eea4392e1"]}
+{"kind": "commit", "mono": 5541402200579, "utc": 1797107225629319356, "service": "chat", "value": ["d-ch-1-1-90b6341a-38", "b9818d94-f4a9-480d-9ff8-895f1aab9740"]}
+{"kind": "commit", "mono": 5542428253737, "utc": 1797107226655372504, "service": "chat", "value": ["d-ch-1-1-90b6341a-39", "cef47447-0386-419d-a14b-e4c496aee4fd"]}
+{"kind": "commit", "mono": 5543456993807, "utc": 1797107227684112583, "service": "chat", "value": ["d-ch-1-1-90b6341a-40", "5fad3b90-70f9-46a9-9620-3271133f41f4"]}
+{"kind": "commit", "mono": 5544511118967, "utc": 1797107228738237834, "service": "chat", "value": ["d-ch-1-1-90b6341a-41", "e4aad627-f4b3-45a0-8c65-75cea8265079"]}
+{"kind": "commit", "mono": 5545577542666, "utc": 1797107229804661463, "service": "chat", "value": ["d-ch-1-1-90b6341a-42", "dfc933e6-e28b-4efc-8fda-5c8516d99bba"]}
+{"kind": "commit", "mono": 5546597067560, "utc": 1797107230824186387, "service": "chat", "value": ["d-ch-1-1-90b6341a-43", "046b9022-df5f-4e47-a97c-a901a0d11f2f"]}
+{"kind": "commit", "mono": 5547625309500, "utc": 1797107231852428297, "service": "chat", "value": ["d-ch-1-1-90b6341a-44", "eb83cbc8-a9a0-4074-89e9-464e225af622"]}
+{"kind": "commit", "mono": 5548647498772, "utc": 1797107232874617629, "service": "chat", "value": ["d-ch-1-1-90b6341a-45", "cb68d7e5-5124-498e-beea-e1a9700bd632"]}
+{"kind": "commit", "mono": 5549681308669, "utc": 1797107233908427456, "service": "chat", "value": ["d-ch-1-1-90b6341a-46", "93026fd0-fe54-4c91-a3d0-46a63ef8687c"]}
+{"kind": "commit", "mono": 5550700216635, "utc": 1797107234927335412, "service": "chat", "value": ["d-ch-1-1-90b6341a-47", "a1cf7d61-ca5d-4505-af53-1c3bd1578385"]}
+{"kind": "commit", "mono": 5551759632659, "utc": 1797107235986751526, "service": "chat", "value": ["d-ch-1-1-90b6341a-48", "763b595e-f5fa-42d6-a10b-957e434c3120"]}
+{"kind": "commit", "mono": 5552780347751, "utc": 1797107237007466608, "service": "chat", "value": ["d-ch-1-1-90b6341a-49", "87077c2b-7088-4824-98ca-f735af41ca9b"]}
+{"kind": "commit", "mono": 5553810693504, "utc": 1797107238037812241, "service": "chat", "value": ["d-ch-1-1-90b6341a-50", "c239e91f-64e2-40e9-ab90-b5f1562ad8f6"]}
+{"kind": "commit", "mono": 5554828046130, "utc": 1797107239055164997, "service": "chat", "value": ["d-ch-1-1-90b6341a-51", "5de6474c-4c4c-44be-9fb9-4f160b61cfa8"]}
+{"kind": "commit", "mono": 5555856725495, "utc": 1797107240083844312, "service": "chat", "value": ["d-ch-1-1-90b6341a-52", "2bb7e271-635c-4435-9a34-24a825e990f2"]}
+{"kind": "commit", "mono": 5556882963870, "utc": 1797107241110082947, "service": "chat", "value": ["d-ch-1-1-90b6341a-53", "6d04273e-cb25-4bf4-82d9-07819840ceed"]}
+{"kind": "commit", "mono": 5557903078677, "utc": 1797107242130197534, "service": "chat", "value": ["d-ch-1-1-90b6341a-54", "6ac55a28-28d8-4098-b343-ab77d1476c6b"]}
+{"kind": "commit", "mono": 5558922859908, "utc": 1797107243149978725, "service": "chat", "value": ["d-ch-1-1-90b6341a-55", "0a94c3c5-426c-4dd2-a1cd-2f3eebd112a6"]}
+{"kind": "reintegrated", "mono": 5563073412525, "utc": 1797107247300531282, "host": "mongo-node-2:27017", "optime_lag_s": 0.0}
+{"kind": "final", "mono": 5563118549629, "utc": 1797107247345668446, "label": "drained", "values": {"chat": [["d-ch-1-1-90b6341a-0", "dcb10fce-7ae0-4540-8338-272617982760"], ["d-ch-1-1-90b6341a-1", "b8cbd88b-f3f8-4430-ab27-300cc7aba63d"], ["d-ch-1-1-90b6341a-10", "821cddea-2300-4d1e-bf0e-3033fda001e6"], ["d-ch-1-1-90b6341a-11", "2ad4d49b-05df-4e72-b083-aea808c0d399"], ["d-ch-1-1-90b6341a-12", "7a07e69f-1b9c-47d0-88cc-2a7142f1ee31"], ["d-ch-1-1-90b6341a-13", "92c0ca11-c790-421e-ad2c-b2ce40986a2b"], ["d-ch-1-1-90b6341a-14", "c92840c8-8fc4-4b9f-a38e-3a916c23f0ac"], ["d-ch-1-1-90b6341a-15", "f1491db8-857e-4b8d-b249-094120eb5477"], ["d-ch-1-1-90b6341a-16", "cd7cdb2e-a1b4-47d9-8711-a7bbc03bcb2e"], ["d-ch-1-1-90b6341a-17", "3edb6a5d-f14e-4329-905f-7a9c27fb62d5"], ["d-ch-1-1-90b6341a-18", "daa1bfc3-8bef-4a47-83a7-044446efb821"], ["d-ch-1-1-90b6341a-19", "75d3768d-1825-483e-ac85-2e6e46594e94"], ["d-ch-1-1-90b6341a-2", "58703693-271c-4f68-9c67-dc569bb8cbea"], ["d-ch-1-1-90b6341a-20", "3397c8e4-6546-4cce-908c-a13cd21411ae"], ["d-ch-1-1-90b6341a-21", "6eea07c4-840d-4cc1-8ca6-ed7ea5abdc45"], ["d-ch-1-1-90b6341a-22", "1fa8132a-2ce4-465b-ba8e-792dbdc7ceb6"], ["d-ch-1-1-90b6341a-23", "1d956670-0b20-4da8-9526-705604a98b80"], ["d-ch-1-1-90b6341a-24", "d5452a94-5f3f-4627-9bcc-8bfc0b0add22"], ["d-ch-1-1-90b6341a-25", "5a95a128-f66b-43c7-b4fe-be5e4d12fd8d"], ["d-ch-1-1-90b6341a-26", "ac0dd187-e8d9-4845-aff2-8adfc715d427"], ["d-ch-1-1-90b6341a-27", "18a156ea-a49d-4da5-82e9-68b60ac918f7"], ["d-ch-1-1-90b6341a-28", "5d335de5-bac2-4242-8c7f-968bf3447b6c"], ["d-ch-1-1-90b6341a-29", "a7b3a0a7-ade8-46cf-874e-e8d9d867ba3d"], ["d-ch-1-1-90b6341a-3", "5bf1f6af-dd24-402d-ad18-7a598a4e03b3"], ["d-ch-1-1-90b6341a-30", "4c7bddf3-3b43-47b8-8331-638efee9d502"], ["d-ch-1-1-90b6341a-31", "815b6075-7ac8-482f-80f1-0192f16c1f6e"], ["d-ch-1-1-90b6341a-32", "f795bde7-3186-4a12-acf8-cc5e7ed455a1"], ["d-ch-1-1-90b6341a-33", "23b1d793-97a9-42e6-b90d-0b8473a54ef8"], ["d-ch-1-1-90b6341a-34", "61843278-4663-43ba-89a1-29ffa3b1daec"], ["d-ch-1-1-90b6341a-35", "9c0170d7-e82d-49bd-9097-c4f12bec53ed"], ["d-ch-1-1-90b6341a-36", "cfb14fe1-0bb3-4fa7-93b6-7e85b5458e40"], ["d-ch-1-1-90b6341a-37", "a248f89c-6e43-49eb-b14f-880eea4392e1"], ["d-ch-1-1-90b6341a-38", "b9818d94-f4a9-480d-9ff8-895f1aab9740"], ["d-ch-1-1-90b6341a-39", "cef47447-0386-419d-a14b-e4c496aee4fd"], ["d-ch-1-1-90b6341a-4", "11968869-ab0f-424f-96b6-35b9d2f512bf"], ["d-ch-1-1-90b6341a-40", "5fad3b90-70f9-46a9-9620-3271133f41f4"], ["d-ch-1-1-90b6341a-41", "e4aad627-f4b3-45a0-8c65-75cea8265079"], ["d-ch-1-1-90b6341a-42", "dfc933e6-e28b-4efc-8fda-5c8516d99bba"], ["d-ch-1-1-90b6341a-43", "046b9022-df5f-4e47-a97c-a901a0d11f2f"], ["d-ch-1-1-90b6341a-44", "eb83cbc8-a9a0-4074-89e9-464e225af622"], ["d-ch-1-1-90b6341a-45", "cb68d7e5-5124-498e-beea-e1a9700bd632"], ["d-ch-1-1-90b6341a-46", "93026fd0-fe54-4c91-a3d0-46a63ef8687c"], ["d-ch-1-1-90b6341a-47", "a1cf7d61-ca5d-4505-af53-1c3bd1578385"], ["d-ch-1-1-90b6341a-48", "763b595e-f5fa-42d6-a10b-957e434c3120"], ["d-ch-1-1-90b6341a-49", "87077c2b-7088-4824-98ca-f735af41ca9b"], ["d-ch-1-1-90b6341a-5", "4485eb40-4e8e-435c-95bd-27895ad94649"], ["d-ch-1-1-90b6341a-50", "c239e91f-64e2-40e9-ab90-b5f1562ad8f6"], ["d-ch-1-1-90b6341a-51", "5de6474c-4c4c-44be-9fb9-4f160b61cfa8"], ["d-ch-1-1-90b6341a-52", "2bb7e271-635c-4435-9a34-24a825e990f2"], ["d-ch-1-1-90b6341a-53", "6d04273e-cb25-4bf4-82d9-07819840ceed"], ["d-ch-1-1-90b6341a-54", "6ac55a28-28d8-4098-b343-ab77d1476c6b"], ["d-ch-1-1-90b6341a-55", "0a94c3c5-426c-4dd2-a1cd-2f3eebd112a6"], ["d-ch-1-1-90b6341a-6", "3396df6f-8d00-4d65-a2af-b8d8eeb4ab59"], ["d-ch-1-1-90b6341a-7", "f7a676d3-88e6-40f7-9d16-d592727d5e20"], ["d-ch-1-1-90b6341a-8", "3790e8e7-1474-4945-9f56-2d1d5e1596a6"], ["d-ch-1-1-90b6341a-9", "31c73895-7549-48de-b45f-803f08e00aec"]]}}

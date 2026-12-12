@@ -1,0 +1,27 @@
+notification-db
+web-ssr
+mongo-keyfile-init
+mongo-node-2
+mongo-node-3
+rabbitmq
+notification-api
+pixels-nosqldb
+mongo-rs-init
+pixels-api
+canvas-db
+pizarra-api
+user-db
+auth-api
+chat-api
+board-db
+collaboration-api
+gateway
+pixels-ui
+reverse-proxy
+message-worker
+PASS bindings exclusivamente loopback e interno MongoDB
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       737Mi        13Gi       4.1Mi       1.6Gi        14Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       123G  2.9G  121G   3% /

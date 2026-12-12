@@ -1,0 +1,28 @@
+PROMPT 06.1 | Correcciones dirigidas de R3
+Fuente previa a edición: R3-REVISION-INDEPENDIENTE.md, 413 líneas, §§7, 10–15.
+Rama feat/p4-Marlon-tarea, base c1557b80b43a3092bb347a975adeed18074e8212.
+
+Trazabilidad y criterio de aceptación antes de la implementación
+C1 | P1-01 | db.rs, db/worker.rs y pruebas Pixels | Separar espera y reintento. Rechazar antes de pintar o difundir cuando la capacidad o la antigüedad indiquen saturación. Una operación con más de 20 s en cola conserva el primer intento y el FIFO. Bloquea D y k6.
+C2 | P2-07 | db.rs, db/worker.rs, routes.rs y main.rs | Obtener contadores y antigüedad de la cabeza por un endpoint interno. Separar obsolescencia de transitorios. Reconstruir admisión, primer intento y confirmación, con lectura de mayoría para el contraste. Bloquea RTO/RPO de Pixels.
+C3 | P2-03 | security-tests/s3_segmentacion.py | Modo R3 explícito con membresía exacta, reglas TCP y egreso sobre tres nodos. Conservar la expectativa histórica por defecto. Bloquea la regresión S1–S5.
+C4 | P2-06 | docker-compose.r3-control.yml, modelo Compose y bootstrap parametrizado | Control A con un miembro de rs0, misma versión, imagen de Pixels bloqueada, keyfile y caché/límites por nodo equivalentes. Conservar A0. Bloquea A/B/C/D.
+C5 | P2-01 | db.rs, db/worker.rs, models.rs, routes.rs | Reservar bloqueo permanente a credenciales y configuración inválidas. Verificar 85, 117 y 276 como recuperables con backoff. Exponer estado sin cambiar liveness HTTP 200. Bloquea T10.
+C6 | P2-05 | mongo/r3/README.md y verificador | Preparar índices antes de degradar. Identificar por etiquetas, operar sobre contenedores concretos y recuperar el nodo en finally sin ejecutar Compose con dependencias. Bloquea C y D.
+C7 | P2-04 | ChatService/ChatMessageRepository o verificador equivalente | La búsqueda idempotente solo confirma duplicados visibles con mayoría. Opcional según auditoría, condiciona el criterio de RPO de Chat.
+P2-02 se revalida de forma preliminar con SIGKILL y una operación pendiente. P2-08 se evalúa sin cambiar el orden ni la durabilidad. Las mediciones definitivas y las mejoras P3 fuera de las correcciones dirigidas quedan para fases posteriores.
+
+Ejecución y resultados
+PASS — Rust 1.94.1. cargo check --locked, cargo test --locked (17 unitarias), cargo clippy --locked --all-targets y build optimizado bloqueado por Cargo.lock. El formato de archivos R3 pasó con rustfmt. cargo fmt global identificó diferencias históricas en config.rs y models.rs.
+PASS — MongoDB real. Dos tests Rust ignored se ejecutaron individualmente contra rs0: replay obsoleto y flush FIFO de 100 registros.
+PASS — ChatR3IntegrationTest y CircuitBreakerR4Test con Maven/Java 21. Para SIGKILL de Chat, véase r3-chat-sigkill.txt.
+PASS — Verificador del modelo Compose PSS y paridad del control A. A arrancó un miembro y verificó su identidad, RBAC y configuración majority. Modelo A0 config --quiet y config --services, 17 servicios.
+PASS — Revisión de políticas estáticas de S3 histórico y R3. El smoke separado ejecutó security-tests/r3_mongo_cluster.py --context desktop-linux --project p4r3cluster --mongo-only.
+PASS pixels-nosqldb · red interna, sin puertos publicados, keyfile 999:999:0400
+PASS mongo-node-2 · red interna, sin puertos publicados, keyfile 999:999:0400
+PASS mongo-node-3 · red interna, sin puertos publicados, keyfile 999:999:0400
+NOT RUN alcance TCP desde APIs y servicios ajenos (requiere el stack integrado)
+NOT RUN — S1–S5 en el stack integrado. Docker Desktop agotó su pool IPv4 para un stack adicional. El control A de MongoDB usó un subnet de diagnóstico sin solapamiento. Los proyectos históricos quedaron fuera del alcance de estas operaciones.
+PASS — k6 0.54.0 inspect --execution-requirements con red none. constant-vus, duration 1m0s, gracefulStop 10s, avg/p(50)/p(95)/p(99).
+PASS — Tres pruebas de análisis del banco y sintaxis Python/Bash. NOT RUN piloto integrado y matriz definitiva.
+PASS — Los tres contenedores de MongoDB de p4r3cluster quedaron healthy y ambos jobs de bootstrap en código 0.

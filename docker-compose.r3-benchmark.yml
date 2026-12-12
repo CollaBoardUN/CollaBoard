@@ -1,0 +1,19 @@
+# Último override para A0–D, únicamente en la VM de laboratorio.
+# !override sustituye los puertos públicos del modelo base (Compose >= 2.24.4).
+services:
+  reverse-proxy:
+    ports: !override
+      - "127.0.0.1:${GATEWAY_PORT:-18088}:80"
+      - "127.0.0.1:${GATEWAY_TLS_PORT:-18443}:443"
+    labels:
+      org.collaboard.r3.benchmark: "v1"
+    environment:
+      LIMIT_CONN_PER_IP: "6000"
+      LIMIT_CONN_WS_PER_IP: "6000"
+  gateway:
+    labels:
+      org.collaboard.r3.benchmark: "v1"
+    environment:
+      RATE_LIMIT_API: "20000r/s"
+      RATE_LIMIT_API_BURST: "6000"
+      LIMIT_CONN_WS_PER_IP: "6000"

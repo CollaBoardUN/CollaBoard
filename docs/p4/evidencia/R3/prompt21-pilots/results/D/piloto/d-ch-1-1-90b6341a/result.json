@@ -1,0 +1,103 @@
+{
+  "status": "COMPLETE",
+  "run": "d-ch-1-1-90b6341a",
+  "condition": "D",
+  "workload": "chat",
+  "repetition": 1,
+  "vus": 1,
+  "chat_vus": 1,
+  "gateway_probe": null,
+  "window_s": 60,
+  "warmup_s": 15,
+  "scenario_starts_ms": {
+    "chat": 1797107183882
+  },
+  "k6_exit": 0,
+  "advisory_latency_threshold_met": true,
+  "restart_detected": [],
+  "clock": {
+    "mono": 5499602843937,
+    "utc": 1797107183829962549,
+    "capture_ns": 1092
+  },
+  "clock_drift_ns": 151,
+  "t0": {
+    "utc": 1797107205651713089,
+    "mono": 5521424594477,
+    "signal": "SIGKILL",
+    "host": "mongo-node-2",
+    "command_started": {
+      "mono": 5521198018104,
+      "utc": 1797107205425136685,
+      "capture_ns": 992
+    },
+    "command_returned": {
+      "mono": 5521416293268,
+      "utc": 1797107205643411915,
+      "capture_ns": 1042
+    }
+  },
+  "t1": {
+    "kind": "hello",
+    "mono": 5523904155332,
+    "utc": 1797107208131273908,
+    "host": "mongo-node-3:27017",
+    "primary": true,
+    "set": "rs0",
+    "started": 5523902498674,
+    "resolution_bound_ms": 76.742634
+  },
+  "t4": {
+    "kind": "reintegrated",
+    "mono": 5563073412525,
+    "utc": 1797107247300531282,
+    "host": "mongo-node-2:27017",
+    "optime_lag_s": 0.0
+  },
+  "election_observed_ms": 2479.560855,
+  "reintegration_observed_ms": 41648.818048,
+  "queue": null,
+  "drain_ms": null,
+  "reconcile_ms": 100.649971,
+  "observer_streaming": true,
+  "resource_samples": 10,
+  "observer_resource_samples": 10,
+  "gateway_429": [],
+  "unclassified_429": [],
+  "services": {
+    "chat": {
+      "attempted": 56,
+      "statuses": {
+        "201": 56
+      },
+      "latency_ms": {
+        "avg": 75.3303980357143,
+        "p50": 25.6350695,
+        "p95": 65.29816249999999,
+        "p99": 1161.172852950007
+      },
+      "admitted": 56,
+      "admitted_per_s": 0.9333333333333333,
+      "durable_in_window_per_s_lower_bound": 0.9333333333333333,
+      "durable_final": 56,
+      "unconfirmed_sequences": [],
+      "duplicates": 0,
+      "stream_errors": [],
+      "first_confirmation": {
+        "kind": "commit",
+        "mono": 5523914096380,
+        "utc": 1797107208141215047,
+        "service": "chat",
+        "value": [
+          "d-ch-1-1-90b6341a-21",
+          "6eea07c4-840d-4cc1-8ca6-ed7ea5abdc45"
+        ]
+      },
+      "rto_observed_ms": 2489.501903,
+      "rto_valid": true,
+      "rpo_prefault_count": 21,
+      "rpo_absent_or_changed_sequences": []
+    }
+  },
+  "classification": "PRELIMINARY_NO_CREDIT_CONTROL"
+}

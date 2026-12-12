@@ -1,0 +1,3 @@
+v22.24.0
+k6 v0.54.0 (commit/baba871c8a, go1.23.1, linux/amd64)
+Docker Compose version v2.32.4

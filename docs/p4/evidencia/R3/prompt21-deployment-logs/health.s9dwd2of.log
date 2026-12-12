@@ -1,0 +1,75 @@
+ok
+NAME                               IMAGE                           COMMAND                  SERVICE              CREATED          STATUS                      PORTS
+p4r3cluster-auth-api-1             p4r3cluster-auth-api            "/app/auth-service"      auth-api             9 minutes ago    Up 9 minutes (healthy)      8001/tcp
+p4r3cluster-board-db-1             postgres:16-alpine              "docker-entrypoint.s…"   board-db             9 minutes ago    Up 9 minutes (healthy)      5432/tcp
+p4r3cluster-canvas-db-1            postgres:16-alpine              "docker-entrypoint.s…"   canvas-db            9 minutes ago    Up 9 minutes (healthy)      5432/tcp
+p4r3cluster-chat-api-1             p4r3cluster-chat-api            "java -jar /app/chat…"   chat-api             9 minutes ago    Up 22 seconds (healthy)     8090/tcp
+p4r3cluster-collaboration-api-1    p4r3cluster-collaboration-api   "sh -c 'alembic upgr…"   collaboration-api    31 seconds ago   Up 29 seconds (healthy)     8000/tcp
+p4r3cluster-gateway-1              p4r3cluster-gateway             "/docker-entrypoint.…"   gateway              9 minutes ago    Up 11 seconds (healthy)     80/tcp, 8081/tcp
+p4r3cluster-message-worker-1       p4r3cluster-message-worker      "dotnet Notification…"   message-worker       9 minutes ago    Up 23 seconds               
+p4r3cluster-mongo-keyfile-init-1   mongo:7.0.43                    "timeout -k 5s 45s b…"   mongo-keyfile-init   9 minutes ago    Exited (0) 30 seconds ago   
+p4r3cluster-mongo-node-2-1         mongo:7.0.43                    "docker-entrypoint.s…"   mongo-node-2         9 minutes ago    Up 9 minutes (healthy)      27017/tcp
+p4r3cluster-mongo-node-3-1         mongo:7.0.43                    "docker-entrypoint.s…"   mongo-node-3         9 minutes ago    Up 9 minutes (healthy)      27017/tcp
+p4r3cluster-mongo-rs-init-1        mongo:7.0.43                    "bash /opt/r3/rs-ini…"   mongo-rs-init        9 minutes ago    Exited (0) 22 seconds ago   
+p4r3cluster-notification-api-1     p4r3cluster-notification-api    "dotnet Notification…"   notification-api     9 minutes ago    Up 23 seconds               
+p4r3cluster-notification-db-1      postgres:16-alpine              "docker-entrypoint.s…"   notification-db      9 minutes ago    Up 9 minutes (healthy)      5432/tcp
+p4r3cluster-pixels-api-1           p4r3cluster-pixels-api          "/app/pixel-backend"     pixels-api           9 minutes ago    Up 21 seconds (healthy)     8000/tcp
+p4r3cluster-pixels-nosqldb-1       mongo:7.0.43                    "docker-entrypoint.s…"   pixels-nosqldb       9 minutes ago    Up 9 minutes (healthy)      27017/tcp
+p4r3cluster-pixels-ui-1            p4r3cluster-pixels-ui           "/docker-entrypoint.…"   pixels-ui            31 seconds ago   Up 30 seconds               80/tcp
+p4r3cluster-pizarra-api-1          p4r3cluster-pizarra-api         "sh -c 'alembic upgr…"   pizarra-api          31 seconds ago   Up 29 seconds (healthy)     8000/tcp
+p4r3cluster-rabbitmq-1             p4r3cluster-rabbitmq            "render-definitions.…"   rabbitmq             31 seconds ago   Up 29 seconds (healthy)     4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+p4r3cluster-reverse-proxy-1        p4r3cluster-reverse-proxy       "/docker-entrypoint.…"   reverse-proxy        9 minutes ago    Up 5 seconds (healthy)      127.0.0.1:18088->80/tcp, 127.0.0.1:18443->443/tcp
+p4r3cluster-user-db-1              postgres:16-alpine              "docker-entrypoint.s…"   user-db              9 minutes ago    Up 9 minutes (healthy)      5432/tcp
+p4r3cluster-web-ssr-1              p4r3cluster-web-ssr             "docker-entrypoint.s…"   web-ssr              9 minutes ago    Up 9 minutes (healthy)      3000/tcp
+[{"ID":"sha256:c7f66b1a78f45586bd2c9652d4a98985f165fd23003d023cb63ea951ef74f2f7","ContainerName":"p4r3cluster-chat-api-1","Repository":"p4r3cluster-chat-api","Tag":"latest","Platform":"linux/amd64","Size":361279276,"Created":"2026-12-12T19:31:33.513844357Z","LastTagTime":"2026-12-12T19:31:35.244679592Z"},{"ID":"sha256:1f995ad6fdb93244a1addab1b58f934a0bc2f5643c38e02f5e9d7f0c7d227a7b","ContainerName":"p4r3cluster-mongo-keyfile-init-1","Repository":"mongo","Tag":"7.0.43","Platform":"linux/amd64","Size":1179580678,"Created":"2026-10-02T01:32:10.380137062Z","LastTagTime":"2026-12-12T19:38:42.590679949Z"},{"ID":"sha256:5e7dc09185a5380c4750ebbfdae4f38662f349922506c0ce87bbe1c1b0b0d919","ContainerName":"p4r3cluster-collaboration-api-1","Repository":"p4r3cluster-collaboration-api","Tag":"latest","Platform":"linux/amd64","Size":298214195,"Created":"2026-12-12T19:47:37.47418165Z","LastTagTime":"2026-12-12T19:47:43.265844763Z"},{"ID":"sha256:34639c7658a0c2807b46f93a7fa1590039f83bebd9ea4cd06789ceae5b480b14","ContainerName":"p4r3cluster-pixels-api-1","Repository":"p4r3cluster-pixels-api","Tag":"latest","Platform":"linux/amd64","Size":32718247,"Created":"2026-12-12T19:38:28.246964301Z","LastTagTime":"2026-12-12T19:38:29.260204568Z"},{"ID":"sha256:ffac7d07c812b5f6b40402c7cd40dcfd527d7e4455dbb2bd872223f472e59227","ContainerName":"p4r3cluster-auth-api-1","Repository":"p4r3cluster-auth-api","Tag":"latest","Platform":"linux/amd64","Size":28695234,"Created":"2026-12-12T19:31:32.518450103Z","LastTagTime":"2026-12-12T19:31:34.193223705Z"},{"ID":"sha256:1f995ad6fdb93244a1addab1b58f934a0bc2f5643c38e02f5e9d7f0c7d227a7b","ContainerName":"p4r3cluster-mongo-node-3-1","Repository":"mongo","Tag":"7.0.43","Platform":"linux/amd64","Size":1179580678,"Created":"2026-10-02T01:32:10.380137062Z","LastTagTime":"2026-12-12T19:38:42.590679949Z"},{"ID":"sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6","ContainerName":"p4r3cluster-canvas-db-1","Repository":"postgres","Tag":"16-alpine","Platform":"linux/amd64","Size":434555544,"Created":"2026-12-08T01:21:57.948160943Z","LastTagTime":"2026-12-12T19:38:40.615224133Z"},{"ID":"sha256:144c6b26ac5849492163c79d037fe0056064f4342d8b587f762b141a020f2e03","ContainerName":"p4r3cluster-web-ssr-1","Repository":"p4r3cluster-web-ssr","Tag":"latest","Platform":"linux/amd64","Size":336695547,"Created":"2026-12-12T19:36:10.803937297Z","LastTagTime":"2026-12-12T19:36:14.870430154Z"},{"ID":"sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6","ContainerName":"p4r3cluster-board-db-1","Repository":"postgres","Tag":"16-alpine","Platform":"linux/amd64","Size":434555544,"Created":"2026-12-08T01:21:57.948160943Z","LastTagTime":"2026-12-12T19:38:40.615224133Z"},{"ID":"sha256:bfcebe089b9240b8815a7f8fdfea450d4484a35100fe5830948a587ae17502bf","ContainerName":"p4r3cluster-notification-api-1","Repository":"p4r3cluster-notification-api","Tag":"latest","Platform":"linux/amd64","Size":325979548,"Created":"2026-12-12T19:32:18.750370626Z","LastTagTime":"2026-12-12T19:32:19.332391999Z"},{"ID":"sha256:2bf9a66f0205767c69bf72a427c6bdf7ac4c9ece9cda589fed0ca02ea7dcc0fa","ContainerName":"p4r3cluster-pizarra-api-1","Repository":"p4r3cluster-pizarra-api","Tag":"latest","Platform":"linux/amd64","Size":298350170,"Created":"2026-12-12T19:47:56.11736412Z","LastTagTime":"2026-12-12T19:47:59.965191213Z"},{"ID":"sha256:2627a43299fd9c4cbfe820f4699be72587be969b2862118117a6e7347abdc76c","ContainerName":"p4r3cluster-pixels-ui-1","Repository":"p4r3cluster-pixels-ui","Tag":"latest","Platform":"linux/amd64","Size":102478785,"Created":"2026-12-12T19:47:46.763457825Z","LastTagTime":"2026-12-12T19:47:47.418549166Z"},{"ID":"sha256:7841577ea1c98024115519411b9b834cc0458511457919721b9673b6f72df957","ContainerName":"p4r3cluster-message-worker-1","Repository":"p4r3cluster-message-worker","Tag":"latest","Platform":"linux/amd64","Size":291719454,"Created":"2026-12-12T19:32:07.735875229Z","LastTagTime":"2026-12-12T19:32:08.488362874Z"},{"ID":"sha256:1f995ad6fdb93244a1addab1b58f934a0bc2f5643c38e02f5e9d7f0c7d227a7b","ContainerName":"p4r3cluster-mongo-rs-init-1","Repository":"mongo","Tag":"7.0.43","Platform":"linux/amd64","Size":1179580678,"Created":"2026-10-02T01:32:10.380137062Z","LastTagTime":"2026-12-12T19:38:42.590679949Z"},{"ID":"sha256:1f995ad6fdb93244a1addab1b58f934a0bc2f5643c38e02f5e9d7f0c7d227a7b","ContainerName":"p4r3cluster-mongo-node-2-1","Repository":"mongo","Tag":"7.0.43","Platform":"linux/amd64","Size":1179580678,"Created":"2026-10-02T01:32:10.380137062Z","LastTagTime":"2026-12-12T19:38:42.590679949Z"},{"ID":"sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6","ContainerName":"p4r3cluster-user-db-1","Repository":"postgres","Tag":"16-alpine","Platform":"linux/amd64","Size":434555544,"Created":"2026-12-08T01:21:57.948160943Z","LastTagTime":"2026-12-12T19:38:40.615224133Z"},{"ID":"sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6","ContainerName":"p4r3cluster-notification-db-1","Repository":"postgres","Tag":"16-alpine","Platform":"linux/amd64","Size":434555544,"Created":"2026-12-08T01:21:57.948160943Z","LastTagTime":"2026-12-12T19:38:40.615224133Z"},{"ID":"sha256:1f995ad6fdb93244a1addab1b58f934a0bc2f5643c38e02f5e9d7f0c7d227a7b","ContainerName":"p4r3cluster-pixels-nosqldb-1","Repository":"mongo","Tag":"7.0.43","Platform":"linux/amd64","Size":1179580678,"Created":"2026-10-02T01:32:10.380137062Z","LastTagTime":"2026-12-12T19:38:42.590679949Z"},{"ID":"sha256:75f2ed09848dc39f7a85f3f239f2b2a506df339afee6bf74f6f37ba2e077e79f","ContainerName":"p4r3cluster-rabbitmq-1","Repository":"p4r3cluster-rabbitmq","Tag":"latest","Platform":"linux/amd64","Size":275012462,"Created":"2026-12-12T19:47:49.158517457Z","LastTagTime":"2026-12-12T19:47:49.978732036Z"},{"ID":"sha256:9c89671330adcec8e7b77e20a069ff29435c69d6aff876d4aa3a10dd7359ad48","ContainerName":"p4r3cluster-reverse-proxy-1","Repository":"p4r3cluster-reverse-proxy","Tag":"latest","Platform":"linux/amd64","Size":83288593,"Created":"2026-12-12T19:33:31.150294519Z","LastTagTime":"2026-12-12T19:33:32.293019237Z"},{"ID":"sha256:02c43d0f8b7f9e024b541514870ee9c459707d59cb656a356c65f096c08fbb0c","ContainerName":"p4r3cluster-gateway-1","Repository":"p4r3cluster-gateway","Tag":"latest","Platform":"linux/amd64","Size":73718596,"Created":"2026-12-12T19:31:42.041763152Z","LastTagTime":"2026-12-12T19:31:42.761556781Z"}]
+
+p4r3cluster-rabbitmq-1 CPU=0.45% RAM=142.6MiB / 15.56GiB BLOCK=0B / 717kB
+p4r3cluster-pizarra-api-1 CPU=25.86% RAM=65.78MiB / 15.56GiB BLOCK=0B / 0B
+p4r3cluster-pixels-ui-1 CPU=0.00% RAM=4.602MiB / 15.56GiB BLOCK=0B / 8.19kB
+p4r3cluster-collaboration-api-1 CPU=4.42% RAM=67.68MiB / 15.56GiB BLOCK=0B / 0B
+p4r3cluster-reverse-proxy-1 CPU=0.00% RAM=11.15MiB / 15.56GiB BLOCK=0B / 12.3kB
+p4r3cluster-gateway-1 CPU=0.00% RAM=11.38MiB / 15.56GiB BLOCK=0B / 12.3kB
+p4r3cluster-chat-api-1 CPU=4.33% RAM=196.2MiB / 15.56GiB BLOCK=0B / 0B
+p4r3cluster-pixels-api-1 CPU=0.12% RAM=2.336MiB / 15.56GiB BLOCK=0B / 0B
+p4r3cluster-message-worker-1 CPU=0.06% RAM=15.57MiB / 15.56GiB BLOCK=0B / 0B
+p4r3cluster-auth-api-1 CPU=4.05% RAM=4.301MiB / 15.56GiB BLOCK=135kB / 0B
+p4r3cluster-notification-api-1 CPU=0.36% RAM=34.54MiB / 15.56GiB BLOCK=0B / 4.1kB
+p4r3cluster-mongo-node-3-1 CPU=0.57% RAM=92.95MiB / 1GiB BLOCK=0B / 5.17MB
+p4r3cluster-pixels-nosqldb-1 CPU=0.63% RAM=94.24MiB / 1GiB BLOCK=0B / 5.62MB
+p4r3cluster-mongo-node-2-1 CPU=0.59% RAM=93.19MiB / 1GiB BLOCK=0B / 5.21MB
+p4r3cluster-user-db-1 CPU=0.00% RAM=28MiB / 15.56GiB BLOCK=0B / 55.8MB
+p4r3cluster-notification-db-1 CPU=0.17% RAM=28.17MiB / 15.56GiB BLOCK=0B / 54MB
+p4r3cluster-canvas-db-1 CPU=0.00% RAM=24.58MiB / 15.56GiB BLOCK=8.19kB / 53.9MB
+p4r3cluster-board-db-1 CPU=0.09% RAM=30.11MiB / 15.56GiB BLOCK=0B / 55.4MB
+p4r3cluster-web-ssr-1 CPU=0.00% RAM=38.86MiB / 15.56GiB BLOCK=0B / 0B
+/p4r3cluster-auth-api-1 restart=1 oom=false status=running
+/p4r3cluster-board-db-1 restart=0 oom=false status=running
+/p4r3cluster-canvas-db-1 restart=0 oom=false status=running
+/p4r3cluster-chat-api-1 restart=0 oom=false status=running
+/p4r3cluster-collaboration-api-1 restart=0 oom=false status=running
+/p4r3cluster-gateway-1 restart=0 oom=false status=running
+/p4r3cluster-message-worker-1 restart=0 oom=false status=running
+/p4r3cluster-mongo-keyfile-init-1 restart=0 oom=false status=exited
+/p4r3cluster-mongo-node-2-1 restart=0 oom=false status=running
+/p4r3cluster-mongo-node-3-1 restart=0 oom=false status=running
+/p4r3cluster-mongo-rs-init-1 restart=0 oom=false status=exited
+/p4r3cluster-notification-api-1 restart=0 oom=false status=running
+/p4r3cluster-notification-db-1 restart=0 oom=false status=running
+/p4r3cluster-pixels-api-1 restart=0 oom=false status=running
+/p4r3cluster-pixels-nosqldb-1 restart=0 oom=false status=running
+/p4r3cluster-pixels-ui-1 restart=0 oom=false status=running
+/p4r3cluster-pizarra-api-1 restart=0 oom=false status=running
+/p4r3cluster-rabbitmq-1 restart=0 oom=false status=running
+/p4r3cluster-reverse-proxy-1 restart=0 oom=false status=running
+/p4r3cluster-user-db-1 restart=0 oom=false status=running
+/p4r3cluster-web-ssr-1 restart=0 oom=false status=running
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       2.1Gi       581Mi       125Mi        13Gi        13Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       123G   15G  109G  13% /
+--procs-- -----------------------memory---------------------- ---swap-- -----io---- -system-- ----------cpu----------
+   r    b         swpd         free         buff        cache   si   so    bi    bo   in   cs  us  sy  id  wa  st  gu
+   0    0            0       595632       254332     13787160    0    0   147  5815 2619   11  12   3  83   1   0   0
+   0    0            0       599844       254332     13787224    0    0     0     0 5407 9263   7   3  90   0   0   0
+   1    0            0       466956       254332     13787236    0    0     0     0 4306 6091   6   4  90   0   0   0

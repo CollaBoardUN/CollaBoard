@@ -1,0 +1,162 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.r3
+#1 transferring dockerfile: 869B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/rust:alpine3.20
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.7s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [builder 1/8] FROM docker.io/library/rust:alpine3.20@sha256:6b1a8a05a7d4863f87c383ceb645bf038c5dba41e5a43fb7c7cc4a252b313a35
+#5 resolve docker.io/library/rust:alpine3.20@sha256:6b1a8a05a7d4863f87c383ceb645bf038c5dba41e5a43fb7c7cc4a252b313a35 0.0s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 774B done
+#4 DONE 0.0s
+
+#6 [builder 3/8] WORKDIR /app
+#6 CACHED
+
+#7 [builder 5/8] COPY pixel-backend/Cargo.toml ./pixel-backend/
+#7 CACHED
+
+#8 [builder 6/8] COPY pixel-backend/src ./pixel-backend/src
+#8 CACHED
+
+#9 [builder 4/8] COPY Cargo.toml Cargo.lock ./
+#9 CACHED
+
+#10 [builder 2/8] RUN apk add --no-cache musl-dev gcc openssl-dev openssl-libs-static pkgconf
+#10 CACHED
+
+#11 [builder 7/8] RUN cargo fetch --locked
+#11 CACHED
+
+#12 [builder 8/8] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:6884d16f9e82265e91d51d26d3c153f19225bb17cf06c3739ca2fa5a2c635e8b 0.0s done
+#13 exporting config sha256:6146eaf3354bd8e63bd7045dc04e1bd44f31b150711a6d23d9e11e976c372485 0.0s done
+#13 exporting attestation manifest sha256:dc48187efd8209520c5470e77974cd27b1415e7e0e417e5bfca4a84ecbdec68c
+#13 exporting attestation manifest sha256:dc48187efd8209520c5470e77974cd27b1415e7e0e417e5bfca4a84ecbdec68c 0.1s done
+#13 exporting manifest list sha256:84e4cafdc675d94cfe28c4676d7be4c351610c645df4b7fbb1186fa4fed740d6 0.0s done
+#13 naming to docker.io/library/collaboard-r3-p21-pixels-tests:latest done
+#13 unpacking to docker.io/library/collaboard-r3-p21-pixels-tests:latest
+#13 unpacking to docker.io/library/collaboard-r3-p21-pixels-tests:latest 0.0s done
+#13 DONE 0.2s
+   Compiling tokio v1.54.1
+   Compiling slab v0.4.12
+   Compiling futures-util v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling openssl-sys v0.9.117
+   Compiling futures-channel v0.3.34
+   Compiling url v2.5.8
+   Compiling tokio-util v0.7.20
+   Compiling fnv v1.0.7
+   Compiling try-lock v0.2.5
+   Compiling h2 v0.4.20
+   Compiling want v0.3.2
+   Compiling sync_wrapper v1.0.2
+   Compiling openssl v0.10.81
+   Compiling foreign-types-shared v0.1.1
+   Compiling foreign-types v0.3.2
+   Compiling openssl-macros v0.1.1
+   Compiling hyper v1.12.0
+   Compiling native-tls v0.2.18
+   Compiling base64 v0.23.1
+   Compiling hyper-util v0.1.21
+   Compiling hickory-proto v0.26.3
+   Compiling tower v0.5.3
+   Compiling openssl-probe v0.2.2
+   Compiling hickory-net v0.26.3
+   Compiling encoding_rs v0.8.42
+   Compiling hickory-resolver v0.26.3
+   Compiling tokio-rustls v0.26.6
+   Compiling tokio-tungstenite v0.24.0
+   Compiling tokio-native-tls v0.3.1
+   Compiling axum-core v0.4.5
+   Compiling multiversion_no_op v1.0.0
+   Compiling simdutf8 v0.1.5
+   Compiling core_detect v1.0.0
+   Compiling mongodb v3.9.1
+   Compiling axum v0.7.9
+   Compiling hyper-tls v0.6.0
+   Compiling tower v0.4.13
+   Compiling tower-http v0.6.11
+   Compiling tokio-stream v0.1.19
+   Compiling tokio-test v0.4.6
+   Compiling reqwest v0.12.28
+   Compiling collaboard-pixel-backend v0.2.0 (/app/pixel-backend)
+    Finished `release` profile [optimized] target(s) in 4m 39s
+     Running unittests src/lib.rs (target/release/deps/collaboard_pixel_backend-9ec404dbfe110b88)
+
+running 14 tests
+test db::tests::aged_backlog_returns_503_without_painting_or_dropping_the_head ... ok
+test db::tests::full_or_closed_admission_does_not_change_canvas_cooldown_or_ws ... ok
+test db::tests::global_capacity_covers_events_held_by_worker_and_user_bytes ... ok
+test db::tests::hydrate_respects_touched_pixels_even_when_the_accepted_color_is_white ... ok
+test db::tests::prepare_conflicts_are_retryable_but_authentication_is_permanent ... ok
+test db::tests::rs0_replay_and_stale_write_keep_the_newest_version ... ignored, requires R3_PIXELS_MONGO_URI pointing to isolated p4r3cluster
+test db::tests::same_coordinate_updates_use_fifo_and_keep_existing_ws_batch_and_cooldown ... ok
+test db::tests::single_flush_confirms_one_hundred_individual_records_in_fifo_order ... ignored, requires R3_PIXELS_MONGO_URI pointing to isolated p4r3cluster
+test db::tests::startup_preserves_client_and_invalid_uri_blocks_admissions ... ok
+test db::worker::tests::aged_head_is_really_attempted_and_retained_on_connection_loss ... ok
+test db::worker::tests::partial_batch_keeps_confirmed_head_and_classifies_exhaustion ... ok
+test db::worker::tests::queue_wait_over_twenty_seconds_does_not_consume_write_budget ... ok
+test db::worker::tests::retry_and_batch_parameters_are_bounded ... ok
+test db::worker::tests::shutdown_counts_in_flight_unknown_and_never_sent_failed ... ok
+
+test result: ok. 12 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 4.01s
+
+     Running unittests src/main.rs (target/release/deps/collaboard_pixel_backend-e82166b0b58c7050)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests collaboard_pixel_backend
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.36s
+     Running unittests src/lib.rs (target/release/deps/collaboard_pixel_backend-9ec404dbfe110b88)
+
+running 1 test
+test db::tests::rs0_replay_and_stale_write_keep_the_newest_version ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.04s
+
+     Running unittests src/main.rs (target/release/deps/collaboard_pixel_backend-e82166b0b58c7050)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.28s
+     Running unittests src/lib.rs (target/release/deps/collaboard_pixel_backend-9ec404dbfe110b88)
+
+running 1 test
+test db::tests::single_flush_confirms_one_hundred_individual_records_in_fifo_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.57s
+
+     Running unittests src/main.rs (target/release/deps/collaboard_pixel_backend-e82166b0b58c7050)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

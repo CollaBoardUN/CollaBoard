@@ -1,0 +1,64 @@
+{
+  "status": "COMPLETE",
+  "run": "a-ch-1-1-c8c2b085",
+  "condition": "A",
+  "workload": "chat",
+  "repetition": 1,
+  "vus": 1,
+  "chat_vus": 1,
+  "gateway_probe": null,
+  "window_s": 60,
+  "warmup_s": 15,
+  "scenario_starts_ms": {
+    "chat": 1797107758172
+  },
+  "k6_exit": 0,
+  "advisory_latency_threshold_met": true,
+  "restart_detected": [],
+  "clock": {
+    "mono": 6073898038644,
+    "utc": 1797107758125157482,
+    "capture_ns": 1643
+  },
+  "clock_drift_ns": 316,
+  "t0": null,
+  "t1": null,
+  "t4": null,
+  "election_observed_ms": null,
+  "reintegration_observed_ms": null,
+  "queue": null,
+  "drain_ms": null,
+  "reconcile_ms": 100.578251,
+  "observer_streaming": true,
+  "resource_samples": 10,
+  "observer_resource_samples": 10,
+  "gateway_429": [],
+  "unclassified_429": [],
+  "services": {
+    "chat": {
+      "attempted": 59,
+      "statuses": {
+        "201": 59
+      },
+      "latency_ms": {
+        "avg": 26.323610389830506,
+        "p50": 24.5324,
+        "p95": 39.23113609999998,
+        "p99": 51.14754638000003
+      },
+      "admitted": 59,
+      "admitted_per_s": 0.9833333333333333,
+      "durable_in_window_per_s_lower_bound": 0.9833333333333333,
+      "durable_final": 59,
+      "unconfirmed_sequences": [],
+      "duplicates": 0,
+      "stream_errors": [],
+      "first_confirmation": null,
+      "rto_observed_ms": null,
+      "rto_valid": false,
+      "rpo_prefault_count": 0,
+      "rpo_absent_or_changed_sequences": []
+    }
+  },
+  "classification": "PRELIMINARY_NO_CREDIT_CONTROL"
+}

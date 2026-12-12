@@ -1,0 +1,17 @@
+Prompt 05.1 | recuperación y estado final de p4r3cluster | 2026-12-11T18:59:23.348389+00:00
+Hallazgo tras la suspensión: bootstrap y keyfile-init Exited (0), tres mongod sanos; ningún proceso Prompt 05 activo.
+Roles consultados antes de reanudar: mongo-node-2 PRIMARY, pixels-nosqldb y mongo-node-3 SECONDARY.
+Identidad del conjunto en Prompt 04 y después de la reanudación: 6b1c310d54f3040d176946db
+Roles después del fallo controlado y la reintegración: {"pixels-nosqldb": "SECONDARY", "mongo-node-2": "PRIMARY", "mongo-node-3": "SECONDARY"}
+pixels-nosqldb: datos=p4r3cluster_fresh_pixels_mongo_data keyfile=p4r3cluster_fresh_mongo_r3_keyfile
+mongo-node-2: datos=p4r3cluster_fresh_mongo_r3_node2_data keyfile=p4r3cluster_fresh_mongo_r3_keyfile
+mongo-node-3: datos=p4r3cluster_fresh_mongo_r3_node3_data keyfile=p4r3cluster_fresh_mongo_r3_keyfile
+/p4r3cluster-mongo-keyfile-init-1: exited 0
+/p4r3cluster-mongo-rs-init-1: exited 0
+
+$ python security-tests/r3_mongo_cluster.py --context desktop-linux --project p4r3cluster --mongo-only
+PASS pixels-nosqldb · red interna, sin puertos publicados, keyfile 999:999:0400
+PASS mongo-node-2 · red interna, sin puertos publicados, keyfile 999:999:0400
+PASS mongo-node-3 · red interna, sin puertos publicados, keyfile 999:999:0400
+NOT RUN alcance TCP desde APIs y servicios ajenos (requiere el stack integrado)
+exit=0

@@ -1,0 +1,28 @@
+CollaBoard R3 | Prompt 20 | Preparación Unix y transferencia
+VM Arqsoft, usuario ph4ntom, host mapabon.
+SSH -o BatchMode=yes -o StrictHostKeyChecking=yes: PASS al habilitar acceso al agente y configuración Windows.
+Ubuntu 24.04.5 LTS (noble), amd64, kernel observado 6.8.0-155-generic.
+Hora observada 2026-12-12T16:39:42Z, Etc/UTC, NTP=yes, NTPSynchronized=yes.
+DNS download.docker.com y nodejs.org operativos; HTTPS del repositorio Noble de Docker devolvió HTTP/2 200.
+DPKG audit sin paquetes rotos reportados. Lista de actualizaciones consultada; sin upgrade general.
+4 vCPU, 4,7 GiB de RAM y 4,3 GiB disponibles en reposo, swap 4,0 GiB con 0 B usados.
+/dev/sda2 ext4: 66 GiB libres tras la preparación no privilegiada.
+
+TRANSFERENCIA
+Destino /home/ph4ntom/CollaBoard ausente antes de la copia.
+Rama feat/p4-Marlon-tarea, HEAD c1557b80b43a3092bb347a975adeed18074e8212.
+Pack Git, parche binario y ZIP de archivos nuevos. 8 archivos rastreados modificados y 65 nuevos.
+Dos blobs históricos de caché omitidos; historia de commits y checkout HEAD verificables.
+SHA-256 manifiesto 56857ccf53ec40ad9c0746ad13abcedba6d4e02d9c6a4287883f47848a1bfdd9.
+PASS conectividad Git, identidad, roundtrip del parche, sumas de archivos, modos Linux y sintaxis Bash.
+Sin commits, push, merge, cambio de rama, reset ni clean en Windows.
+
+VALIDACIÓN UBUNTU SIN DAEMON
+Herramientas privadas Node 22.24.0, k6 0.54.0, Compose 2.32.4: artefactos validados por SHA-256.
+Modelos PSS, A y A0 del commit base: PASS con y sin benchmark; dos bindings loopback en cada modelo experimental.
+10 unitarias del banco: PASS.
+Evidencias: prompt20-manifiesto-transferencia.json, prompt20-verificacion-transferencia.json,
+prompt20-versiones.txt y prompt20-verificaciones.txt.
+Docker Engine, Compose plugin, Buildx, python3-venv y hello-world: NOT RUN, requieren el sudo personal.
+Despliegue integrado, S1–S5, pilotos y matriz k6: NOT RUN.
+Capacidad LIMITED, mínimo provisional 8 GiB utilizables para el piloto completo, sin contar swap.

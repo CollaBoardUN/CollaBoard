@@ -1,0 +1,11 @@
+Prompt 04 | Guard de volúmenes | mongo:7, sin red, fixtures en tmpfs
+
+stdout:
+PASS C: guard rechazó el standalone antes de generar un keyfile o tocar el archivo fixture
+R3 volúmenes: generación inicial preparada
+R3 keyfile: verificado con uid:gid=999:999 y modo 0400
+PASS D: guard rechazó un miembro asignado al volumen equivocado y conservó el keyfile
+
+stderr:
+R3 volúmenes: pixels-nosqldb contiene datos sin identidad R3 (standalone o volumen incompatible)
+R3 volúmenes: mongo-node-3 no pertenece a esta generación o está asignado al miembro equivocado

@@ -1,0 +1,63 @@
+Prompt 05 | smoke real de Pixels | 2026-12-11T18:54:10.140820+00:00
+Imagen: collaboard-r3-pixels:prompt05 (78c810d97a9a)
+rs0 verificado antes de modificarlo: {'pixels-nosqldb': 'SECONDARY', 'mongo-node-2': 'PRIMARY', 'mongo-node-3': 'SECONDARY'}
+PASS inicio offline, HTTP 200 de admisión y cooldown HTTP 429; MongoDB conserva (186, 185) rojo
+PASS recuperación sin reiniciar, fusión del canvas y lectura majority de la escritura en cola
+Trazas sanitizadas de Pixels:
+2026-12-11T18:54:17.440994Z  WARN collaboard_pixel_backend::db::worker: Pixels: reintento de persistencia reason="server_selection"
+2026-12-11T18:54:20.460542Z  INFO collaboard_pixel_backend::db: Pixels: snapshot persistido integrado en el lienzo restored=2
+2026-12-11T18:54:20.460608Z  INFO collaboard_pixel_backend::db: Pixels: conectividad MongoDB connected=true reason="primary_reachable"
+2026-12-11T18:54:20.464812Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="flush" accepted=1 pending=0 queued=0 in_batch=0 confirmed=1 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=872 flushes=1 flush_total_ms=872
+2026-12-11T18:54:23.442015Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=1 pending=0 queued=0 in_batch=0 confirmed=1 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=1 flush_total_ms=872
+2026-12-11T18:54:25.461446Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="flush" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=20 flushes=2 flush_total_ms=892
+2026-12-11T18:54:29.442436Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:54:33.442254Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:54:37.441524Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:54:39.442385Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:54:43.441791Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:54:47.442070Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:54:49.442150Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:54:51.442302Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:54:55.442174Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:54:59.442204Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:55:03.441810Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:55:05.441856Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:55:07.442347Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:55:11.441862Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+2026-12-11T18:55:12.362021Z  INFO collaboard_pixel_backend::db: Pixels: conectividad MongoDB connected=false reason="worker_stopped"
+2026-12-11T18:55:12.362035Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="shutdown" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=892
+FAIL smoke Prompt 05: escritura de failover sin confirmación
+exit=1
+
+Prompt 05 | smoke real de Pixels | 2026-12-11T18:56:52.742768+00:00
+Segunda ejecución. El primer observador comparó int64 BSON como objeto; la lectura posterior encontró el píxel (187,185) azul en rs0 y el mismo replicaSetId. Se normalizaron las coordenadas del verificador.
+Imagen: collaboard-r3-pixels:prompt05 (78c810d97a9a)
+rs0 verificado antes de modificarlo: {'pixels-nosqldb': 'PRIMARY', 'mongo-node-2': 'SECONDARY', 'mongo-node-3': 'SECONDARY'}
+PASS inicio offline, HTTP 200 de admisión y cooldown HTTP 429; MongoDB conserva (189, 185) rojo
+PASS recuperación sin reiniciar, fusión del canvas y lectura majority de la escritura en cola
+PASS failover preliminar pixels-nosqldb → mongo-node-2; lectura majority previa y posterior, mismo proceso Pixels
+PASS reintegración: {'pixels-nosqldb': 'SECONDARY', 'mongo-node-2': 'PRIMARY', 'mongo-node-3': 'SECONDARY'}
+PASS SIGTERM y drenaje con lectura majority
+Trazas sanitizadas de Pixels:
+2026-12-11T18:57:01.745709Z  WARN collaboard_pixel_backend::db::worker: Pixels: reintento de persistencia reason="server_selection"
+2026-12-11T18:57:04.767845Z  INFO collaboard_pixel_backend::db: Pixels: snapshot persistido integrado en el lienzo restored=5
+2026-12-11T18:57:04.767906Z  INFO collaboard_pixel_backend::db: Pixels: conectividad MongoDB connected=true reason="primary_reachable"
+2026-12-11T18:57:04.772500Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="flush" accepted=1 pending=0 queued=0 in_batch=0 confirmed=1 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=874 flushes=1 flush_total_ms=874
+2026-12-11T18:57:07.747233Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=1 pending=0 queued=0 in_batch=0 confirmed=1 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=1 flush_total_ms=874
+2026-12-11T18:57:11.792986Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="flush" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=45 flushes=2 flush_total_ms=919
+2026-12-11T18:57:15.746739Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:19.746797Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:21.746809Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:25.747296Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:29.746571Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:31.747263Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:33.747276Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:35.747473Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:39.746892Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:41.747026Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:43.747115Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:45.747504Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:47.747542Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=2 pending=0 queued=0 in_batch=0 confirmed=2 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=2 flush_total_ms=919
+2026-12-11T18:57:48.992047Z  INFO collaboard_pixel_backend::db: Pixels: conectividad MongoDB connected=false reason="worker_stopped"
+2026-12-11T18:57:48.992167Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="shutdown" accepted=3 pending=0 queued=0 in_batch=0 confirmed=3 retries=0 transient=2 failed=0 unknown=0 rejected_full=0 rejected_closed=0 flush_ms=0 flushes=3 flush_total_ms=925
+exit=0

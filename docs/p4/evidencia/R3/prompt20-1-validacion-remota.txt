@@ -1,0 +1,68 @@
+Identidad feat/p4-Marlon-tarea c1557b80b43a3092bb347a975adeed18074e8212
+PASS índice Git experimental vacío
+PASS setup_unix.sh LF y ejecutable
+PASS check_unix.sh LF y ejecutable
+PASS sample_azure_guest.sh LF y ejecutable
+git version 2.43.0
+Python 3.12.3
+PyYAML 6.0.1
+v22.24.0
+k6 v0.54.0 (commit/baba871c8a, go1.23.1, linux/amd64)
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       704Mi        13Gi       4.1Mi       1.5Gi        14Gi
+Swap:             0B          0B          0B
+4
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       123G  2.9G  121G   3% /
+Docker Compose version v5.8.1
+test_control_keeps_mongo_names_and_separates_shared_volumes (test_run.Benchmark.test_control_keeps_mongo_names_and_separates_shared_volumes) ... ok
+test_gateway_429_attribution_separates_cooldown_and_local_limit (test_run.Benchmark.test_gateway_429_attribution_separates_cooldown_and_local_limit) ... ok
+test_late_t1_is_not_accepted_as_election (test_run.Benchmark.test_late_t1_is_not_accepted_as_election) ... ok
+test_old_pixels_version_not_accepted_after_fault (test_run.Benchmark.test_old_pixels_version_not_accepted_after_fault) ... ok
+test_pinned_cpu_ranges (test_run.Benchmark.test_pinned_cpu_ranges) ... ok
+test_precise_election_and_post_fault_confirmation (test_run.Benchmark.test_precise_election_and_post_fault_confirmation) ... ok
+test_raw_and_k6_log_parsing (test_run.Benchmark.test_raw_and_k6_log_parsing) ... ok
+test_rejects_published_port_and_nonfixture_origin (test_run.Benchmark.test_rejects_published_port_and_nonfixture_origin) ... ok
+test_standalone_has_no_stream_rate_and_duplicates_are_detected (test_run.Benchmark.test_standalone_has_no_stream_rate_and_duplicates_are_detected) ... ok
+test_waiting_work_not_counted_as_durable_and_unknown_accounted (test_run.Benchmark.test_waiting_work_not_counted_as_durable_and_unknown_accounted) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK
+PASS modelo PSS sin benchmark
+PASS: dos bindings loopback y límites experimentales aplicados
+PASS modelo PSS con benchmark
+PASS modelo A sin benchmark
+PASS: dos bindings loopback y límites experimentales aplicados
+PASS modelo A con benchmark
+PASS modelo A0 sin benchmark
+PASS: dos bindings loopback y límites experimentales aplicados
+PASS modelo A0 con benchmark
+test_debits_staleness_and_start_grace (test_azure_credits.CreditPolicy.test_debits_staleness_and_start_grace) ... ok
+test_gap_and_staleness_prevent_start (test_azure_credits.CreditPolicy.test_gap_and_staleness_prevent_start) ... ok
+test_positive_bin_can_still_hide_running_out (test_azure_credits.CreditPolicy.test_positive_bin_can_still_hide_running_out) ... ok
+test_verified_requires_full_coverage_and_runner_pass (test_azure_credits.CreditPolicy.test_verified_requires_full_coverage_and_runner_pass) ... ok
+test_wrong_scope_or_expired_gate (test_azure_credits.CreditPolicy.test_wrong_scope_or_expired_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS k6 inspect pixels, 60 s
+PASS k6 inspect chat, 60 s
+PASS k6 inspect mixed, 60 s
+PASS k6 inspect gateway, 60 s
+PASS muestreador del huésped 2 s sin carga
+IMDS collaboard-r3 westus2 Standard_B4as_v2 os_disk_gib=128 storage=Premium_LRS cache=ReadWrite
+PASS IMDS: disco de SO administrado
+PASS subred Azure 10.40.1.0/24 sin solapamiento con bridge e IPAM evaluado
+PASS PSS ports reverse-proxy
+PASS PSS volúmenes Mongo separados, red interna y cero puertos al host
+PASS A ports reverse-proxy
+PASS A volúmenes Mongo separados, red interna y cero puertos al host
+PASS A0 ports reverse-proxy
+PASS A0 volúmenes Mongo separados, red interna y cero puertos al host
+PASS sin contenedores ni stack desplegado
+DockerRoot /var/lib/docker /dev/sda1 ext4
+Grupos ph4ntom adm cdrom sudo dip lxd

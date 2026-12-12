@@ -1,0 +1,26 @@
+Prompt 05 | ChatR3IntegrationTest | Maven/Java 21 | p4r3cluster
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 7.339 s <<< FAILURE! -- in edu.collaboard.chat.ChatR3IntegrationTest
+[ERROR] edu.collaboard.chat.ChatR3IntegrationTest.retryReturnsTheOriginalMessageAndMajoritySeesOneDurableRecord -- Time elapsed: 0.015 s <<< ERROR!
+[ERROR] Errors: 
+[ERROR]   ChatR3IntegrationTest.retryReturnsTheOriginalMessageAndMajoritySeesOneDurableRecord » IllegalState Failed to load ApplicationContext for [WebMergedContextConfiguration@b81938d testClass = edu.collaboard.chat.ChatR3IntegrationTest, locations = [], classes = [edu.collaboard.chat.ChatApplication], contextInitializerClasses = [], activeProfiles = [], propertySourceDescriptors = [], propertySourceProperties = ["org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true", "server.port=0"], contextCustomizers = [org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@7bbc8656, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@169bb4dd, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@1df8da7a, org.springframework.boot.test.web.reactor.netty.DisableReactorResourceFactoryGlobalResourcesContextCustomizerFactory$DisableReactorResourceFactoryGlobalResourcesContextCustomizerCustomizer@9816741, org.springframework.boot.test.autoconfigure.OnFailureConditionReportContextCustomizerFactory$OnFailureConditionReportContextCustomizer@565f390, org.springframework.boot.test.autoconfigure.actuate.observability.ObservabilityContextCustomizerFactory$DisableObservabilityContextCustomizer@1f, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizer@6cc4cdb9, org.springframework.test.context.support.DynamicPropertiesContextCustomizer@d060b2ba, org.springframework.boot.test.context.SpringBootTestAnnotation@83bd8971], resourceBasePath = "src/main/webapp", contextLoader = org.springframework.boot.test.context.SpringBootContextLoader, parent = null]
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project chat-api: 
+[ERROR] 
+[ERROR] See /workspace/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+exit=1
+
+Reintento tras corregir el token sintético requerido por NotificationOutbox.
+2026-12-11T18:50:34.638Z  INFO 89 --- [           main] e.collaboard.chat.ChatR3IntegrationTest  : Started ChatR3IntegrationTest in 6.11 seconds (process running for 8.554)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.981 s -- in edu.collaboard.chat.ChatR3IntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+exit=0

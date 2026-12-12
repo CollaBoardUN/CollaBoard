@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETE",
+  "run": "a0-ga-1-1-3cd5a20c",
+  "condition": "A0",
+  "workload": "gateway",
+  "repetition": 1,
+  "vus": 1,
+  "chat_vus": 1,
+  "gateway_probe": "hop",
+  "window_s": 60,
+  "warmup_s": 15,
+  "scenario_starts_ms": {
+    "gateway": 1797108318003
+  },
+  "k6_exit": 0,
+  "advisory_latency_threshold_met": true,
+  "restart_detected": [],
+  "clock": {
+    "mono": 6633736838427,
+    "utc": 1797108317963957039,
+    "capture_ns": 1272
+  },
+  "clock_drift_ns": 110,
+  "t0": null,
+  "t1": null,
+  "t4": null,
+  "election_observed_ms": null,
+  "reintegration_observed_ms": null,
+  "queue": null,
+  "drain_ms": null,
+  "reconcile_ms": 0.000201,
+  "observer_streaming": false,
+  "resource_samples": 10,
+  "observer_resource_samples": 0,
+  "gateway_429": [],
+  "unclassified_429": [],
+  "services": {
+    "gateway": {
+      "attempted": 40189,
+      "statuses": {
+        "404": 40189
+      },
+      "latency_ms": {
+        "avg": 1.3654626092214288,
+        "p50": 0.564489,
+        "p95": 3.1817529999999996,
+        "p99": 5.759131160000015
+      },
+      "expected_responses": 40189,
+      "expected_per_s": 669.8166666666667
+    }
+  }
+}

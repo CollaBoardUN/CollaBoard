@@ -1,0 +1,4 @@
+services:
+  auth-api:
+    environment:
+      JWT_ACCESS_TTL: 5s

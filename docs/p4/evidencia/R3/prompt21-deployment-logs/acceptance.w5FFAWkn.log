@@ -1,0 +1,4 @@
+PASS rs0 {"mongo-node-2": "SECONDARY", "mongo-node-3": "SECONDARY", "pixels-nosqldb": "PRIMARY"}
+PASS RBAC Chat/PDP: titular autorizado y usuario externo sin acceso
+PASS Chat TLS, titular/externo, 201/200 idempotente y una escritura majority
+PASS Pixels TLS, cooldown 429, FIFO en misma coordenada y color final majority

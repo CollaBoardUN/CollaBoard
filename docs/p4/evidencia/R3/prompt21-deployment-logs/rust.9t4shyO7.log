@@ -1,0 +1,53 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.r3
+#1 transferring dockerfile: 622B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/rust:alpine3.20
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [builder 1/7] FROM docker.io/library/rust:alpine3.20@sha256:6b1a8a05a7d4863f87c383ceb645bf038c5dba41e5a43fb7c7cc4a252b313a35
+#4 resolve docker.io/library/rust:alpine3.20@sha256:6b1a8a05a7d4863f87c383ceb645bf038c5dba41e5a43fb7c7cc4a252b313a35 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 774B done
+#5 DONE 0.0s
+
+#6 [builder 2/7] RUN apk add --no-cache musl-dev gcc
+#6 CACHED
+
+#7 [builder 3/7] WORKDIR /app
+#7 CACHED
+
+#8 [builder 4/7] COPY Cargo.toml Cargo.lock ./
+#8 CACHED
+
+#9 [builder 5/7] COPY pixel-backend/Cargo.toml ./pixel-backend/
+#9 CACHED
+
+#10 [builder 6/7] COPY pixel-backend/src ./pixel-backend/src
+#10 CACHED
+
+#11 [builder 7/7] RUN cargo build --locked --release -j 3 -p collaboard-pixel-backend &&     strip target/release/collaboard-pixel-backend
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:59478f5a33d8d906ce5a991d354dd1b7083507f8c2c1ea1d38b891a108a512c9 done
+#12 exporting config sha256:c605ab9217a93bf5df0a5c557b7884d8aeb6135b06f052dcb60c146ef2611f53 done
+#12 exporting attestation manifest sha256:bac28cc0b6852e30fa97126e10b1539457a170d08e474ebeeb7c4d8a04a33d4d 0.0s done
+#12 exporting manifest list sha256:76880db0991614ebaf761b0c5cae7aa975111088253596a366945181e5869e3e
+#12 exporting manifest list sha256:76880db0991614ebaf761b0c5cae7aa975111088253596a366945181e5869e3e 0.0s done
+#12 naming to docker.io/library/collaboard-r3-p21-pixels-tests:latest done
+#12 unpacking to docker.io/library/collaboard-r3-p21-pixels-tests:latest 0.0s done
+#12 DONE 0.1s
+error: failed to download `core_detect v1.0.0`
+
+Caused by:
+  attempting to make an HTTP request, but --offline was specified

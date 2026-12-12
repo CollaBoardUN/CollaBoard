@@ -1,0 +1,11 @@
+Prompt 06.1 | Control A | net-mongo previa comprobación IPAM
+R3 volúmenes: generación inicial preparada
+R3 keyfile: verificado con uid:gid=999:999 y modo 0400
+R3 rs0: configuración inicial aceptada
+R3 RBAC chat: lectura propia; lectura y escritura cruzadas y administrativas denegadas
+R3 RBAC collaboard_pixels: lectura propia; lectura y escritura cruzadas y administrativas denegadas
+R3 autenticación: los 1 miembros niegan administración sin credenciales
+R3 pixels-nosqldb:27017: PRIMARY
+R3 rs0: replicaSetId=6b1c5b647526edbb2da8f554, elección 3000 ms, 1 votantes, journal majority
+db version v7.0.43
+Bootstrap exit=0. Único nodo detenido por el verificador tras el smoke; datos y volúmenes conservados.
