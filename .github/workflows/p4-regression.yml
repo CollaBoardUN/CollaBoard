@@ -45,10 +45,6 @@ jobs:
       # notificaciones C#. verify_p4_security.py escala collaboration-api a 3.
       COMPOSE_FILE: docker-compose.yml:notifications-module/compose.gateway.yml
       COMPOSE_PATH_SEPARATOR: ":"
-      # Las herramientas confían en la CA de desarrollo que el reverse-proxy
-      # crea al arrancar en gateway/certs/ (P3 · S1).
-      CURL_CA_BUNDLE: gateway/certs/ca.crt
-      NODE_EXTRA_CA_CERTS: gateway/certs/ca.crt
     steps:
       - uses: actions/checkout@v5
       - name: Variables (valores de ejemplo, solo CI)
@@ -63,6 +59,12 @@ jobs:
         run: |
           pip install -r colaboracion-module/requirements-dev.txt -r pizarra-module/pizarra-backend/requirements-dev.txt
       - name: Regresión S1–S5 sobre la arquitectura del P4 (3 réplicas)
+        # CURL_CA_BUNDLE / NODE_EXTRA_CA_CERTS solo aquí: el reverse-proxy crea
+        # gateway/certs/ca.crt al arrancar dentro de --levantar. Ponerlas a
+        # nivel de job rompía el `pip install` previo, cuando el cert aún no existe.
+        env:
+          CURL_CA_BUNDLE: gateway/certs/ca.crt
+          NODE_EXTRA_CA_CERTS: gateway/certs/ca.crt
         run: python3 scripts/verify_p4_security.py --levantar --bajar --replicas 3
       - if: failure()
         run: docker compose logs --tail=200
