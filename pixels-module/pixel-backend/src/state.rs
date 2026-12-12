@@ -8,7 +8,7 @@ use tokio::sync::{broadcast, mpsc, RwLock};
 use crate::canvas::{palette_index_to_hex, AtomicCanvas, CANVAS_HEIGHT, CANVAS_WIDTH};
 use crate::config::AppConfig;
 use crate::cooldown::CooldownManager;
-use crate::db::MongoPersistence;
+use crate::db::{MongoPersistence, PendingPixel};
 use crate::models::{ActivityItem, PixelPoint, PixelRecord, ServerWsMessage};
 
 #[derive(Clone)]
@@ -18,7 +18,7 @@ pub struct AppState {
     pub broadcast_tx: broadcast::Sender<ServerWsMessage>,
     pub broadcast_raw_tx: broadcast::Sender<Arc<str>>,
     pub pending_batch: Arc<Mutex<Vec<PixelPoint>>>,
-    pub persistence_tx: mpsc::Sender<PixelRecord>,
+    persistence_tx: mpsc::Sender<PendingPixel>,
     pub total_placed: Arc<AtomicUsize>,
     pub unique_contributors: Arc<DashSet<String>>,
     pub users_online: Arc<AtomicUsize>,
@@ -27,11 +27,35 @@ pub struct AppState {
     pub config: AppConfig,
 }
 
+#[derive(Debug)]
+pub enum PlaceError {
+    InvalidCoordinates,
+    Cooldown(f64),
+    PersistenceUnavailable,
+}
+
+impl std::fmt::Display for PlaceError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::InvalidCoordinates => {
+                f.write_str("Coordenadas fuera de los límites del lienzo (200x200)")
+            }
+            Self::Cooldown(remaining) => write!(
+                f,
+                "Debes esperar {remaining:.1} segundos antes de colocar otro píxel"
+            ),
+            Self::PersistenceUnavailable => {
+                f.write_str("Persistencia sin capacidad para admitir el píxel")
+            }
+        }
+    }
+}
+
 impl AppState {
     pub fn new(
         config: AppConfig,
         mongo: MongoPersistence,
-        persistence_tx: mpsc::Sender<PixelRecord>,
+        persistence_tx: mpsc::Sender<PendingPixel>,
     ) -> Self {
         let (broadcast_tx, _) = broadcast::channel(4096);
         let (broadcast_raw_tx, _) = broadcast::channel(4096);
@@ -57,83 +81,77 @@ impl AppState {
         y: usize,
         color_hex: &str,
         user_id: &str,
-    ) -> Result<PixelPoint, String> {
-        // 1. Validar cooldown en memoria
-        if let Err(remaining) = self.cooldown.check_and_update(user_id) {
-            return Err(format!(
-                "Debes esperar {:.1} segundos antes de colocar otro píxel",
-                remaining
-            ));
-        }
-
-        // 2. Resolver índice de paleta y actualizar memoria atómica lock-free
+    ) -> Result<PixelPoint, PlaceError> {
+        let index = AtomicCanvas::coords_to_index(x, y).ok_or(PlaceError::InvalidCoordinates)?;
         let p_index = crate::canvas::hex_to_palette_index(color_hex);
-        if let Err(err) = self.canvas.set_pixel(x, y, p_index) {
-            return Err(err.to_string());
-        }
-
         let canonical_color = palette_index_to_hex(p_index).to_string();
-        let timestamp = chrono::Utc::now().to_rfc3339();
-
-        // 3. Incrementar métricas
-        self.total_placed.fetch_add(1, Ordering::Relaxed);
-        self.unique_contributors.insert(user_id.to_string());
-
         let pixel_point = PixelPoint {
             x,
             y,
             color: canonical_color.clone(),
         };
 
-        // 4. Agregar a feed de actividad reciente
-        let activity = ActivityItem {
-            id: format!("{}_{}", chrono::Utc::now().timestamp_millis(), x * 1000 + y),
-            x,
-            y,
-            color: canonical_color.clone(),
-            user_id: user_id.to_string(),
-            timestamp: timestamp.clone(),
-        };
-        {
-            let mut acts = self.activities.write().await;
-            acts.push_front(activity);
-            if acts.len() > 15 {
-                acts.pop_back();
-            }
-        }
+        let activity = {
+            // Reservation, canvas and WS publication follow the same order as
+            // the FIFO. The reservation holds no lock across an await.
+            let admission = self
+                .mongo
+                .reserve(&self.persistence_tx, user_id.len())
+                .ok_or(PlaceError::PersistenceUnavailable)?;
+            self.cooldown
+                .check_and_update(user_id)
+                .map_err(PlaceError::Cooldown)?;
+            self.canvas
+                .set_pixel(x, y, p_index)
+                .map_err(|_| PlaceError::InvalidCoordinates)?;
+            self.total_placed.fetch_add(1, Ordering::Relaxed);
+            self.unique_contributors.insert(user_id.to_string());
 
-        // 5. Retransmitir delta en canal broadcast (inmediato o micro-batching)
-        if self.config.batch_interval_ms > 0 {
-            if let Ok(mut buf) = self.pending_batch.lock() {
-                buf.push(pixel_point.clone());
+            let timestamp = chrono::Utc::now().to_rfc3339();
+            if self.config.batch_interval_ms > 0 {
+                if let Ok(mut buf) = self.pending_batch.lock() {
+                    buf.push(pixel_point.clone());
+                }
+            } else {
+                let update_msg = ServerWsMessage::PixelUpdated {
+                    pixels: vec![pixel_point.clone()],
+                    user_id: user_id.to_string(),
+                    timestamp: timestamp.clone(),
+                };
+                let _ = self.broadcast_tx.send(update_msg);
+                let stats_msg = ServerWsMessage::StatsUpdated {
+                    users_online: self.users_online.load(Ordering::Relaxed),
+                    total_placed: self.total_placed.load(Ordering::Relaxed),
+                    unique_contributors: self.unique_contributors.len(),
+                };
+                let _ = self.broadcast_tx.send(stats_msg);
             }
-        } else {
-            let update_msg = ServerWsMessage::PixelUpdated {
-                pixels: vec![pixel_point.clone()],
+            let activity = ActivityItem {
+                id: format!("{}_{}", chrono::Utc::now().timestamp_millis(), x * 1000 + y),
+                x,
+                y,
+                color: canonical_color.clone(),
                 user_id: user_id.to_string(),
                 timestamp: timestamp.clone(),
             };
-            let _ = self.broadcast_tx.send(update_msg);
-
-            // 6. Retransmitir estadísticas actualizadas
-            let stats_msg = ServerWsMessage::StatsUpdated {
-                users_online: self.users_online.load(Ordering::Relaxed),
-                total_placed: self.total_placed.load(Ordering::Relaxed),
-                unique_contributors: self.unique_contributors.len(),
-            };
-            let _ = self.broadcast_tx.send(stats_msg);
-        }
-
-        // 7. Encolar asíncronamente para persistencia desacoplada en MongoDB
-        let record = PixelRecord {
-            x,
-            y,
-            color: canonical_color,
-            user_id: user_id.to_string(),
-            timestamp,
+            admission.commit(
+                PixelRecord {
+                    x,
+                    y,
+                    color: canonical_color,
+                    user_id: user_id.to_string(),
+                    timestamp,
+                },
+                index,
+            );
+            activity
         };
-        let _ = self.persistence_tx.try_send(record);
 
+        let mut acts = self.activities.write().await;
+        acts.push_front(activity);
+        if acts.len() > 15 {
+            acts.pop_back();
+        }
         Ok(pixel_point)
     }
 

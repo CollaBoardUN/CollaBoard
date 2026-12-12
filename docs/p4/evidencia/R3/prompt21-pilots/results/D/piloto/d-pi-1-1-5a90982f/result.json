@@ -1,0 +1,118 @@
+{
+  "status": "COMPLETE",
+  "run": "d-pi-1-1-5a90982f",
+  "condition": "D",
+  "workload": "pixels",
+  "repetition": 1,
+  "vus": 1,
+  "chat_vus": 1,
+  "gateway_probe": null,
+  "window_s": 60,
+  "warmup_s": 15,
+  "scenario_starts_ms": {
+    "pixels": 1797107092557
+  },
+  "k6_exit": 0,
+  "advisory_latency_threshold_met": true,
+  "restart_detected": [],
+  "clock": {
+    "mono": 5408281144532,
+    "utc": 1797107092508263164,
+    "capture_ns": 1052
+  },
+  "clock_drift_ns": 175,
+  "t0": {
+    "utc": 1797107115315634318,
+    "mono": 5431088515686,
+    "signal": "SIGKILL",
+    "host": "pixels-nosqldb",
+    "command_started": {
+      "mono": 5430879108865,
+      "utc": 1797107115106227402,
+      "capture_ns": 841
+    },
+    "command_returned": {
+      "mono": 5431077707363,
+      "utc": 1797107115304825899,
+      "capture_ns": 762
+    }
+  },
+  "t1": {
+    "kind": "hello",
+    "mono": 5433411821614,
+    "utc": 1797107117638940562,
+    "host": "mongo-node-2:27017",
+    "primary": true,
+    "set": "rs0",
+    "started": 5433411180301,
+    "resolution_bound_ms": 75.727418
+  },
+  "t4": {
+    "kind": "reintegrated",
+    "mono": 5471722548405,
+    "utc": 1797107155949667192,
+    "host": "pixels-nosqldb:27017",
+    "optime_lag_s": 0.0
+  },
+  "election_observed_ms": 2323.305928,
+  "reintegration_observed_ms": 40634.032719,
+  "queue": {
+    "available": true,
+    "pending_total": 0,
+    "accepted": 12,
+    "confirmed": 12,
+    "failed": 0,
+    "unknown": 0,
+    "retries": 0,
+    "balanced": true,
+    "drained": true
+  },
+  "drain_ms": 87.190496,
+  "reconcile_ms": 100.554597,
+  "observer_streaming": true,
+  "resource_samples": 10,
+  "observer_resource_samples": 10,
+  "gateway_429": [],
+  "unclassified_429": [],
+  "services": {
+    "pixels": {
+      "attempted": 12,
+      "statuses": {
+        "200": 12
+      },
+      "latency_ms": {
+        "avg": 1.94532775,
+        "p50": 1.7027295,
+        "p95": 3.3415241499999992,
+        "p99": 3.7102648300000003
+      },
+      "admitted": 12,
+      "admitted_per_s": 0.2,
+      "durable_in_window_per_s_lower_bound": 0.2,
+      "durable_final": 12,
+      "unconfirmed_sequences": [],
+      "duplicates": 0,
+      "stream_errors": [],
+      "first_confirmation": {
+        "kind": "commit",
+        "mono": 5434174436841,
+        "utc": 1797107118401555588,
+        "service": "pixels",
+        "value": [
+          5,
+          0,
+          "#0EA5E9",
+          "d-pi-1-1-5a90982f-vu-1",
+          1,
+          56,
+          "6b1dabfe4d901b16e5b4f5a5"
+        ]
+      },
+      "rto_observed_ms": 3085.921155,
+      "rto_valid": true,
+      "rpo_prefault_count": 5,
+      "rpo_absent_or_changed_sequences": []
+    }
+  },
+  "classification": "PRELIMINARY_NO_CREDIT_CONTROL"
+}

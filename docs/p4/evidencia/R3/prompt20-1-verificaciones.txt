@@ -1,0 +1,28 @@
+CollaBoard R3 | Prompt 20.1 | Azure, sin despliegue ni carga
+SSH BatchMode + StrictHostKeyChecking: PASS; ph4ntom@collaboard-r3.
+IMDS: westus2, Standard_B4as_v2, Premium_LRS administrado, 128 GiB, caché ReadWrite.
+Ubuntu 24.04.5 LTS x86_64, 4 vCPU, AVX presente. NTP sincronizado, zona UTC.
+14 GiB de RAM disponibles, sin swap. 121 GiB libres tras instalación.
+DNS/HTTPS hacia Docker: PASS. DockerRoot /var/lib/docker en /dev/sda1 ext4.
+Subred visible 10.40.1.0/24 sin solapamiento con bridge y pools evaluados.
+Sin cambios en NSG, sin nuevos recursos Azure y sin uso de VirtualBox.
+
+Git: feat/p4-Marlon-tarea, c1557b80b43a3092bb347a975adeed18074e8212.
+Pack, parche binario y selección R3; 8 rastreados modificados, 75 nuevos.
+SHA-256 manifiesto 1c206ce43fe607eac09070df25f8a28fcfb16a3b3bea2a51890acf58cbafa517.
+PASS roundtrip del parche, conectividad, hashes, LF y modos. Dos blobs de caché histórica omitidos.
+Sin commits o cambios de rama en Windows. Ajuste posterior de VUs y documentación con hash verificado.
+
+sudo -n true: PASS. Engine y CLI 29.10.2 / Compose plugin 5.8.1 / Buildx 0.39.1.
+docker run --rm hello-world: PASS. Grupo docker de ph4ntom sin cambios.
+Git 2.43.0 / Python 3.12.3 con venv / PyYAML 6.0.1 / Node 22.24.0 / k6 0.54.0.
+Modelos A0, A y PSS con/sin benchmark: PASS. MongoDB interno y 0 puertos MongoDB/PostgreSQL.
+10 unitarias del banco, 5 unitarias Azure y cuatro k6 inspect: PASS.
+Muestreo Linux de 2 s sin carga: PASS.
+No quedaron contenedores ni se inició el stack.
+
+Telemetría Azure Monitor PENDING. Azure CLI ausente en ambas superficies consultadas.
+Créditos disponibles: sin medición. CPU burstable, base nominal 40 %; 14,4 créditos teóricos para 360 s a 100 %.
+Generador independiente PENDING. Sin nueva VM, sin túnel calibrado.
+TLS integrado, S1–S5, pilotos, pruebas destructivas y matriz: NOT RUN.
+Registros crudos anexos: instalación, herramientas y validación remota de prompt20-1.

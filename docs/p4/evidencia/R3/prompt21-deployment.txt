@@ -1,0 +1,59 @@
+Prompt 21 / 21.1 | Despliegue integrado R3 en Azure (arqsoft-cloud, hostname collaboard-r3)
+Repo /home/ph4ntom/CollaBoard · rama feat/p4-Marlon-tarea · HEAD c1557b80b43a3092bb347a975adeed18074e8212
+Proyecto p4r3cluster · COMPOSE_FILE docker-compose.yml:notifications-module/compose.gateway.yml:docker-compose.r3.yml:<estado>/loopback.yml
+Perfil pixels-ui · env-file <estado>/lab.env · origen https://localhost:18443 (loopback) · estado ~/.local/state/collaboard-r3/p21-P8TZJ5hK
+Docker Engine 29.10.2 · Compose 5.8.1 · k6 0.54.0 · Standard_B4as_v2 4 vCPU / 15 GiB
+
+== Cronología (UTC, de public/checkpoints.tsv) ==
+19:30:47  prepare            rc=0   (Codex) modelo Compose y bindings loopback verificados
+19:30:47  build              rc=0   (Codex) 12 imágenes
+19:38:57  start              rc=1   (Codex) RabbitMQ en bucle de reinicio; Codex agotó la cuota
+--- Prompt 21.1 (Claude Code) ---
+19:44     diagnóstico        rabbitmq: "File operation error: eacces. Target: /etc/rabbitmq/rabbitmq.conf"
+                             imagen: -rw------- root /etc/rabbitmq/{rabbitmq.conf,definitions.template.json}
+                             causa raíz: transferencia Windows->Linux con umask 077 (1259 archivos 0600, 244 dirs 0700)
+                             auditoría por usuario de runtime: además collaboration-api, pizarra-api (/app no atravesable),
+                             pixels-ui (SVG ilegibles para el worker nginx)
+19:47:22  corrección         chmod go+rX del árbol (excepto .git); después: 0 archivos ilegibles
+19:48:01  rebuild            rabbitmq, collaboration-api, pizarra-api, pixels-ui rc=0 (resto reutilizado; volúmenes intactos)
+19:48:35  start              rc=0   (deploy.sh de Codex reanudado por checkpoints)
+19:48:41  health             rc=0   /healthz por TLS; 19 servicios en ejecución + 2 inicializadores Exited(0)
+19:49:23  acceptance         rc=0   rs0 PRIMARY+2 SECONDARY; Chat 201/200 idempotente y 1 escritura majority; Pixels 200/429/FIFO majority
+19:49:39  security-deps      rc=0
+19:49:55  S1                 rc=0
+19:49:57  S2                 rc=1   F06: puertos de laboratorio 18088/18443 no declarados como gateway
+19:51:05  incidente          wrapper lanzado con marcador prematuro (comillas perdidas en PowerShell): pilot-B-up iniciado
+19:51:49                     proceso propio detenido antes de recrear contenedores; gateway/proxy sin cambios (creados 19:38:51)
+19:56:31  S3                 rc=0
+19:56:32  S3-Mongo           rc=1   docker run 125: imagen de sonda mongo:7 ausente (--pull=never)
+19:56:33  S4                 rc=0
+19:56:38  S5-policy          rc=0
+19:56:39  S5-live            rc=0
+19:56:58  S4-web             rc=0   auth-api restaurado
+20:00:59  rust               rc=124 timeout 240 s de build en frío
+20:01:17  S2                 rc=0   con --allowed-ports 18088,18443 (r3_regression.sh)
+20:05:18  rust               rc=124
+20:05–20:13 pilot-B-up       overlay benchmark verificado (verify_model), cpuset SUT 0-1 / k6 2 / observador 3
+20:13–20:29 pilotos B, C, D  11 corridas COMPLETE; restauración rs0 verificada tras cada C/D
+20:29:07  pilot-B-stop       compose stop p4r3cluster
+20:29–20:37 pilotos A        build+up p4r3control (rs0 de un miembro); 5 corridas COMPLETE; stop
+20:37–20:50 pilotos A0       git archive c1557b8 (umask 022), standalone; 5 corridas COMPLETE; stop
+20:51:26  restore-integrated rc=0   p4r3cluster sin overlay, cpuset 0-3, PSS sano, aceptación final PASS
+20:52:44  S3-Mongo           rc=0   sonda mongo:7.0.43 (r3_mongo_cluster.py)
+20:52:46  rust               rc=101 failed to download core_detect (dev-dependency, red interna)
+21:01:24  rust               rc=101 openssl-sys sin openssl-dev en builder Alpine
+21:14:13  rust               rc=0   Dockerfile.r3: cargo fetch + openssl-dev/pkgconf; 12 unitarias + rs0_replay + single_flush 100 FIFO
+
+== Resultado de validación (prompt21_validate.sh) ==
+acceptance PASS · S1 PASS · S2 PASS · S3 PASS · S3-Mongo PASS · S4 PASS · S4-web PASS · S5-policy PASS · S5-live PASS · rust PASS
+
+== Pilotos (PRELIMINARES: sin admisión Azure Monitor; 1 VU; rep 1) ==
+21/21 COMPLETE · k6_exit 0 · restart_detected [] · 429 gateway 0 · 429 sin origen 0
+D: elección 2323/2480/2609 ms · RTO 3086/2490/3842 ms (válidos) · T4 40.6–41.6 s · RPO 0 (5/21/5 confirmadas pre-fallo, 0 ausentes)
+Tabla completa: docs/p4/R3-INTEGRATED-DEPLOYMENT-REPORT.md §6
+
+== Estado final ==
+p4r3cluster en ejecución (configuración integrada normal). p4r3control detenido, volúmenes conservados.
+Sin tmux activos. No se usó down -v, prune ni reconstrucción global. Sin commit/push/merge/reset/clean.
+Logs crudos: prompt21-deployment-logs/ · seguridad: prompt21-security/ · pilotos: prompt21-pilots/
+(raw-k6-console-logs.tgz agrupa los console.log por solicitud: 177 MB sin comprimir)

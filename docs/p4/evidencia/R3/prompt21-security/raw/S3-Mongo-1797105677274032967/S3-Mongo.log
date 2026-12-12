@@ -1,0 +1,4 @@
+FAIL R3: Docker devolvió 125 en run
+PASS pixels-nosqldb · red interna, sin puertos publicados, keyfile 999:999:0400
+PASS mongo-node-2 · red interna, sin puertos publicados, keyfile 999:999:0400
+PASS mongo-node-3 · red interna, sin puertos publicados, keyfile 999:999:0400

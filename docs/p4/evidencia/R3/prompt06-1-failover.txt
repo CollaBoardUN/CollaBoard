@@ -1,0 +1,34 @@
+
+Prompt 06.1 | SIGKILL real y cola de Pixels | 2026-12-11T20:19:30.996828+00:00
+Imagen: collaboard-r3-pixels:prompt06-1 (71510dc50257)
+rs0 verificado antes de modificarlo: {'pixels-nosqldb': 'SECONDARY', 'mongo-node-2': 'PRIMARY', 'mongo-node-3': 'SECONDARY'}
+PASS inicio offline, HTTP 200 de admisión y cooldown HTTP 429; MongoDB conserva (166, 165) rojo
+PASS cola >20 s: 21094 ms, primer intento pendiente, 503 sin pintar
+PASS recuperación sin reiniciar, fusión del canvas y lectura majority de la escritura en cola
+T0=1797020414401 ms (die 137), T1=1797020421325 ms (mongo-node-3:27017), T3=1797020421426 ms
+Elección preliminar=6924 ms; primera observación durable posterior=7025 ms
+PASS mayoría con PRIMARY original detenido: 100/100, sin duplicados; reintentos=2, transitorios=2, unknown=0
+PASS reintento de aplicación observado
+T4=1797020440054 ms: mongo-node-2 SECONDARY, retraso optime <1 s, política unless-stopped restaurada
+PASS SIGTERM y drenaje con lectura majority
+Trazas sanitizadas de Pixels:
+2026-12-11T20:19:41.734145Z  WARN collaboard_pixel_backend::db::worker: Pixels: reintento de persistencia reason="server_selection"
+2026-12-11T20:20:06.028840Z  INFO collaboard_pixel_backend::db: Pixels: snapshot persistido integrado en el lienzo restored=9
+2026-12-11T20:20:06.028932Z  INFO collaboard_pixel_backend::db: Pixels: conectividad MongoDB connected=true reason="primary_reachable"
+2026-12-11T20:20:06.037527Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="flush" accepted=1 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=1 retries=0 transient=8 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=1 obsolete=0 flush_ms=22151 flushes=1 flush_total_ms=22151
+2026-12-11T20:20:09.734842Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=1 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=1 retries=0 transient=8 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=1 obsolete=0 flush_ms=0 flushes=1 flush_total_ms=22151
+2026-12-11T20:20:13.734796Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=1 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=1 retries=0 transient=8 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=1 obsolete=0 flush_ms=0 flushes=1 flush_total_ms=22151
+2026-12-11T20:20:17.120656Z  INFO collaboard_pixel_backend::db: Pixels: conectividad MongoDB connected=false reason="server_selection"
+2026-12-11T20:20:17.120696Z  WARN collaboard_pixel_backend::db::worker: Pixels: reintento de persistencia reason="server_selection"
+2026-12-11T20:20:21.288152Z  INFO collaboard_pixel_backend::db: Pixels: conectividad MongoDB connected=true reason="majority_confirmed"
+2026-12-11T20:20:21.671878Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="flush" accepted=101 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=101 retries=2 transient=10 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=101 obsolete=0 flush_ms=6552 flushes=2 flush_total_ms=28703
+2026-12-11T20:20:23.735098Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=101 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=101 retries=2 transient=10 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=101 obsolete=0 flush_ms=0 flushes=2 flush_total_ms=28703
+2026-12-11T20:20:25.735223Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=101 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=101 retries=2 transient=10 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=101 obsolete=0 flush_ms=0 flushes=2 flush_total_ms=28703
+2026-12-11T20:20:27.735457Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=101 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=101 retries=2 transient=10 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=101 obsolete=0 flush_ms=0 flushes=2 flush_total_ms=28703
+2026-12-11T20:20:31.734932Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=101 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=101 retries=2 transient=10 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=101 obsolete=0 flush_ms=0 flushes=2 flush_total_ms=28703
+2026-12-11T20:20:33.735493Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=101 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=101 retries=2 transient=10 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=101 obsolete=0 flush_ms=0 flushes=2 flush_total_ms=28703
+2026-12-11T20:20:37.735497Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="idle" accepted=101 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=101 retries=2 transient=10 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=101 obsolete=0 flush_ms=0 flushes=2 flush_total_ms=28703
+2026-12-11T20:20:40.997072Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="flush" accepted=102 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=102 retries=2 transient=10 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=102 obsolete=0 flush_ms=6 flushes=3 flush_total_ms=28709
+2026-12-11T20:20:40.997138Z  INFO collaboard_pixel_backend::db: Pixels: conectividad MongoDB connected=false reason="worker_stopped"
+2026-12-11T20:20:40.997147Z  INFO collaboard_pixel_backend::db::worker: Pixels: resumen de persistencia R3 phase="shutdown" accepted=102 pending=0 oldest_pending_age_ms=0 queued=0 in_batch=0 confirmed=102 retries=2 transient=10 failed=0 unknown=0 rejected_full=0 rejected_closed=0 rejected_age=1 first_attempts=102 obsolete=0 flush_ms=0 flushes=3 flush_total_ms=28709
+exit=0

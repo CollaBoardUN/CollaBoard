@@ -1,0 +1,19 @@
+PASS pixels-nosqldb · red interna, sin puertos publicados, keyfile 999:999:0400
+PASS mongo-node-2 · red interna, sin puertos publicados, keyfile 999:999:0400
+PASS mongo-node-3 · red interna, sin puertos publicados, keyfile 999:999:0400
+PASS reverse-proxy · TCP denegado hacia los tres miembros
+PASS gateway · TCP denegado hacia los tres miembros
+PASS chat-api · TCP y autenticación desde su red; acceso cruzado y administrativo denegado
+PASS web-ssr · TCP denegado hacia los tres miembros
+PASS auth-api · TCP denegado hacia los tres miembros
+PASS rabbitmq · TCP denegado hacia los tres miembros
+PASS pizarra-api · TCP denegado hacia los tres miembros
+PASS pixels-ui · TCP denegado hacia los tres miembros
+PASS collaboration-api · TCP denegado hacia los tres miembros
+PASS pixels-api · TCP y autenticación desde su red; acceso cruzado y administrativo denegado
+PASS message-worker · TCP denegado hacia los tres miembros
+PASS notification-api · TCP denegado hacia los tres miembros
+PASS user-db · TCP denegado hacia los tres miembros
+PASS notification-db · TCP denegado hacia los tres miembros
+PASS canvas-db · TCP denegado hacia los tres miembros
+PASS board-db · TCP denegado hacia los tres miembros

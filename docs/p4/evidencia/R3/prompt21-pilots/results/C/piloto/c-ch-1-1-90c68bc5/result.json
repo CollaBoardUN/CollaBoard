@@ -1,0 +1,70 @@
+{
+  "status": "COMPLETE",
+  "run": "c-ch-1-1-90c68bc5",
+  "condition": "C",
+  "workload": "chat",
+  "repetition": 1,
+  "vus": 1,
+  "chat_vus": 1,
+  "gateway_probe": null,
+  "window_s": 60,
+  "warmup_s": 15,
+  "scenario_starts_ms": {
+    "chat": 1797107001321
+  },
+  "k6_exit": 0,
+  "advisory_latency_threshold_met": true,
+  "restart_detected": [],
+  "clock": {
+    "mono": 5317042431899,
+    "utc": 1797107001269550410,
+    "capture_ns": 792
+  },
+  "clock_drift_ns": 29,
+  "t0": null,
+  "t1": null,
+  "t4": {
+    "kind": "reintegrated",
+    "mono": 5382186768642,
+    "utc": 1797107066413887379,
+    "host": "mongo-node-2:27017",
+    "optime_lag_s": 0.0
+  },
+  "election_observed_ms": null,
+  "reintegration_observed_ms": null,
+  "queue": null,
+  "drain_ms": null,
+  "reconcile_ms": 100.605317,
+  "observer_streaming": true,
+  "resource_samples": 10,
+  "observer_resource_samples": 10,
+  "gateway_429": [],
+  "unclassified_429": [],
+  "services": {
+    "chat": {
+      "attempted": 59,
+      "statuses": {
+        "201": 59
+      },
+      "latency_ms": {
+        "avg": 30.063115830508472,
+        "p50": 26.469514,
+        "p95": 52.246465499999964,
+        "p99": 60.302099080000005
+      },
+      "admitted": 59,
+      "admitted_per_s": 0.9833333333333333,
+      "durable_in_window_per_s_lower_bound": 0.9833333333333333,
+      "durable_final": 59,
+      "unconfirmed_sequences": [],
+      "duplicates": 0,
+      "stream_errors": [],
+      "first_confirmation": null,
+      "rto_observed_ms": null,
+      "rto_valid": false,
+      "rpo_prefault_count": 0,
+      "rpo_absent_or_changed_sequences": []
+    }
+  },
+  "classification": "PRELIMINARY_NO_CREDIT_CONTROL"
+}

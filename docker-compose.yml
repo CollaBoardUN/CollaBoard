@@ -345,7 +345,9 @@ services:
       - pixels_mongo_data:/data/db
       - ./mongo/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "mongosh --quiet -u \"$$MONGO_INITDB_ROOT_USERNAME\" -p \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval 'db.runCommand({ping:1}).ok' | grep -q 1"]
+      # Compose 2.2.3 concatenates healthcheck arrays instead of replacing them.
+      # The R3 override mounts this probe; standalone keeps the original ping.
+      test: ["CMD-SHELL", "if [ -r /opt/r3/rs-init.sh ]; then exec bash /opt/r3/rs-init.sh health; fi; mongosh --quiet -u \"$$MONGO_INITDB_ROOT_USERNAME\" -p \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval 'db.runCommand({ping:1}).ok' | grep -q 1"]
       interval: 5s
       timeout: 5s
       retries: 20

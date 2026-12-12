@@ -1,0 +1,36 @@
+git version 2.43.0
+Python 3.12.3
+PyYAML 6.0.1
+v22.24.0
+k6 v0.54.0 (commit/baba871c8a, go1.23.1, linux/amd64)
+               total        used        free      shared  buff/cache   available
+Mem:           4.7Gi       464Mi       3.8Gi       1.0Mi       675Mi       4.3Gi
+Swap:          4.0Gi          0B       4.0Gi
+4
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        77G  7.1G   66G  10% /
+Docker Compose version v2.32.4
+test_control_keeps_mongo_names_and_separates_shared_volumes (test_run.Benchmark.test_control_keeps_mongo_names_and_separates_shared_volumes) ... ok
+test_gateway_429_attribution_separates_cooldown_and_local_limit (test_run.Benchmark.test_gateway_429_attribution_separates_cooldown_and_local_limit) ... ok
+test_late_t1_is_not_accepted_as_election (test_run.Benchmark.test_late_t1_is_not_accepted_as_election) ... ok
+test_old_pixels_version_not_accepted_after_fault (test_run.Benchmark.test_old_pixels_version_not_accepted_after_fault) ... ok
+test_pinned_cpu_ranges (test_run.Benchmark.test_pinned_cpu_ranges) ... ok
+test_precise_election_and_post_fault_confirmation (test_run.Benchmark.test_precise_election_and_post_fault_confirmation) ... ok
+test_raw_and_k6_log_parsing (test_run.Benchmark.test_raw_and_k6_log_parsing) ... ok
+test_rejects_published_port_and_nonfixture_origin (test_run.Benchmark.test_rejects_published_port_and_nonfixture_origin) ... ok
+test_standalone_has_no_stream_rate_and_duplicates_are_detected (test_run.Benchmark.test_standalone_has_no_stream_rate_and_duplicates_are_detected) ... ok
+test_waiting_work_not_counted_as_durable_and_unknown_accounted (test_run.Benchmark.test_waiting_work_not_counted_as_durable_and_unknown_accounted) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.006s
+
+OK
+PASS modelo PSS sin benchmark
+PASS: dos bindings loopback y límites experimentales aplicados
+PASS modelo PSS con benchmark
+PASS modelo A sin benchmark
+PASS: dos bindings loopback y límites experimentales aplicados
+PASS modelo A con benchmark
+PASS modelo A0 sin benchmark
+PASS: dos bindings loopback y límites experimentales aplicados
+PASS modelo A0 con benchmark

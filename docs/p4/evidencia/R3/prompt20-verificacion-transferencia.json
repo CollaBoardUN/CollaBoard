@@ -1,0 +1,11 @@
+{
+  "branch": "feat/p4-Marlon-tarea",
+  "head": "c1557b80b43a3092bb347a975adeed18074e8212",
+  "manifest_sha256": "56857ccf53ec40ad9c0746ad13abcedba6d4e02d9c6a4287883f47848a1bfdd9",
+  "tracked_changes": 8,
+  "new_files": 65,
+  "git_pack_connected": true,
+  "omitted_historical_cache_blobs": 2,
+  "patch_roundtrip": true,
+  "file_hashes_modes_lf": true
+}

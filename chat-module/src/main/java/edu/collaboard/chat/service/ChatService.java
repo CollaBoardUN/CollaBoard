@@ -1,6 +1,7 @@
 package edu.collaboard.chat.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.mongodb.ReadConcern;
 import edu.collaboard.chat.data.ChatMessage;
 import edu.collaboard.chat.data.ChatMessageRepository;
 import edu.collaboard.chat.realtime.ChatSocketHandler;
@@ -13,6 +14,7 @@ import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import org.springframework.dao.DuplicateKeyException;
@@ -87,7 +89,7 @@ public class ChatService {
         }
 
         JsonNode board = collaboration.requireAction(user.token(), boardId, "chat:send");
-        var existing = messages.findByBoardIdAndSenderIdAndClientMessageId(boardId, user.id(), clientMessageId);
+        var existing = findConfirmedDuplicate(boardId, user.id(), clientMessageId);
         if (existing.isPresent()) return new SendResult(existing.get(), false);
         List<String> recipients = collaboration.memberIds(user.token(), boardId).stream()
                 .filter(id -> !id.equals(user.id()) && !sockets.isViewing(boardId, id)).distinct().toList();
@@ -116,10 +118,17 @@ public class ChatService {
             sockets.broadcast(boardId, saved);
             return new SendResult(saved, true);
         } catch (DuplicateKeyException duplicate) {
-            ChatMessage prior = messages.findByBoardIdAndSenderIdAndClientMessageId(boardId, user.id(), clientMessageId)
+            ChatMessage prior = findConfirmedDuplicate(boardId, user.id(), clientMessageId)
                     .orElseThrow(() -> duplicate);
             return new SendResult(prior, false);
         }
+    }
+
+    private Optional<ChatMessage> findConfirmedDuplicate(String boardId, String senderId, String clientMessageId) {
+        Query query = Query.query(Criteria.where("boardId").is(boardId)
+                .and("senderId").is(senderId).and("clientMessageId").is(clientMessageId))
+                .withReadConcern(ReadConcern.MAJORITY);
+        return Optional.ofNullable(mongo.findOne(query, ChatMessage.class));
     }
 
     private String encodeCursor(ChatMessage message) {

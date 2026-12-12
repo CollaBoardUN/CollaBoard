@@ -1,0 +1,548 @@
+ Image mongo:7.0.43 Pulling 
+ Image postgres:16-alpine Pulling 
+ 7abe9b2477b0 Pulling fs layer 0B
+ 98c4455a9898 Pulling fs layer 0B
+ c1ae443f1e54 Pulling fs layer 0B
+ cbbf1927e501 Pulling fs layer 0B
+ 763db67a4019 Pulling fs layer 0B
+ 47f7b7c9d009 Pulling fs layer 0B
+ 1ba0da4cb69c Pulling fs layer 0B
+ a58c554e4124 Pulling fs layer 0B
+ c1ae443f1e54 Downloading 14.68MB
+ cbbf1927e501 Downloading 1.778kB
+ cbbf1927e501 Download complete 0B
+ 1ba0da4cb69c Download complete 0B
+ 7abe9b2477b0 Download complete 0B
+ c1ae443f1e54 Downloading 48.23MB
+ c1ae443f1e54 Downloading 76.55MB
+ 98c4455a9898 Downloading 5.243MB
+ 763db67a4019 Download complete 0B
+ c1ae443f1e54 Downloading 104.9MB
+ 47f7b7c9d009 Download complete 0B
+ 98c4455a9898 Downloading 27.26MB
+ a58c554e4124 Downloading 116B
+ c1ae443f1e54 Downloading 139.5MB
+ 98c4455a9898 Downloading 29.75MB
+ 916b0eb93fde Pulling fs layer 0B
+ 898651e0ce15 Pulling fs layer 0B
+ 500db269cc2e Pulling fs layer 0B
+ 9097855ad67b Pulling fs layer 0B
+ 23754c26a4ad Pulling fs layer 0B
+ e2a854d6d25e Pulling fs layer 0B
+ aaf58bcf4530 Pulling fs layer 0B
+ 0f410340a957 Pulling fs layer 0B
+ 572487191001 Pulling fs layer 0B
+ 27d27886f93b Pulling fs layer 0B
+ a58c554e4124 Downloading 116B
+ c1ae443f1e54 Downloading 174.1MB
+ 98c4455a9898 Downloading 29.75MB
+ 916b0eb93fde Already exists 0B
+ a58c554e4124 Downloading 116B
+ c1ae443f1e54 Downloading 207.6MB
+ 98c4455a9898 Downloading 29.75MB
+ c1ae443f1e54 Downloading 242.2MB
+ a58c554e4124 Downloading 116B
+ 898651e0ce15 Downloading 1.002kB
+ 500db269cc2e Downloading 171B
+ c1ae443f1e54 Downloading 264.6MB
+ 98c4455a9898 Download complete 0B
+ a58c554e4124 Download complete 0B
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ 500db269cc2e Download complete 0B
+ 898651e0ce15 Download complete 0B
+ 98c4455a9898 Extracting 1B
+ c1ae443f1e54 Downloading 264.6MB
+ 0f410340a957 Downloading 116B
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ 98c4455a9898 Extracting 1B
+ c1ae443f1e54 Downloading 264.6MB
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 24.12MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 98c4455a9898 Extracting 1B
+ c1ae443f1e54 Downloading 264.6MB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 55.57MB
+ e2a854d6d25e Downloading 6.103kB
+ 98c4455a9898 Extracting 1B
+ c1ae443f1e54 Downloading 264.6MB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 89.13MB
+ e2a854d6d25e Downloading 6.103kB
+ 98c4455a9898 Extracting 1B
+ c1ae443f1e54 Downloading 264.6MB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 98c4455a9898 Extracting 1B
+ c1ae443f1e54 Downloading 264.6MB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 98c4455a9898 Extracting 1B
+ c1ae443f1e54 Downloading 264.6MB
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 98c4455a9898 Extracting 1B
+ c1ae443f1e54 Downloading 264.6MB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 98c4455a9898 Extracting 1B
+ c1ae443f1e54 Downloading 264.6MB
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 98c4455a9898 Extracting 1B
+ c1ae443f1e54 Downloading 264.6MB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ 98c4455a9898 Extracting 1B
+ c1ae443f1e54 Downloading 264.6MB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 98c4455a9898 Extracting 2B
+ c1ae443f1e54 Downloading 264.6MB
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 98c4455a9898 Extracting 2B
+ c1ae443f1e54 Downloading 264.6MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ 98c4455a9898 Extracting 2B
+ c1ae443f1e54 Downloading 264.6MB
+ 98c4455a9898 Extracting 2B
+ c1ae443f1e54 Downloading 264.6MB
+ 98c4455a9898 Extracting 2B
+ c1ae443f1e54 Downloading 264.6MB
+ 98c4455a9898 Extracting 2B
+ c1ae443f1e54 Downloading 264.6MB
+ 98c4455a9898 Extracting 2B
+ c1ae443f1e54 Downloading 264.6MB
+ 98c4455a9898 Extracting 2B
+ c1ae443f1e54 Downloading 264.6MB
+ 98c4455a9898 Extracting 2B
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ c1ae443f1e54 Downloading 264.6MB
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 98c4455a9898 Extracting 2B
+ c1ae443f1e54 Downloading 264.6MB
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 98c4455a9898 Extracting 3B
+ c1ae443f1e54 Downloading 264.6MB
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 98c4455a9898 Extracting 3B
+ c1ae443f1e54 Downloading 264.6MB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ 98c4455a9898 Extracting 3B
+ c1ae443f1e54 Downloading 264.6MB
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Downloading 9.671kB
+ aaf58bcf4530 Downloading 183B
+ 572487191001 Downloading 166B
+ 0f410340a957 Downloading 116B
+ 98c4455a9898 Extracting 3B
+ c1ae443f1e54 Downloading 264.6MB
+ 5447fcc40cda Downloading 3.204MB
+ 9097855ad67b Downloading 901.1kB
+ 23754c26a4ad Download complete 0B
+ aaf58bcf4530 Download complete 0B
+ 0f410340a957 Downloading 116B
+ 27d27886f93b Downloading 114.2MB
+ e2a854d6d25e Downloading 6.103kB
+ 898651e0ce15 Extracting 1B
+ 98c4455a9898 Extracting 3B
+ 527a7214f973 Downloading 27.89kB
+ c1ae443f1e54 Download complete 0B
+ 5447fcc40cda Downloading 3.204MB
+ 0f410340a957 Download complete 0B
+ 27d27886f93b Download complete 0B
+ e2a854d6d25e Download complete 0B
+ 9097855ad67b Download complete 0B
+ 572487191001 Download complete 0B
+ 11c1972e35d8 Downloading 598.8kB
+ 98c4455a9898 Extracting 3B
+ 527a7214f973 Download complete 0B
+ 5447fcc40cda Download complete 0B
+ 11c1972e35d8 Downloading 598.8kB
+ eb872e918173 Downloading 42.29kB
+ 898651e0ce15 Pull complete 0B
+ 98c4455a9898 Extracting 3B
+ eb872e918173 Download complete 0B
+ 11c1972e35d8 Download complete 0B
+ 98c4455a9898 Extracting 3B
+ 500db269cc2e Pull complete 0B
+ 98c4455a9898 Extracting 3B
+ 9097855ad67b Pull complete 0B
+ 98c4455a9898 Extracting 4B
+ 0f410340a957 Pull complete 0B
+ 27d27886f93b Extracting 1B
+ 98c4455a9898 Extracting 4B
+ 27d27886f93b Extracting 1B
+ 98c4455a9898 Pull complete 0B
+ 27d27886f93b Extracting 1B
+ cbbf1927e501 Pull complete 0B
+ 763db67a4019 Extracting 1B
+ 27d27886f93b Extracting 1B
+ 763db67a4019 Pull complete 0B
+ 47f7b7c9d009 Pull complete 0B
+ a58c554e4124 Extracting 1B
+ 27d27886f93b Extracting 1B
+ 1ba0da4cb69c Pull complete 0B
+ a58c554e4124 Pull complete 0B
+ c1ae443f1e54 Extracting 1B
+ 27d27886f93b Extracting 1B
+ c1ae443f1e54 Extracting 1B
+ 27d27886f93b Extracting 1B
+ c1ae443f1e54 Extracting 1B
+ 27d27886f93b Extracting 1B
+ c1ae443f1e54 Extracting 1B
+ 27d27886f93b Extracting 1B
+ c1ae443f1e54 Extracting 1B
+ 27d27886f93b Extracting 1B
+ c1ae443f1e54 Extracting 1B
+ 27d27886f93b Extracting 1B
+ c1ae443f1e54 Extracting 1B
+ 27d27886f93b Extracting 2B
+ c1ae443f1e54 Extracting 1B
+ 27d27886f93b Extracting 2B
+ c1ae443f1e54 Extracting 1B
+ 27d27886f93b Extracting 2B
+ c1ae443f1e54 Extracting 1B
+ 27d27886f93b Extracting 2B
+ c1ae443f1e54 Extracting 1B
+ 27d27886f93b Extracting 2B
+ c1ae443f1e54 Extracting 2B
+ 27d27886f93b Extracting 2B
+ c1ae443f1e54 Extracting 2B
+ 27d27886f93b Extracting 2B
+ c1ae443f1e54 Extracting 2B
+ 27d27886f93b Extracting 2B
+ c1ae443f1e54 Extracting 2B
+ 27d27886f93b Extracting 2B
+ c1ae443f1e54 Extracting 2B
+ 27d27886f93b Extracting 2B
+ c1ae443f1e54 Extracting 2B
+ 23754c26a4ad Pull complete 0B
+ 27d27886f93b Pull complete 0B
+ 572487191001 Extracting 1B
+ c1ae443f1e54 Extracting 2B
+ aaf58bcf4530 Pull complete 0B
+ e2a854d6d25e Pull complete 0B
+ 572487191001 Pull complete 0B
+ Image postgres:16-alpine Pulled 
+ Image postgres:16-alpine Pulling 
+ c1ae443f1e54 Extracting 2B
+ c1ae443f1e54 Extracting 2B
+ c1ae443f1e54 Extracting 2B
+ c1ae443f1e54 Extracting 3B
+ c1ae443f1e54 Extracting 3B
+ c1ae443f1e54 Extracting 3B
+ c1ae443f1e54 Extracting 3B
+ c1ae443f1e54 Extracting 3B
+ c1ae443f1e54 Extracting 3B
+ Image postgres:16-alpine Pulled 
+ Image postgres:16-alpine Pulling 
+ c1ae443f1e54 Extracting 3B
+ c1ae443f1e54 Extracting 3B
+ c1ae443f1e54 Extracting 3B
+ c1ae443f1e54 Extracting 3B
+ c1ae443f1e54 Extracting 4B
+ c1ae443f1e54 Extracting 4B
+ c1ae443f1e54 Extracting 4B
+ c1ae443f1e54 Extracting 4B
+ c1ae443f1e54 Pull complete 0B
+ 7abe9b2477b0 Pull complete 0B
+ Image mongo:7.0.43 Pulled 
+ Image postgres:16-alpine Pulling 
+ Image postgres:16-alpine Pulled 
+ Image mongo:7.0.43 Pulling 
+ Image mongo:7.0.43 Pulled 
+ Image mongo:7.0.43 Pulling 
+ Image postgres:16-alpine Pulled 
+ Image mongo:7.0.43 Pulling 
+ Image mongo:7.0.43 Pulled 
+ Image mongo:7.0.43 Pulling 
+ Image mongo:7.0.43 Pulled 
+ Image mongo:7.0.43 Pulled 
+ Volume p4r3cluster_mongo_r3_node3_data Creating 
+ Volume p4r3cluster_mongo_r3_node2_data Creating 
+ Volume p4r3cluster_mongo_r3_node3_data Created 
+ Network p4r3cluster_app Creating 
+ Volume p4r3cluster_mongo_r3_node2_data Created 
+ Network p4r3cluster_edge Creating 
+ Network p4r3cluster_app Created 
+ Network p4r3cluster_net-board Creating 
+ Network p4r3cluster_edge Created 
+ Network p4r3cluster_net-canvas Creating 
+ Network p4r3cluster_net-board Created 
+ Network p4r3cluster_net-mongo Creating 
+ Network p4r3cluster_net-canvas Created 
+ Network p4r3cluster_net-mq Creating 
+ Network p4r3cluster_net-mongo Created 
+ Network p4r3cluster_net-notif Creating 
+ Network p4r3cluster_net-mq Created 
+ Network p4r3cluster_net-user Creating 
+ Network p4r3cluster_net-notif Created 
+ Volume p4r3cluster_mongo_r3_state Creating 
+ Volume p4r3cluster_mongo_r3_state Created 
+ Volume p4r3cluster_fixture_tls Creating 
+ Volume p4r3cluster_fixture_tls Created 
+ Volume p4r3cluster_board_db_data Creating 
+ Network p4r3cluster_net-user Created 
+ Volume p4r3cluster_canvas_db_data Creating 
+ Volume p4r3cluster_board_db_data Created 
+ Volume p4r3cluster_notification_db_data Creating 
+ Volume p4r3cluster_canvas_db_data Created 
+ Volume p4r3cluster_mongo_r3_keyfile Creating 
+ Volume p4r3cluster_notification_db_data Created 
+ Volume p4r3cluster_pixels_mongo_data Creating 
+ Volume p4r3cluster_mongo_r3_keyfile Created 
+ Volume p4r3cluster_rabbitmq_data Creating 
+ Volume p4r3cluster_pixels_mongo_data Created 
+ Volume p4r3cluster_user_db_data Creating 
+ Volume p4r3cluster_rabbitmq_data Created 
+ Container p4r3cluster-pixels-ui-1 Creating 
+ Volume p4r3cluster_user_db_data Created 
+ Container p4r3cluster-web-ssr-1 Creating 
+ Container p4r3cluster-pixels-ui-1 Created 
+ Container p4r3cluster-board-db-1 Creating 
+ Container p4r3cluster-web-ssr-1 Created 
+ Container p4r3cluster-canvas-db-1 Creating 
+ Container p4r3cluster-board-db-1 Created 
+ Container p4r3cluster-notification-db-1 Creating 
+ Container p4r3cluster-canvas-db-1 Created 
+ Container p4r3cluster-mongo-keyfile-init-1 Creating 
+ Container p4r3cluster-notification-db-1 Created 
+ Container p4r3cluster-rabbitmq-1 Creating 
+ Container p4r3cluster-mongo-keyfile-init-1 Created 
+ Container p4r3cluster-user-db-1 Creating 
+ Container p4r3cluster-rabbitmq-1 Created 
+ Container p4r3cluster-collaboration-api-1 Creating 
+ Container p4r3cluster-user-db-1 Created 
+ Container p4r3cluster-pizarra-api-1 Creating 
+ Container p4r3cluster-collaboration-api-1 Created 
+ Container p4r3cluster-mongo-node-2-1 Creating 
+ Container p4r3cluster-pizarra-api-1 Created 
+ Container p4r3cluster-pixels-nosqldb-1 Creating 
+ Container p4r3cluster-mongo-node-2-1 Created 
+ Container p4r3cluster-mongo-node-3-1 Creating 
+ Container p4r3cluster-pixels-nosqldb-1 Created 
+ Container p4r3cluster-notification-api-1 Creating 
+ Container p4r3cluster-mongo-node-3-1 Created 
+ Container p4r3cluster-auth-api-1 Creating 
+ Container p4r3cluster-notification-api-1 Created 
+ Container p4r3cluster-mongo-rs-init-1 Creating 
+ Container p4r3cluster-auth-api-1 Created 
+ Container p4r3cluster-message-worker-1 Creating 
+ Container p4r3cluster-mongo-rs-init-1 Created 
+ Container p4r3cluster-pixels-api-1 Creating 
+ Container p4r3cluster-message-worker-1 Created 
+ Container p4r3cluster-chat-api-1 Creating 
+ Container p4r3cluster-pixels-api-1 Created 
+ Container p4r3cluster-chat-api-1 Created 
+ Container p4r3cluster-gateway-1 Creating 
+ Container p4r3cluster-gateway-1 Created 
+ Container p4r3cluster-reverse-proxy-1 Creating 
+ Container p4r3cluster-reverse-proxy-1 Created 
+ Container p4r3cluster-board-db-1 Starting 
+ Container p4r3cluster-canvas-db-1 Starting 
+ Container p4r3cluster-board-db-1 Started 
+ Container p4r3cluster-notification-db-1 Starting 
+ Container p4r3cluster-board-db-1 Waiting 
+ Container p4r3cluster-canvas-db-1 Started 
+ Container p4r3cluster-canvas-db-1 Waiting 
+ Container p4r3cluster-user-db-1 Starting 
+ Container p4r3cluster-notification-db-1 Started 
+ Container p4r3cluster-notification-db-1 Waiting 
+ Container p4r3cluster-web-ssr-1 Starting 
+ Container p4r3cluster-user-db-1 Started 
+ Container p4r3cluster-user-db-1 Waiting 
+ Container p4r3cluster-pixels-ui-1 Starting 
+ Container p4r3cluster-web-ssr-1 Started 
+ Container p4r3cluster-web-ssr-1 Waiting 
+ Container p4r3cluster-mongo-keyfile-init-1 Starting 
+ Container p4r3cluster-pixels-ui-1 Started 
+ Container p4r3cluster-rabbitmq-1 Starting 
+ Container p4r3cluster-mongo-keyfile-init-1 Started 
+ Container p4r3cluster-mongo-keyfile-init-1 Waiting 
+ Container p4r3cluster-rabbitmq-1 Started 
+ Container p4r3cluster-rabbitmq-1 Waiting 
+ Container p4r3cluster-mongo-keyfile-init-1 Exited 
+ Container p4r3cluster-mongo-node-2-1 Starting 
+ Container p4r3cluster-pixels-nosqldb-1 Starting 
+ Container p4r3cluster-mongo-node-2-1 Started 
+ Container p4r3cluster-mongo-node-2-1 Waiting 
+ Container p4r3cluster-mongo-node-3-1 Starting 
+ Container p4r3cluster-pixels-nosqldb-1 Started 
+ Container p4r3cluster-pixels-nosqldb-1 Waiting 
+ Container p4r3cluster-user-db-1 Healthy 
+ Container p4r3cluster-auth-api-1 Starting 
+ Container p4r3cluster-mongo-node-3-1 Started 
+ Container p4r3cluster-mongo-node-3-1 Waiting 
+ Container p4r3cluster-auth-api-1 Started 
+ Container p4r3cluster-auth-api-1 Waiting 
+ Container p4r3cluster-auth-api-1 Error dependency auth-api failed to start
+ Container p4r3cluster-rabbitmq-1 Skipped: condition "service_healthy" of service "rabbitmq" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-message-worker-1 not started: condition "service_healthy" of service "notification-db" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-mongo-node-2-1 Skipped: condition "service_healthy" of service "mongo-node-2" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-chat-api-1 not started: condition "service_completed_successfully" of service "mongo-rs-init" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-mongo-node-3-1 Skipped: condition "service_healthy" of service "mongo-node-3" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-pizarra-api-1 not started: condition "service_healthy" of service "canvas-db" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-web-ssr-1 Skipped: condition "service_healthy" of service "web-ssr" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-mongo-rs-init-1 not started: condition "service_healthy" of service "mongo-node-2" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-gateway-1 not started: condition "service_healthy" of service "auth-api" not met 
+ Container p4r3cluster-reverse-proxy-1 not started: condition "service_healthy" of service "auth-api" not met 
+ Container p4r3cluster-collaboration-api-1 not started: condition "service_healthy" of service "board-db" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-notification-api-1 not started: condition "service_healthy" of service "notification-db" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-board-db-1 Skipped: condition "service_healthy" of service "board-db" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-notification-db-1 Skipped: condition "service_healthy" of service "notification-db" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-pixels-nosqldb-1 Skipped: condition "service_healthy" of service "pixels-nosqldb" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-canvas-db-1 Skipped: condition "service_healthy" of service "canvas-db" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+ Container p4r3cluster-pixels-api-1 not started: condition "service_completed_successfully" of service "mongo-rs-init" not reached: interrupted by the unmet condition "service_healthy" of service "auth-api" 
+dependency failed to start: container p4r3cluster-auth-api-1 is unhealthy
+NAME                               IMAGE                           COMMAND                  SERVICE              CREATED          STATUS                                  PORTS
+p4r3cluster-auth-api-1             p4r3cluster-auth-api            "/app/auth-service"      auth-api             6 seconds ago    Restarting (1) Less than a second ago   
+p4r3cluster-board-db-1             postgres:16-alpine              "docker-entrypoint.s…"   board-db             7 seconds ago    Up 5 seconds (health: starting)         5432/tcp
+p4r3cluster-canvas-db-1            postgres:16-alpine              "docker-entrypoint.s…"   canvas-db            7 seconds ago    Up 5 seconds (health: starting)         5432/tcp
+p4r3cluster-chat-api-1             p4r3cluster-chat-api            "java -jar /app/chat…"   chat-api             6 seconds ago    Created                                 
+p4r3cluster-collaboration-api-1    p4r3cluster-collaboration-api   "sh -c 'alembic upgr…"   collaboration-api    7 seconds ago    Created                                 
+p4r3cluster-gateway-1              p4r3cluster-gateway             "/docker-entrypoint.…"   gateway              6 seconds ago    Created                                 
+p4r3cluster-message-worker-1       p4r3cluster-message-worker      "dotnet Notification…"   message-worker       6 seconds ago    Created                                 
+p4r3cluster-mongo-keyfile-init-1   mongo:7.0.43                    "timeout -k 5s 45s b…"   mongo-keyfile-init   7 seconds ago    Exited (0) 2 seconds ago                
+p4r3cluster-mongo-node-2-1         mongo:7.0.43                    "docker-entrypoint.s…"   mongo-node-2         6 seconds ago    Up 1 second (health: starting)          27017/tcp
+p4r3cluster-mongo-node-3-1         mongo:7.0.43                    "docker-entrypoint.s…"   mongo-node-3         6 seconds ago    Up 1 second (health: starting)          27017/tcp
+p4r3cluster-mongo-rs-init-1        mongo:7.0.43                    "bash /opt/r3/rs-ini…"   mongo-rs-init        6 seconds ago    Created                                 
+p4r3cluster-notification-api-1     p4r3cluster-notification-api    "dotnet Notification…"   notification-api     6 seconds ago    Created                                 
+p4r3cluster-notification-db-1      postgres:16-alpine              "docker-entrypoint.s…"   notification-db      7 seconds ago    Up 5 seconds (health: starting)         5432/tcp
+p4r3cluster-pixels-api-1           p4r3cluster-pixels-api          "/app/pixel-backend"     pixels-api           6 seconds ago    Created                                 
+p4r3cluster-pixels-nosqldb-1       mongo:7.0.43                    "docker-entrypoint.s…"   pixels-nosqldb       6 seconds ago    Up 1 second (health: starting)          27017/tcp
+p4r3cluster-pixels-ui-1            p4r3cluster-pixels-ui           "/docker-entrypoint.…"   pixels-ui            15 seconds ago   Up 4 seconds                            80/tcp
+p4r3cluster-pizarra-api-1          p4r3cluster-pizarra-api         "sh -c 'alembic upgr…"   pizarra-api          7 seconds ago    Created                                 
+p4r3cluster-rabbitmq-1             p4r3cluster-rabbitmq            "render-definitions.…"   rabbitmq             7 seconds ago    Up 2 seconds (health: starting)         4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+p4r3cluster-reverse-proxy-1        p4r3cluster-reverse-proxy       "/docker-entrypoint.…"   reverse-proxy        6 seconds ago    Created                                 
+p4r3cluster-user-db-1              postgres:16-alpine              "docker-entrypoint.s…"   user-db              7 seconds ago    Up 4 seconds (healthy)                  5432/tcp
+p4r3cluster-web-ssr-1              p4r3cluster-web-ssr             "docker-entrypoint.s…"   web-ssr              15 seconds ago   Up 4 seconds (health: starting)         3000/tcp

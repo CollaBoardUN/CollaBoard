@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "mongo/r3/prompt05-smoke.py", line 82, in verify
+    require(entry["State"]["Health"]["Status"] == "healthy", "miembro sin healthcheck sano")
+  File "mongo/r3/prompt05-smoke.py", line 24, in require
+    raise RuntimeError(reason)
+RuntimeError: miembro sin healthcheck sano
+ROLES {'pixels-nosqldb': 'SECONDARY', 'mongo-node-2': 'PRIMARY', 'mongo-node-3': 'SECONDARY'}
+ROLES {'pixels-nosqldb': 'SECONDARY', 'mongo-node-2': 'PRIMARY', 'mongo-node-3': 'SECONDARY'}
+/p4r3cluster-auth-api-1 restart=0 oom=false status=running
+/p4r3cluster-board-db-1 restart=0 oom=false status=running
+/p4r3cluster-canvas-db-1 restart=0 oom=false status=running
+/p4r3cluster-chat-api-1 restart=0 oom=false status=running
+/p4r3cluster-collaboration-api-1 restart=0 oom=false status=running
+/p4r3cluster-gateway-1 restart=0 oom=false status=running
+/p4r3cluster-message-worker-1 restart=0 oom=false status=running
+/p4r3cluster-mongo-keyfile-init-1 restart=0 oom=false status=exited
+/p4r3cluster-mongo-node-2-1 restart=0 oom=false status=running
+/p4r3cluster-mongo-node-3-1 restart=0 oom=false status=running
+/p4r3cluster-mongo-rs-init-1 restart=0 oom=false status=exited
+/p4r3cluster-notification-api-1 restart=0 oom=false status=running
+/p4r3cluster-notification-db-1 restart=0 oom=false status=running
+/p4r3cluster-pixels-api-1 restart=0 oom=false status=running
+/p4r3cluster-pixels-nosqldb-1 restart=0 oom=false status=running
+/p4r3cluster-pixels-ui-1 restart=0 oom=false status=running
+/p4r3cluster-pizarra-api-1 restart=0 oom=false status=running
+/p4r3cluster-rabbitmq-1 restart=0 oom=false status=running
+/p4r3cluster-reverse-proxy-1 restart=0 oom=false status=running
+/p4r3cluster-user-db-1 restart=0 oom=false status=running
+/p4r3cluster-web-ssr-1 restart=0 oom=false status=running

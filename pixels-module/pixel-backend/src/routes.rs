@@ -1,19 +1,19 @@
 use axum::{
-    extract::{Query, State},
+    extract::{ConnectInfo, Query, State},
     http::{header, HeaderMap, StatusCode},
     response::{IntoResponse, Json, Response},
     routing::{get, post},
     Router,
 };
 use serde::Deserialize;
-use std::sync::atomic::Ordering;
+use std::{net::SocketAddr, sync::atomic::Ordering};
 
 use crate::canvas::{CANVAS_HEIGHT, CANVAS_WIDTH};
 use crate::models::{
     ActivityItem, BoardStateResponse, HealthResponse, PlacePixelRequest, PlacePixelResponse,
     StatsResponse,
 };
-use crate::state::AppState;
+use crate::state::{AppState, PlaceError};
 use crate::ws::ws_handler;
 
 #[derive(Deserialize)]
@@ -26,6 +26,7 @@ pub fn create_router(state: AppState) -> Router {
         // Endpoints de salud
         .route("/health", get(health_check))
         .route("/api/health", get(health_check))
+        .route("/internal/r3/persistence", get(persistence_metrics))
         // Endpoints REST de Pixels
         .route("/api/pixels/canvas", get(get_canvas))
         .route("/api/pixels/board", get(get_board))
@@ -43,8 +44,19 @@ async fn health_check(State(state): State<AppState>) -> Json<HealthResponse> {
         service: "pixel-backend",
         engine: "rust-axum-atomic",
         database_connected: state.mongo.is_connected(),
+        persistence_state: state.mongo.persistence_state(),
         online_users: state.users_online.load(Ordering::Relaxed),
     })
+}
+
+async fn persistence_metrics(
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    State(state): State<AppState>,
+) -> Response {
+    if !peer.ip().is_loopback() {
+        return StatusCode::NOT_FOUND.into_response();
+    }
+    Json(state.mongo.metrics()).into_response()
 }
 
 /// GET /api/pixels/canvas: Entrega el snapshot binario o JSON del canvas
@@ -118,24 +130,28 @@ async fn place_pixel(
             }),
         )
             .into_response(),
-        Err(err_msg) => {
-            let remaining = state.cooldown.get_remaining(&payload.user_id);
-            if remaining > 0.0 {
+        Err(error) => {
+            let message = error.to_string();
+            if let PlaceError::Cooldown(remaining) = error {
                 (
                     StatusCode::TOO_MANY_REQUESTS,
                     Json(serde_json::json!({
                         "type": "COOLDOWN_ACTIVE",
                         "remaining": remaining,
-                        "message": err_msg
+                        "message": message
                     })),
                 )
                     .into_response()
             } else {
                 (
-                    StatusCode::BAD_REQUEST,
+                    if matches!(error, PlaceError::PersistenceUnavailable) {
+                        StatusCode::SERVICE_UNAVAILABLE
+                    } else {
+                        StatusCode::BAD_REQUEST
+                    },
                     Json(serde_json::json!({
                         "type": "ERROR",
-                        "message": err_msg
+                        "message": message
                     })),
                 )
                     .into_response()

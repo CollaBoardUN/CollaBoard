@@ -1,0 +1,29 @@
+CollaBoard R3 | Prompt 19 | Validación sin despliegue ni carga
+
+Compose v2.2.3 de Windows: el modelo base config --quiet salió 0.
+Su modelo benchmark conservó dos puertos en todas las interfaces y añadió dos en loopback. Se rechazó ese modelo.
+Compose v2.32.4 oficial, verificado por SHA-256 y ejecutado desde un directorio temporal:
+docker-compose.r3.yml → PASS: dos bindings loopback y límites experimentales aplicados
+docker-compose.r3-control.yml → PASS: dos bindings loopback y límites experimentales aplicados
+rendimiento/r3/compose.a0.yml → PASS: dos bindings loopback y límites experimentales aplicados
+Modelos finales A y A0, con sus overrides de volúmenes auxiliares aislados → PASS en ambos.
+
+test_run.py: Ran 10 tests — OK.
+Incluye puertos del fixture, origen de 429, versiones y duplicados, atribución de confirmaciones, drenaje, ancho de observación de T1 e independencia de volúmenes A/A0.
+S3: PASS estático del modo histórico y del modo R3 con membresía net-mongo ampliada exacta.
+bash -n: R3-EXPERIMENT-RUNBOOK.md, 4 bloques; R3-UBUNTU-DEPLOYMENT.md, 4 bloques; run.sh y r3_regression.sh.
+AST Python, UTF-8/LF y git diff --check: PASS.
+
+grafana/k6:0.54.0 inspect --execution-requirements, sin red:
+pixels.js PASS, escenario pixels 1m0s, P95 diagnóstico 1000 ms
+chat.js PASS, escenario chat 1m0s, P95 diagnóstico 2000 ms
+mixed.js PASS, dos escenarios independientes de 1m0s
+gateway.js PASS, escenario gateway de 1m0s
+
+Imagen final observador collaboard-r3-observer:19:
+sha256:b298b3d924c59eec13a47e3dba11594391c47de639384cfe712d9f187436599a
+PASS runtime observador sin red, PyMongo 4.11.3, UID 65534.
+El primer build usó --network bridge, opción rechazada por BuildKit. La repetición con red estándar pasó.
+
+NOT RUN: despliegue Ubuntu, aceptación S1–S5, sondas reales del gateway a los VUs objetivo, pilotos del observador y drenaje, D y T8 instrumentados, matriz A0–D definitiva.
+Las evidencias históricas de SIGKILL se preservaron. No se inyectaron nuevos fallos ni se cambiaron los contenedores del stack.

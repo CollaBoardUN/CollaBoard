@@ -1,0 +1,51 @@
+Prompt 05.1 | Reanudación de la compilación en Docker Desktop
+Rust / Cargo 1.94.1 · MongoDB Rust Driver 3.9.1 (pixels-module/Cargo.lock)
+
+La llamada de compilación que precedió a la suspensión no devolvió un
+resultado. Se repitió desde el código recuperado con cargo check --locked.
+No se usó una salida anterior como prueba de compilación.
+
+Extractos de la validación final tras formatear los archivos afectados
+
+$ rustfmt --check --edition 2021 --config skip_children=true [archivos Rust de R3]
+Código 0, sin salida.
+
+$ cargo fmt --all --check
+Diff in /src/pixel-backend/src/config.rs:18:
+Diff in /src/pixel-backend/src/models.rs:99:
+CARGO_FMT_HAS_BASELINE_DIFF
+Los dos archivos indicados estaban fuera de las modificaciones de Prompt 05.
+
+$ cargo check --locked -j 3
+    Checking collaboard-pixel-backend v0.2.0 (/src/pixel-backend)
+    Finished `dev` profile [unoptimized] target(s) in 2m 35s
+
+$ cargo test --locked -j 3
+running 9 tests
+test db::tests::rs0_replay_and_stale_write_keep_the_newest_version ... ignored, requires R3_PIXELS_MONGO_URI pointing to isolated p4r3cluster
+test db::tests::global_capacity_covers_events_held_by_worker_and_user_bytes ... ok
+test db::tests::full_or_closed_admission_does_not_change_canvas_cooldown_or_ws ... ok
+test db::tests::hydrate_respects_touched_pixels_even_when_the_accepted_color_is_white ... ok
+test db::worker::tests::retry_and_batch_parameters_are_bounded ... ok
+test db::tests::same_coordinate_updates_use_fifo_and_keep_existing_ws_batch_and_cooldown ... ok
+test db::worker::tests::partial_batch_keeps_confirmed_head_and_classifies_exhaustion ... ok
+test db::worker::tests::shutdown_counts_in_flight_unknown_and_never_sent_failed ... ok
+test db::tests::startup_preserves_client_and_invalid_uri_blocks_admissions ... ok
+test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.01s
+
+running 5 tests
+test tests::test_canvas_pixel_placement_and_bounds ... ok
+test tests::test_palette_color_mapping ... ok
+test tests::test_canvas_initialization ... ok
+test tests::test_concurrent_lock_free_canvas_writes ... ok
+test tests::test_cooldown_rejection_and_expiration ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+$ cargo clippy --locked --all-targets -j 3
+    Checking collaboard-pixel-backend v0.2.0 (/src/pixel-backend)
+    Finished `dev` profile [unoptimized] target(s) in 1m 06s
+
+$ docker build --memory 2300m --cpuset-cpus 0-2 -f pixels-module/pixel-backend/Dockerfile.r3 -t collaboard-r3-pixels:prompt05 pixels-module
+    Finished `release` profile [optimized] target(s) in 8m 17s
+Successfully built 78c810d97a9a
+Successfully tagged collaboard-r3-pixels:prompt05

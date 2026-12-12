@@ -1,0 +1,61 @@
+Prompt 05 | comprobación estática | 2026-12-11T18:55:21.784651+00:00
+
+$ git --no-optional-locks -c safe.directory=C:/Users/marlo/CollaBoard status --short --branch
+## feat/p4-Marlon-tarea
+ M docker-compose.yml
+ M pixels-module/pixel-backend/src/db.rs
+ M pixels-module/pixel-backend/src/main.rs
+ M pixels-module/pixel-backend/src/routes.rs
+ M pixels-module/pixel-backend/src/state.rs
+?? chat-module/src/test/java/edu/collaboard/chat/ChatR3IntegrationTest.java
+?? docker-compose.r3.yml
+?? docs/p4/R3-DISENO.md
+?? docs/p4/evidencia/R3/
+?? mongo/r3/
+?? pixels-module/pixel-backend/Dockerfile.r3
+?? pixels-module/pixel-backend/src/db/
+?? rendimiento/boards/.local/
+?? rendimiento/boards/resultados/
+?? security-tests/r3_mongo_cluster.py
+exit=0
+
+$ git --no-optional-locks -c safe.directory=C:/Users/marlo/CollaBoard diff --stat
+ docker-compose.yml                        |   4 +-
+ pixels-module/pixel-backend/src/db.rs     | 584 +++++++++++++++++++++++-------
+ pixels-module/pixel-backend/src/main.rs   |  58 ++-
+ pixels-module/pixel-backend/src/routes.rs |  18 +-
+ pixels-module/pixel-backend/src/state.rs  | 148 ++++----
+ 5 files changed, 596 insertions(+), 216 deletions(-)
+warning: in the working copy of 'pixels-module/pixel-backend/src/db.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pixels-module/pixel-backend/src/main.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pixels-module/pixel-backend/src/state.rs', LF will be replaced by CRLF the next time Git touches it
+exit=0
+
+$ git --no-optional-locks -c safe.directory=C:/Users/marlo/CollaBoard diff --check
+warning: in the working copy of 'pixels-module/pixel-backend/src/db.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pixels-module/pixel-backend/src/main.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pixels-module/pixel-backend/src/state.rs', LF will be replaced by CRLF the next time Git touches it
+exit=0
+
+$ git --no-optional-locks -c safe.directory=C:/Users/marlo/CollaBoard diff --name-only
+docker-compose.yml
+pixels-module/pixel-backend/src/db.rs
+pixels-module/pixel-backend/src/main.rs
+pixels-module/pixel-backend/src/routes.rs
+pixels-module/pixel-backend/src/state.rs
+warning: in the working copy of 'pixels-module/pixel-backend/src/db.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pixels-module/pixel-backend/src/main.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pixels-module/pixel-backend/src/state.rs', LF will be replaced by CRLF the next time Git touches it
+exit=0
+
+$ docker --context desktop-linux compose --env-file .env.example -f docker-compose.yml -f notifications-module/compose.gateway.yml -f docker-compose.r3.yml --profile pixels-ui config --quiet
+
+exit=0
+
+$ C:\Users\marlo\anaconda3\python.exe -X utf8 mongo/r3/compose-model.py --context desktop-linux
+PASS Compose · 17 servicios originales, 4 de R3, redes y servicios ajenos preservados
+PASS MongoDB · rs0, 3 volúmenes de datos, keyfile de solo lectura, sin puertos, bootstrap ordenado
+PASS URIs · 3 hosts, rs0, majority+journal, retryWrites, autenticación separada y precedencia Pixels
+exit=0
+
+PASS Python AST: smoke, modelo Compose y verificador S3.
