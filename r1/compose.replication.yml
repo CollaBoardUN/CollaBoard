@@ -1,0 +1,47 @@
+# P4 / R1 — Cristian Camilo García Palacios.
+# Usar junto a docker-compose.yml. No reemplazar el Compose del equipo.
+services:
+  board-db:
+    command:
+      - postgres
+      - -c
+      - wal_level=replica
+      - -c
+      - max_wal_senders=5
+      - -c
+      - max_replication_slots=5
+      - -c
+      - wal_keep_size=64MB
+      - -c
+      - hot_standby=on
+
+  board-db-replica:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${BOARD_DB_USER:?}
+      POSTGRES_PASSWORD: ${BOARD_DB_PASSWORD:?}
+      POSTGRES_DB: ${BOARD_DB_NAME:?}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    entrypoint: ["/bin/sh", "/r1/standby-entrypoint.sh"]
+    volumes:
+      - board_db_replica_data:/var/lib/postgresql/data
+      - ./r1/standby-entrypoint.sh:/r1/standby-entrypoint.sh:ro
+    depends_on:
+      board-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+      start_period: 30s
+    networks: [net-board]
+
+  collaboration-api:
+    environment:
+      # El módulo database.py utiliza selección de primario mediante libpq.
+      BOARD_DB_R1_ENABLED: "true"
+
+volumes:
+  board_db_replica_data:

@@ -1,0 +1,6 @@
+{
+  "action": "standby",
+  "when_utc": "2026-12-12T19:10:13.932338+00:00",
+  "result": "OK",
+  "in_recovery": true
+}

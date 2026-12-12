@@ -1,0 +1,11 @@
+{
+  "action": "status",
+  "when_utc": "2026-12-12T19:10:39.383333+00:00",
+  "result": "OK",
+  "standby_state": "streaming|sync",
+  "synchronous_commit": "remote_apply",
+  "sample_replay_lag_ms": "n/a",
+  "lag_note": "n/a significa sin observación (no equivale a 0 ms)",
+  "rpo_measured": false,
+  "rto_measured": false
+}

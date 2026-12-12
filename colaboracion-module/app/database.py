@@ -16,6 +16,8 @@ rendimiento del P3, que se repetía con carga sostenida):
     DB_MAX_OVERFLOW, así siempre hay una conexión libre para cada hilo.
 """
 
+import os
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
@@ -31,6 +33,17 @@ _IS_SQLITE = DATABASE_URL.startswith("sqlite")
 
 # SQLite (solo para tests) necesita este parámetro; PostgreSQL no.
 _connect_args = {"check_same_thread": False} if _IS_SQLITE else {}
+
+# P4 R1: usar ambos hosts únicamente con el overlay de replicación.
+# libpq escoge el nodo read-write; el pool principal y el de outbox comparten
+# el selector, preservando tamaños y pool_pre_ping definidos por P1.
+if not _IS_SQLITE and os.getenv("BOARD_DB_R1_ENABLED", "false").lower() == "true":
+    _connect_args = {
+        "host": "board-db,board-db-replica",
+        "port": "5432,5432",
+        "target_session_attrs": "read-write",
+        "connect_timeout": 2,
+    }
 
 
 def _pool_args(pool_size: int, max_overflow: int) -> dict[str, object]:
