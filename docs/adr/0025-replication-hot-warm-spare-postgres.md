@@ -1,7 +1,7 @@
 # ADR 0025 — R1: PostgreSQL Primary + Hot/Warm Spare mediante WAL Streaming
 
 **Responsable:** Cristian Camilo García Palacios
-**Estado:** Implementación preparada; verificación empírica y tiempos RTO pendientes de ejecutar en entorno P4.
+**Estado:** Patrón implementado y verificado en laboratorio el 12/12/2026 (RPO de prueba = 0, RTO REST = 0.817 s, S4 = 10/10). No es un gestor HA con failover desatendido.
 **Prototipo:** P4, atributo Confiabilidad/Disponibilidad, escenario R1.
 
 ## Contexto y requisito
@@ -38,3 +38,24 @@ Configurar SQLAlchemy/psycopg únicamente cuando `BOARD_DB_R1_ENABLED=true`: mul
 ## Evidencia y verificación
 
 Script: `reliability-tests/r1_replication_failover.py` con `prepare-primary`, `start-standby`, `enable-sync`, `status`, `failover --lab-only`. JSON verificables en `docs/p4/evidencia/R1/` **solo después de su ejecución**. Regresión S4: `security-tests/s4_sesion.mjs` contra stack P4 activo. No hay evidencia creada por simulación.
+
+<!-- R1_MEDICIONES_INICIO -->
+## Resultados medidos R1 — 12/12/2026
+
+Laboratorio aislado `p4r1cristian`, con caída del único primario mediante `docker compose stop -t 0`
+y promoción supervisada tras comprobar que estaba detenido.
+
+- Línea base: punto único de falla reproducido; retorno del primario solo tras reinicio manual.
+- Replicación: `streaming|sync`, `synchronous_commit=remote_apply`.
+- RPO observado: **0 registros de prueba confirmados perdidos**; registro de control y tablero previo conservados.
+- RTO SQL: **0.658 s**; RTO de lectura y escritura REST: **0.817 s**, dentro de la meta de 15 s.
+- Después de la promoción: lectura del tablero previo y escritura de un tablero nuevo verificadas.
+- Regresión de sesiones S4: **10/10 comprobaciones correctas**.
+
+**Alcance:** una ejecución controlada en un solo host Docker; no demostrar detección autónoma,
+RTO garantizado en todos los entornos, supervivencia a la caída del host ni seguridad en
+particiones sin fencing. El primario antiguo no debe arrancarse sin resincronización.
+
+Evidencia: `docs/p4/evidencia/R1/r1-baseline-20261212T190416Z.json`, `docs/p4/evidencia/R1/r1-synchronous-20261212T191038Z.json`, `docs/p4/evidencia/R1/r1-failover-20261212T191758Z.json`,
+`docs/p4/evidencia/R1/r1-s4-regression-20261212T191558Z.json`.
+<!-- R1_MEDICIONES_FIN -->

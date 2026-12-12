@@ -1,0 +1,7 @@
+{
+  "action": "synchronous",
+  "when_utc": "2026-12-12T19:10:38.494831+00:00",
+  "result": "OK",
+  "sync_state": "sync",
+  "commit": "remote_apply"
+}

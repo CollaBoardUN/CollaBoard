@@ -18,4 +18,5 @@ if [ ! -f "$PGDATA/PG_VERSION" ]; then
     -D "$PGDATA" -Fp -Xs -R --no-password
 fi
 chown -R postgres:postgres "$PGDATA"
+chmod 0700 "$PGDATA"
 exec su-exec postgres postgres -D "$PGDATA" -c hot_standby=on

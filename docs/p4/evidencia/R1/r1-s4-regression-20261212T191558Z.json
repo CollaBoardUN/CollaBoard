@@ -1,0 +1,9 @@
+{
+  "action": "s4-regression",
+  "when_utc": "2026-12-12T19:15:58.124989+00:00",
+  "result": "OK",
+  "passed": 10,
+  "failed": 0,
+  "exit_code": 0,
+  "base_url": "https://localhost:18443"
+}

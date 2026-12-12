@@ -1,0 +1,11 @@
+{
+  "action": "baseline",
+  "when_utc": "2026-12-12T19:04:16.749659+00:00",
+  "result": "OK",
+  "baseline_without_replication": true,
+  "outage_observed": true,
+  "manual_reactivation_required": true,
+  "recovered_after_restart": true,
+  "seconds_to_restart_and_read": 3.883,
+  "note": "Baseline = SPOF. No corresponde a RTO de failover R1."
+}

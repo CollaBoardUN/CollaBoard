@@ -11,7 +11,7 @@
 | Artefacto | PostgreSQL 16: primario `board-db`, standby `board-db-replica`, WAL y conexión SQLAlchemy desde `collaboration-api`. |
 | Entorno | Stack P4 en laboratorio aislado, replica `sync`, `remote_apply` y acceso restringido a `net-board`. |
 | Respuesta | Promoción supervisada de standby mediante `pg_promote()` tras verificar detención real del primario; reconexión del pool a nodo `read-write` sin reiniciar la API. |
-| Medida | RPO=0 para transacciones confirmadas durante sincronía y RTO de lectura 200 + escritura 201 <=15 s; ambas son metas por verificar, no resultados medidos todavía. |
+| Medida | RPO=0 para transacciones confirmadas durante sincronía y RTO de lectura 200 + escritura 201 <=15 s; ver resultados medidos de este laboratorio en la sección de pruebas. |
 
 ## Problema previo P3
 
@@ -32,7 +32,7 @@ Se eligió **promoción supervisada con fencing demostrable**, no un agente de f
 5. Con `--api` y usuario de laboratorio creado automáticamente (o `R1_JWT` opcional), comprobar antes y después `GET /api/boards/{id}` (200), `POST /api/boards` (201) y medir el RTO del par lectura/escritura.
 6. Registrar salida JSON y re-ejecutar S4 con `python3 reliability-tests/r1_replication_failover.py s4` para generar evidencia P4 propia.
 
-**Resultados actuales:** sin ejecución Docker en el entorno del usuario: RPO, RTO y estado de regresión S4 = **pendientes de medición**. No se afirman OK ficticios.
+**Resultados actuales (12/12/2026, laboratorio descartable `p4r1cristian`):** baseline SPOF reproducido; standby `streaming|sync` con `remote_apply`; RPO observado **0 registros de prueba confirmados perdidos**; RTO SQL **0.658 s**; RTO REST GET/POST **0.817 s** (objetivo <= 15 s: **OK**); lectura previa preservada y escritura posterior exitosa; regresión S4 **10/10 OK**. Promoción supervisada después de detener y comprobar el primario: no implica recuperación automática ante cualquier fallo ni tolerancia a la pérdida del host.
 
 ## Vistas y secuencia
 

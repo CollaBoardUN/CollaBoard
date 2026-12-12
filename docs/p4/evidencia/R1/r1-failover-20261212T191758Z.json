@@ -1,0 +1,22 @@
+{
+  "action": "failover",
+  "when_utc": "2026-12-12T19:17:58.999518+00:00",
+  "rpo_confirmed_rows_lost": 0,
+  "record_preserved": true,
+  "write_after_promotion": true,
+  "rto_sql_seconds": 0.658,
+  "rto_api_seconds": 0.817,
+  "api_measured": true,
+  "api_pre_failover_board_preserved": true,
+  "api_post_failover_board_created": true,
+  "rto_api_goal_seconds": 15,
+  "rto_api_goal_met": true,
+  "primary_stopped": true,
+  "promoted": true,
+  "WARNING": "No reiniciar board-db antiguo: requiere pg_rewind/reseed y fencing",
+  "result": "OK",
+  "rto_goal_evaluated": true,
+  "rto_goal_met": true,
+  "verification_mode": "API_GET_POST_SQL",
+  "api_test_account": "descartable-autogenerada"
+}
