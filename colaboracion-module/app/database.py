@@ -46,7 +46,6 @@ if not _IS_SQLITE and os.getenv("BOARD_DB_R1_ENABLED", "false").lower() == "true
     }
 
 
-
 def _pool_args(pool_size: int, max_overflow: int) -> dict[str, object]:
     if _IS_SQLITE:
         return {}

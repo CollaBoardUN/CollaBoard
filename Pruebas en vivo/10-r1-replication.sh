@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# Prueba en vivo P4-R1 — Cristian. No realiza failover por defecto.
+# P4-R1 Cristian: 'demo' SOLO lee evidencia real, nunca detiene Docker.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-case "${1:-status}" in
+case "${1:-demo}" in
+  demo)
+    shift || true
+    python3 r1/demo_R1.py "$@"
+    ;;
   prepare)
     python3 reliability-tests/r1_replication_failover.py prepare-primary
     python3 reliability-tests/r1_replication_failover.py start-standby
@@ -19,5 +23,5 @@ case "${1:-status}" in
   s4)
     python3 reliability-tests/r1_replication_failover.py s4
     ;;
-  *) echo 'Uso: 10-r1-replication.sh {prepare|status|failover-lab|s4}'; exit 2 ;;
+  *) echo 'Uso: 10-r1-replication.sh {demo [--auto]|prepare|status|failover-lab|s4}'; exit 2 ;;
 esac
