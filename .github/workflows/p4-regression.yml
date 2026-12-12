@@ -6,24 +6,34 @@ name: P4 Regresión (interoperabilidad y seguridad)
 #     collaboration-api escalado a N réplicas tras el balanceador.
 # No duplica los jobs del P3: ci.yml sigue corriendo lint, tests unitarios,
 # el stack completo y S1–S5 en topología de una sola réplica.
+#
+# Se dispara DESPUÉS de que el workflow "CI" termina, no en paralelo. El job de
+# seguridad reconstruye el stack (incl. el build Maven de chat-api); si corre a
+# la vez que CI, los dos builds descargan Spring Boot al mismo tiempo desde la
+# IP del runner y Maven Central responde 429 (Too Many Requests). Serializar
+# evita la colisión y reutiliza la caché de capas Docker que dejó CI.
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
   workflow_dispatch:
 
 concurrency:
-  group: p4-regression-${{ github.ref }}
+  group: p4-regression-${{ github.event.workflow_run.head_branch || github.ref }}
   cancel-in-progress: true
 
 jobs:
   interop-i1:
     name: Interoperabilidad I1 (JSON Canvas + OpenAPI, en proceso)
+    # En workflow_dispatch no hay run previo; en workflow_run, solo si CI pasó.
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -36,6 +46,7 @@ jobs:
 
   security-p4:
     name: Seguridad P4 (regresión S1–S5 con collaboration-api x3)
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-24.04
     # El stack completo con réplicas y las cinco baterías S1–S5 tardan; el
     # timeout evita que un cuelgue intermitente bloquee el runner durante horas.
@@ -47,6 +58,8 @@ jobs:
       COMPOSE_PATH_SEPARATOR: ":"
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Variables (valores de ejemplo, solo CI)
         run: cp .env.example .env
       - uses: actions/setup-python@v6
@@ -59,12 +72,19 @@ jobs:
         run: |
           pip install -r colaboracion-module/requirements-dev.txt -r pizarra-module/pizarra-backend/requirements-dev.txt
       - name: Regresión S1–S5 sobre la arquitectura del P4 (3 réplicas)
+        # Sin --bajar: el stack queda arriba para capturar logs si algo falla;
+        # el down -v se hace en el último step (if: always()).
         # CURL_CA_BUNDLE / NODE_EXTRA_CA_CERTS solo aquí: el reverse-proxy crea
         # gateway/certs/ca.crt al arrancar dentro de --levantar. Ponerlas a
         # nivel de job rompía el `pip install` previo, cuando el cert aún no existe.
         env:
           CURL_CA_BUNDLE: gateway/certs/ca.crt
           NODE_EXTRA_CA_CERTS: gateway/certs/ca.crt
-        run: python3 scripts/verify_p4_security.py --levantar --bajar --replicas 3
-      - if: failure()
-        run: docker compose logs --tail=200
+        run: python3 scripts/verify_p4_security.py --levantar --replicas 3
+      - name: Logs del stack si la regresión falló
+        if: failure()
+        # El script usa el proyecto Compose `p4sec`; sin -p no se verían sus contenedores.
+        run: docker compose -p p4sec logs --tail=200
+      - name: Bajar el stack
+        if: always()
+        run: docker compose -p p4sec down -v
