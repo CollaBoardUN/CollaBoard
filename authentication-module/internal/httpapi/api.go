@@ -24,9 +24,7 @@ type api struct {
 	tokens security.TokenService
 	limits *loginLimiter
 	sessions security.RefreshSessions
-	google        googleProvider
-	frontendURL   string
-	secureCookies bool
+	google googleProvider
 }
 
 type credentials struct {
@@ -54,17 +52,14 @@ func WithSessions(s security.RefreshSessions) Option {
 	return func(a *api) { a.sessions = s }
 }
 
-// WithGoogle habilita el inicio de sesión con Google.
-// secureCookies debe ser true cuando el servicio se sirve tras HTTPS.
-func WithGoogle(p googleProvider, secureCookies bool) Option {
-	return func(a *api) {
-		a.google = p
-		a.secureCookies = secureCookies
-	}
+// WithGoogle habilita el inicio de sesión con Google. El canje se expone como
+// JSON para que web-ssr conserve la sesión en su cookie HttpOnly.
+func WithGoogle(p googleProvider) Option {
+	return func(a *api) { a.google = p }
 }
 
 func New(repo users.Repository, tokens security.TokenService, frontendURL string, opts ...Option) http.Handler {
-	a := &api{repo: repo, tokens: tokens, limits: newLoginLimiter(), frontendURL: strings.TrimRight(frontendURL, "/")}
+	a := &api{repo: repo, tokens: tokens, limits: newLoginLimiter()}
 	for _, opt := range opts {
 		opt(a)
 	}
@@ -79,8 +74,8 @@ func New(repo users.Repository, tokens security.TokenService, frontendURL string
 	router.Post("/auth/refresh", a.refresh)
 	router.Post("/auth/logout", a.logout)
 	router.Get("/auth/me", a.me)
-	router.Get("/auth/google/login", a.googleLogin)
-	router.Get("/auth/google/callback", a.googleCallback)
+	router.Get("/auth/google/url", a.googleURL)
+	router.Post("/auth/google/exchange", a.googleExchange)
 	router.NotFound(func(w http.ResponseWriter, _ *http.Request) { fail(w, 404, "Ruta no encontrada") })
 	router.MethodNotAllowed(func(w http.ResponseWriter, _ *http.Request) { fail(w, 405, "Método no permitido") })
 	return router

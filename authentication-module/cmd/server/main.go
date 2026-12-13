@@ -7,7 +7,6 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
-	"strings"
 	"syscall"
 	"time"
 
@@ -52,8 +51,7 @@ func main() {
 	opts := []httpapi.Option{httpapi.WithSessions(security.RefreshStore{DB: db, TTL: cfg.RefreshTTL})}
 	if cfg.Google.Enabled() {
 		gc := googleoauth.New(cfg.Google.ClientID, cfg.Google.ClientSecret, cfg.Google.RedirectURL)
-		secure := strings.HasPrefix(cfg.Google.RedirectURL, "https://")
-		opts = append(opts, httpapi.WithGoogle(googleAdapter{gc}, secure))
+		opts = append(opts, httpapi.WithGoogle(googleAdapter{gc}))
 		log.Printf("inicio de sesión con Google habilitado")
 	}
 	server := &http.Server{Addr: ":" + cfg.Port, Handler: httpapi.New(repo, tokens, cfg.FrontendURL, opts...), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second}

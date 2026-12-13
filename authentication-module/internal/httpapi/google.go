@@ -2,15 +2,10 @@ package httpapi
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/base64"
 	"net/http"
-	"net/url"
 	"strings"
 	"time"
 	"unicode/utf8"
-
-	"github.com/CollaBoardUN/CollaBoard/authentication-module/internal/users"
 )
 
 // googleProvider abstrae el cliente OAuth para poder simularlo en las pruebas.
@@ -28,75 +23,67 @@ type GoogleIdentity struct {
 	Picture       string
 }
 
-const googleStateCookie = "cb_google_state"
+// El flujo de Google lo coordina web-ssr para conservar la sesión en una cookie
+// HttpOnly (el token nunca llega al JavaScript del navegador). Por eso Auth (Go)
+// no redirige al navegador ni fija cookies aquí: expone dos endpoints que web-ssr
+// llama desde el servidor.
+//
+//   GET  /auth/google/url?state=...   -> { "auth_url": "https://accounts.google..." }
+//   POST /auth/google/exchange {code} -> misma sesión JSON que /auth/login
+//
+// web-ssr genera y valida el state (anti-CSRF) contra su propia cookie, recibe el
+// callback de Google en /auth/google/callback (una página suya) y escribe la cookie.
 
-// googleLogin inicia el flujo: fija una cookie con un state aleatorio y redirige
-// al usuario a la pantalla de consentimiento de Google.
-func (a *api) googleLogin(w http.ResponseWriter, r *http.Request) {
-	if a.google == nil {
-		fail(w, 404, "Inicio de sesión con Google no está habilitado")
-		return
-	}
-	state, err := randomState()
-	if err != nil {
-		fail(w, 500, "No fue posible iniciar el flujo con Google")
-		return
-	}
-	http.SetCookie(w, &http.Cookie{
-		Name:     googleStateCookie,
-		Value:    state,
-		Path:     "/",
-		MaxAge:   600,
-		HttpOnly: true,
-		Secure:   a.secureCookies,
-		SameSite: http.SameSiteLaxMode,
-	})
-	w.Header().Set("Cache-Control", "no-store")
-	http.Redirect(w, r, a.google.AuthCodeURL(state), http.StatusFound)
+type googleURLResponse struct {
+	AuthURL string `json:"auth_url"`
 }
 
-// googleCallback recibe el "code" de Google, valida el state, canjea la identidad,
-// crea o vincula la cuenta y redirige al frontend con los tokens en el fragmento.
-func (a *api) googleCallback(w http.ResponseWriter, r *http.Request) {
+func (a *api) googleURL(w http.ResponseWriter, r *http.Request) {
 	if a.google == nil {
 		fail(w, 404, "Inicio de sesión con Google no está habilitado")
 		return
 	}
-	// Google informa errores (p. ej. el usuario canceló) en el query.
-	if e := r.URL.Query().Get("error"); e != "" {
-		a.redirectFrontendError(w, r, "google_"+sanitizeError(e))
-		return
-	}
-	// Validación del state anti-CSRF: cookie y query deben coincidir.
-	cookie, err := r.Cookie(googleStateCookie)
 	state := r.URL.Query().Get("state")
-	if err != nil || cookie.Value == "" || state == "" || !constantEqual(cookie.Value, state) {
-		a.redirectFrontendError(w, r, "state_invalido")
+	if state == "" || len(state) > 256 {
+		fail(w, 400, "Falta el parámetro state")
 		return
 	}
-	a.clearGoogleState(w)
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, 200, googleURLResponse{AuthURL: a.google.AuthCodeURL(state)})
+}
 
-	code := r.URL.Query().Get("code")
-	if code == "" {
-		a.redirectFrontendError(w, r, "sin_code")
+type googleExchangeRequest struct {
+	Code string `json:"code"`
+}
+
+func (a *api) googleExchange(w http.ResponseWriter, r *http.Request) {
+	if a.google == nil {
+		fail(w, 404, "Inicio de sesión con Google no está habilitado")
+		return
+	}
+	var req googleExchangeRequest
+	if !decode(w, r, &req) {
+		return
+	}
+	if req.Code == "" || len(req.Code) > 2048 {
+		fail(w, 400, "Falta el código de autorización")
 		return
 	}
 
 	ctx, cancel := context.WithTimeout(r.Context(), 15*time.Second)
 	defer cancel()
-	id, err := a.google.Exchange(ctx, code)
+	id, err := a.google.Exchange(ctx, req.Code)
 	if err != nil {
-		a.redirectFrontendError(w, r, "google_intercambio")
+		fail(w, 502, "No fue posible validar la cuenta de Google")
 		return
 	}
-	// Solo aceptamos correos verificados por Google.
 	if !id.EmailVerified {
-		a.redirectFrontendError(w, r, "correo_no_verificado")
+		fail(w, 403, "Tu cuenta de Google no tiene el correo verificado")
 		return
 	}
 	email, ok := normalizeEmail(id.Email)
 	if !ok {
-		a.redirectFrontendError(w, r, "correo_invalido")
+		fail(w, 422, "La cuenta de Google no tiene un correo válido")
 		return
 	}
 	name := strings.TrimSpace(id.Name)
@@ -106,78 +93,9 @@ func (a *api) googleCallback(w http.ResponseWriter, r *http.Request) {
 
 	user, err := a.repo.UpsertGoogle(ctx, id.Sub, name, email, id.Picture)
 	if err != nil {
-		a.redirectFrontendError(w, r, "cuenta_google")
+		fail(w, 500, "No fue posible crear la sesión con Google")
 		return
 	}
-	a.redirectFrontendSession(w, r, user)
-}
-
-// redirectFrontendSession emite el access token (+ refresh si hay store) y redirige
-// al frontend con los tokens en el fragmento (#) para que no queden en logs de servidor.
-func (a *api) redirectFrontendSession(w http.ResponseWriter, r *http.Request, u users.User) {
-	access, err := a.tokens.Issue(u.ID, u.Name, u.Email)
-	if err != nil {
-		a.redirectFrontendError(w, r, "sesion")
-		return
-	}
-	frag := url.Values{}
-	frag.Set("access_token", access)
-	frag.Set("token_type", "bearer")
-	if a.sessions != nil {
-		refresh, err := a.sessions.Create(r.Context(), u.ID, r.UserAgent())
-		if err != nil {
-			a.redirectFrontendError(w, r, "sesion")
-			return
-		}
-		frag.Set("refresh_token", refresh)
-	}
-	w.Header().Set("Cache-Control", "no-store")
-	http.Redirect(w, r, a.frontendURL+"/auth/google/done#"+frag.Encode(), http.StatusFound)
-}
-
-func (a *api) redirectFrontendError(w http.ResponseWriter, r *http.Request, reason string) {
-	a.clearGoogleState(w)
-	w.Header().Set("Cache-Control", "no-store")
-	http.Redirect(w, r, a.frontendURL+"/auth/google/done#error="+url.QueryEscape(reason), http.StatusFound)
-}
-
-func (a *api) clearGoogleState(w http.ResponseWriter) {
-	http.SetCookie(w, &http.Cookie{
-		Name: googleStateCookie, Value: "", Path: "/", MaxAge: -1,
-		HttpOnly: true, Secure: a.secureCookies, SameSite: http.SameSiteLaxMode,
-	})
-}
-
-func randomState() (string, error) {
-	b := make([]byte, 32)
-	if _, err := rand.Read(b); err != nil {
-		return "", err
-	}
-	return base64.RawURLEncoding.EncodeToString(b), nil
-}
-
-// constantEqual compara en tiempo constante para no filtrar el state por timing.
-func constantEqual(a, b string) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	var v byte
-	for i := 0; i < len(a); i++ {
-		v |= a[i] ^ b[i]
-	}
-	return v == 0
-}
-
-// sanitizeError deja solo caracteres seguros del código de error de Google.
-func sanitizeError(s string) string {
-	if len(s) > 40 {
-		s = s[:40]
-	}
-	out := make([]rune, 0, len(s))
-	for _, r := range s {
-		if r == '_' || r == '-' || (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') {
-			out = append(out, r)
-		}
-	}
-	return string(out)
+	// Reutiliza exactamente la misma respuesta de sesión que login/register.
+	a.respondSession(w, r, 200, user)
 }

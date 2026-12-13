@@ -16,7 +16,7 @@ import { pickRequestId } from "@/server/requestIdPolicy";
 
 // Mismo nombre que `SESSION_COOKIE` en server/config.ts (el proxy no importa módulos server-only).
 const SESSION_COOKIE = "cb_session";
-const PUBLIC_PAGES = new Set(["/login", "/register"]);
+const PUBLIC_PAGES = new Set(["/login", "/register", "/auth/google/callback"]);
 
 function hasLiveSession(request: NextRequest): boolean {
   const token = request.cookies.get(SESSION_COOKIE)?.value;
@@ -49,7 +49,7 @@ export function proxy(request: NextRequest) {
     const query = `?next=${encodeURIComponent(pathname + search)}`;
     return redirectTo(request, `/session/refresh${query}`, requestId);
   }
-  if (PUBLIC_PAGES.has(pathname) && loggedIn && !request.nextUrl.searchParams.has("reason")) {
+  if (PUBLIC_PAGES.has(pathname) && pathname !== "/auth/google/callback" && loggedIn && !request.nextUrl.searchParams.has("reason")) {
     return redirectTo(request, "/", requestId);
   }
 

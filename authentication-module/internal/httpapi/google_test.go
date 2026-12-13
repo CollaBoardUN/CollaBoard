@@ -2,9 +2,8 @@ package httpapi
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
-	"net/http/httptest"
-	"net/url"
 	"strings"
 	"testing"
 	"time"
@@ -20,7 +19,7 @@ type fakeGoogle struct {
 }
 
 func (g fakeGoogle) AuthCodeURL(state string) string {
-	return "https://accounts.google.test/consent?state=" + url.QueryEscape(state)
+	return "https://accounts.google.test/consent?state=" + state
 }
 func (g fakeGoogle) Exchange(_ context.Context, _ string) (GoogleIdentity, error) {
 	return g.identity, g.err
@@ -28,95 +27,75 @@ func (g fakeGoogle) Exchange(_ context.Context, _ string) (GoogleIdentity, error
 
 func newGoogleApp(repo users.Repository, prov googleProvider) http.Handler {
 	tokens := security.TokenService{Secret: []byte(strings.Repeat("g", 40)), TTL: time.Hour}
-	return New(repo, tokens, "http://frontend.test", WithGoogle(prov, false))
+	return New(repo, tokens, "http://frontend.test", WithGoogle(prov))
 }
 
-// TestGoogleLoginRedirectsWithStateCookie verifica que /auth/google/login fije la
-// cookie de state y redirija a la URL de consentimiento con ese mismo state.
-func TestGoogleLoginRedirectsWithStateCookie(t *testing.T) {
+// TestGoogleURLReturnsConsentURL verifica que /auth/google/url devuelva la URL de
+// consentimiento con el state que envía web-ssr.
+func TestGoogleURLReturnsConsentURL(t *testing.T) {
 	app := newGoogleApp(&fakeRepo{byEmail: map[string]users.User{}}, fakeGoogle{})
-	rec := endpoint(app, "GET", "/auth/google/login", "", nil)
-	if rec.Code != http.StatusFound {
-		t.Fatalf("esperaba 302, got %d", rec.Code)
+	rec := endpoint(app, "GET", "/auth/google/url?state=abc123", "", nil)
+	if rec.Code != 200 {
+		t.Fatalf("esperaba 200, got %d: %s", rec.Code, rec.Body.String())
 	}
-	var state string
-	for _, c := range rec.Result().Cookies() {
-		if c.Name == googleStateCookie {
-			state = c.Value
-		}
+	var out struct {
+		AuthURL string `json:"auth_url"`
 	}
-	if state == "" {
-		t.Fatal("no se fijó la cookie de state")
+	if err := json.Unmarshal(rec.Body.Bytes(), &out); err != nil {
+		t.Fatalf("respuesta no es JSON: %v", err)
 	}
-	loc := rec.Header().Get("Location")
-	if !strings.Contains(loc, url.QueryEscape(state)) {
-		t.Fatalf("la redirección no incluye el state: %s", loc)
+	if !strings.Contains(out.AuthURL, "state=abc123") {
+		t.Fatalf("la URL no incluye el state: %s", out.AuthURL)
 	}
 }
 
-// TestGoogleCallbackCreatesAccount recorre el callback feliz: state válido ->
-// identidad verificada -> cuenta creada -> redirección al frontend con token.
-func TestGoogleCallbackCreatesAccount(t *testing.T) {
+// TestGoogleURLRequiresState rechaza la petición sin state.
+func TestGoogleURLRequiresState(t *testing.T) {
+	app := newGoogleApp(&fakeRepo{byEmail: map[string]users.User{}}, fakeGoogle{})
+	rec := endpoint(app, "GET", "/auth/google/url", "", nil)
+	if rec.Code != 400 {
+		t.Fatalf("sin state esperaba 400, got %d", rec.Code)
+	}
+}
+
+// TestGoogleExchangeCreatesAccount canjea el code y devuelve una sesión válida.
+func TestGoogleExchangeCreatesAccount(t *testing.T) {
 	prov := fakeGoogle{identity: GoogleIdentity{
 		Sub: "google-123", Email: "nuevo@example.com", EmailVerified: true, Name: "Nuevo Usuario",
 	}}
 	app := newGoogleApp(&fakeRepo{byEmail: map[string]users.User{}}, prov)
 
-	req := httptest.NewRequest("GET", "/auth/google/callback?code=abc&state=xyz", nil)
-	req.AddCookie(&http.Cookie{Name: googleStateCookie, Value: "xyz"})
-	rec := httptest.NewRecorder()
-	app.ServeHTTP(rec, req)
-
-	if rec.Code != http.StatusFound {
-		t.Fatalf("esperaba 302, got %d: %s", rec.Code, rec.Body.String())
+	rec := endpoint(app, "POST", "/auth/google/exchange", `{"code":"abc"}`, nil)
+	if rec.Code != 200 {
+		t.Fatalf("esperaba 200, got %d: %s", rec.Code, rec.Body.String())
 	}
-	loc := rec.Header().Get("Location")
-	if !strings.HasPrefix(loc, "http://frontend.test/auth/google/done#") {
-		t.Fatalf("redirección inesperada: %s", loc)
+	var s session
+	if err := json.Unmarshal(rec.Body.Bytes(), &s); err != nil {
+		t.Fatalf("respuesta no es JSON de sesión: %v", err)
 	}
-	frag := loc[strings.Index(loc, "#")+1:]
-	vals, _ := url.ParseQuery(frag)
-	if vals.Get("access_token") == "" {
-		t.Fatalf("no se entregó access_token: %s", frag)
+	if s.AccessToken == "" {
+		t.Fatalf("no se entregó access_token: %s", rec.Body.String())
 	}
-	if vals.Get("error") != "" {
-		t.Fatalf("no debía haber error: %s", vals.Get("error"))
+	if s.User.Email != "nuevo@example.com" {
+		t.Fatalf("usuario inesperado: %+v", s.User)
 	}
 }
 
-// TestGoogleCallbackRejectsBadState protege contra CSRF: cookie y query distintos.
-func TestGoogleCallbackRejectsBadState(t *testing.T) {
-	app := newGoogleApp(&fakeRepo{byEmail: map[string]users.User{}}, fakeGoogle{})
-	req := httptest.NewRequest("GET", "/auth/google/callback?code=abc&state=atacante", nil)
-	req.AddCookie(&http.Cookie{Name: googleStateCookie, Value: "legitimo"})
-	rec := httptest.NewRecorder()
-	app.ServeHTTP(rec, req)
-
-	loc := rec.Header().Get("Location")
-	if !strings.Contains(loc, "error=state_invalido") {
-		t.Fatalf("esperaba error de state, got: %s", loc)
-	}
-}
-
-// TestGoogleCallbackRejectsUnverifiedEmail no acepta correos no verificados.
-func TestGoogleCallbackRejectsUnverifiedEmail(t *testing.T) {
+// TestGoogleExchangeRejectsUnverifiedEmail no acepta correos no verificados.
+func TestGoogleExchangeRejectsUnverifiedEmail(t *testing.T) {
 	prov := fakeGoogle{identity: GoogleIdentity{
 		Sub: "google-9", Email: "sinverificar@example.com", EmailVerified: false, Name: "X",
 	}}
 	app := newGoogleApp(&fakeRepo{byEmail: map[string]users.User{}}, prov)
-	req := httptest.NewRequest("GET", "/auth/google/callback?code=abc&state=s", nil)
-	req.AddCookie(&http.Cookie{Name: googleStateCookie, Value: "s"})
-	rec := httptest.NewRecorder()
-	app.ServeHTTP(rec, req)
-
-	if !strings.Contains(rec.Header().Get("Location"), "error=correo_no_verificado") {
-		t.Fatalf("esperaba rechazo por correo no verificado: %s", rec.Header().Get("Location"))
+	rec := endpoint(app, "POST", "/auth/google/exchange", `{"code":"abc"}`, nil)
+	if rec.Code != 403 {
+		t.Fatalf("esperaba 403 por correo no verificado, got %d", rec.Code)
 	}
 }
 
-// TestGoogleCallbackLinksExistingAccount verifica la vinculación por correo:
-// una cuenta previa con el mismo email queda asociada a la identidad de Google.
-func TestGoogleCallbackLinksExistingAccount(t *testing.T) {
+// TestGoogleExchangeLinksExistingAccount: una cuenta previa con el mismo correo se
+// vincula a la identidad de Google en lugar de crear una cuenta nueva.
+func TestGoogleExchangeLinksExistingAccount(t *testing.T) {
 	repo := &fakeRepo{byEmail: map[string]users.User{
 		"existe@example.com": {ID: "user-1", Name: "Previo", Email: "existe@example.com", PasswordHash: "hash"},
 	}}
@@ -124,24 +103,20 @@ func TestGoogleCallbackLinksExistingAccount(t *testing.T) {
 		Sub: "google-77", Email: "existe@example.com", EmailVerified: true, Name: "Previo Google",
 	}}
 	app := newGoogleApp(repo, prov)
-	req := httptest.NewRequest("GET", "/auth/google/callback?code=c&state=s", nil)
-	req.AddCookie(&http.Cookie{Name: googleStateCookie, Value: "s"})
-	rec := httptest.NewRecorder()
-	app.ServeHTTP(rec, req)
-
-	if rec.Code != http.StatusFound {
-		t.Fatalf("esperaba 302, got %d", rec.Code)
+	rec := endpoint(app, "POST", "/auth/google/exchange", `{"code":"c"}`, nil)
+	if rec.Code != 200 {
+		t.Fatalf("esperaba 200, got %d", rec.Code)
 	}
 	if len(repo.byEmail) != 1 {
 		t.Fatalf("no debía crear una cuenta nueva: %d cuentas", len(repo.byEmail))
 	}
 }
 
-// TestGoogleDisabledReturns404 confirma que sin credenciales el endpoint no existe.
+// TestGoogleDisabledReturns404 confirma que sin credenciales los endpoints no existen.
 func TestGoogleDisabledReturns404(t *testing.T) {
 	tokens := security.TokenService{Secret: []byte(strings.Repeat("g", 40)), TTL: time.Hour}
 	app := New(&fakeRepo{byEmail: map[string]users.User{}}, tokens, "http://frontend.test")
-	rec := endpoint(app, "GET", "/auth/google/login", "", nil)
+	rec := endpoint(app, "GET", "/auth/google/url?state=x", "", nil)
 	if rec.Code != http.StatusNotFound {
 		t.Fatalf("sin Google esperaba 404, got %d", rec.Code)
 	}

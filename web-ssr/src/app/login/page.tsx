@@ -14,6 +14,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   // Si Auth no responde, se muestra igual el formulario (el error aparecerá al enviarlo).
   if (await getSession().catch(() => null)) redirect(next);
   const expired = params.reason === "expired";
+  const googleError = googleMessage(typeof params.reason === "string" ? params.reason : null);
 
   return (
     <AuthShell heading="Iniciar sesión" subheading="Vuelve a tus tableros y sigue creando en equipo.">
@@ -22,7 +23,28 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           Tu sesión terminó. Inicia sesión de nuevo para continuar.
         </p>
       )}
+      {googleError && (
+        <p className="form-error" role="alert">
+          {googleError}
+        </p>
+      )}
       <LoginForm next={next} />
     </AuthShell>
   );
+}
+
+/** Mensaje legible para los fallos del flujo de Google (reason del callback). */
+function googleMessage(reason: string | null): string | null {
+  switch (reason) {
+    case "google_cancelado":
+      return "Cancelaste el inicio de sesión con Google.";
+    case "google_state":
+      return "La sesión de Google expiró o no coincidió. Inténtalo de nuevo.";
+    case "google_off":
+      return "El inicio de sesión con Google no está disponible ahora mismo.";
+    case "google_error":
+      return "No fue posible iniciar sesión con Google. Inténtalo de nuevo.";
+    default:
+      return null;
+  }
 }
