@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { safeNext } from "@/core/lib/safeNext";
-import { GOOGLE_NEXT_COOKIE, GOOGLE_STATE_COOKIE } from "@/app/actions/google";
+import { GOOGLE_NEXT_COOKIE, GOOGLE_STATE_COOKIE } from "@/server/googleCookies";
 import { gatewayJson } from "@/server/gateway";
 import { currentRequestId } from "@/server/requestId";
 import { writeRefreshCookie, writeSessionCookie } from "@/server/session";

@@ -21,9 +21,7 @@ import { safeNext } from "@/core/lib/safeNext";
 import { GatewayError, gatewayJson } from "@/server/gateway";
 import { currentRequestId } from "@/server/requestId";
 import { serverConfig } from "@/server/config";
-
-export const GOOGLE_STATE_COOKIE = "cb_google_state";
-export const GOOGLE_NEXT_COOKIE = "cb_google_next";
+import { GOOGLE_NEXT_COOKIE, GOOGLE_STATE_COOKIE } from "@/server/googleCookies";
 
 export async function startGoogleLogin(form: FormData): Promise<void> {
   const next = safeNext(typeof form.get("next") === "string" ? (form.get("next") as string) : null);
