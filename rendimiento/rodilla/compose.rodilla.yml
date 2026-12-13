@@ -1,0 +1,35 @@
+# P4 · Curva de rodilla (k6, carga cerrada con pausa de 1 s).
+# Se combina DESPUÉS del override del banco P1 (mismas cuotas: 1 CPU por réplica de
+# collaboration-api, gateway, reverse-proxy y board-db). campana_rodilla.py lo hace por ti:
+#   docker compose -p p4lb --env-file .env.example \
+#     -f docker-compose.yml -f notifications-module/compose.gateway.yml \
+#     -f rendimiento/load-balancer/compose.override.yml \
+#     -f rendimiento/rodilla/compose.rodilla.yml up -d --wait --scale collaboration-api=3
+#
+# Qué cambia respecto al banco P1 y por qué (no toca archivos versionados del sistema):
+#  - LIMIT_CONN_PER_IP: con una sola IP de origen, el límite de conexiones simultáneas
+#    por IP del reverse-proxy (10 000 en el banco P1, 60 en producción) cortaría con 429
+#    a partir de ~10 000 peticiones en curso. Se mediría el límite S2, no el sistema
+#    (es el mismo motivo por el que el lab 6 subió limit_req). Máximo de nginx: 65 535.
+#  - k6: más puertos efímeros y descriptores, para que el generador no sea el que falle
+#    primero al abrir decenas de miles de conexiones hacia el reverse-proxy.
+services:
+  reverse-proxy:
+    environment:
+      LIMIT_CONN_PER_IP: "65000"
+
+  gateway:
+    environment:
+      LIMIT_CONN_PER_IP: "65000"
+
+  k6:
+    cpus: 4.0
+    sysctls:
+      net.ipv4.ip_local_port_range: "1024 65535"
+    ulimits:
+      nofile:
+        soft: 1048576
+        hard: 1048576
+    volumes:
+      - ./rendimiento/rodilla/k6:/scripts:ro
+      - ./rendimiento/rodilla/resultados:/out

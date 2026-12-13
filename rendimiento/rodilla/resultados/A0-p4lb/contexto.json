@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-13T18:20:26+00:00",
+  "commit": "2cb22ce",
+  "rama": "p4/pruebas-finales",
+  "replicas": [
+    "p4lb-collaboration-api-1",
+    "p4lb-collaboration-api-2",
+    "p4lb-collaboration-api-3"
+  ],
+  "board_db_filas_boards_board_members": "275|699",
+  "docker": "16 CPUs, 12541050880 B"
+}

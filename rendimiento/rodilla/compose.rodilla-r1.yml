@@ -1,0 +1,7 @@
+# Cuota del standby de R1 en el banco de rodilla: la misma que el primario (1 CPU, 1 GiB),
+# para que repartir lecturas entre los dos nodos se compare con la misma CPU por nodo.
+# Solo se combina cuando también va r1/compose.replication.yml (define board-db-replica).
+services:
+  board-db-replica:
+    cpus: 1.0
+    mem_limit: 1g

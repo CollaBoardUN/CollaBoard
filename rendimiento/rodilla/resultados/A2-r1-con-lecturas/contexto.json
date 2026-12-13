@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-13T20:27:32+00:00",
+  "commit": "2cb22ce",
+  "rama": "p4/pruebas-finales",
+  "replicas": [
+    "p4r1rodilla-collaboration-api-1",
+    "p4r1rodilla-collaboration-api-2",
+    "p4r1rodilla-collaboration-api-3"
+  ],
+  "proyecto": "p4r1rodilla",
+  "compose": "docker compose -p p4r1rodilla --env-file .env.example -f docker-compose.yml -f notifications-module/compose.gateway.yml -f rendimiento/load-balancer/compose.override.yml -f rendimiento/rodilla/compose.rodilla.yml -f r1/compose.replication.yml -f rendimiento/rodilla/compose.rodilla-r1.yml -f docker-compose.read-replicas.yml",
+  "lecturas_en_standby": "true",
+  "board_db_filas_boards_board_members": "275|699",
+  "docker": "16 CPUs, 12541050880 B"
+}

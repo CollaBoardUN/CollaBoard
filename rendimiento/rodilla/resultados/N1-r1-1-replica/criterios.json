@@ -1,0 +1,216 @@
+{
+  "xmax_rps": 167.7,
+  "umbral_95_rps": 159.3,
+  "rodilla_vus": 300,
+  "rodilla_rps": 159.92,
+  "quiebre_vus": null,
+  "quiebre_error_pct": null,
+  "ultimo_sin_errores_vus": 2000,
+  "cuello_de_botella": {
+    "nivel": "collaboration_api (por réplica)",
+    "cpu_media_pct": 100.2,
+    "cpu_media_por_nivel_pct": {
+      "collaboration_api (por réplica)": 100.2,
+      "board_db (primario)": 42.3,
+      "board_db_replica (standby)": 1.7,
+      "gateway": 5.5,
+      "reverse_proxy": 8.8
+    }
+  },
+  "limite_zona_lineal": "collaboration_api (por réplica)",
+  "xmax_zona_lineal_rps": 182.5,
+  "demanda_cpu_por_peticion": {
+    "collaboration_api (por réplica)": {
+      "D_ms": 5.48,
+      "Xmax_teorico_rps": 182.5,
+      "niveles": [
+        {
+          "vus": 50,
+          "D_ms": 5.39
+        },
+        {
+          "vus": 100,
+          "D_ms": 5.33
+        },
+        {
+          "vus": 200,
+          "D_ms": 5.72
+        }
+      ]
+    },
+    "board_db (primario)": {
+      "D_ms": 2.65,
+      "Xmax_teorico_rps": 376.8,
+      "niveles": [
+        {
+          "vus": 100,
+          "D_ms": 2.21
+        },
+        {
+          "vus": 200,
+          "D_ms": 2.49
+        },
+        {
+          "vus": 300,
+          "D_ms": 2.96
+        },
+        {
+          "vus": 400,
+          "D_ms": 2.84
+        },
+        {
+          "vus": 500,
+          "D_ms": 2.62
+        },
+        {
+          "vus": 600,
+          "D_ms": 2.83
+        },
+        {
+          "vus": 800,
+          "D_ms": 2.35
+        },
+        {
+          "vus": 1000,
+          "D_ms": 2.89
+        },
+        {
+          "vus": 1500,
+          "D_ms": 2.7
+        },
+        {
+          "vus": 2000,
+          "D_ms": 2.65
+        }
+      ]
+    }
+  },
+  "cpu_en_saturacion": {
+    "board_db": [
+      45.4,
+      43.9,
+      44.6,
+      38.1,
+      45.0,
+      40.5,
+      38.5
+    ],
+    "board_db_replica": [
+      0.9,
+      0.0,
+      5.2,
+      0.5,
+      0.0,
+      5.2,
+      0.0
+    ],
+    "replicas": [
+      99.8,
+      100.5,
+      100.1,
+      100.7,
+      99.6,
+      100.1,
+      100.5
+    ]
+  },
+  "little": [
+    {
+      "vus": 1,
+      "X_medido": 1.0,
+      "X_predicho_N_sobre_R_mas_Z": 1.0
+    },
+    {
+      "vus": 50,
+      "X_medido": 49.38,
+      "X_predicho_N_sobre_R_mas_Z": 49.5
+    },
+    {
+      "vus": 100,
+      "X_medido": 96.42,
+      "X_predicho_N_sobre_R_mas_Z": 96.5
+    },
+    {
+      "vus": 200,
+      "X_medido": 156.07,
+      "X_predicho_N_sobre_R_mas_Z": 156.2
+    },
+    {
+      "vus": 300,
+      "X_medido": 159.92,
+      "X_predicho_N_sobre_R_mas_Z": 160.0
+    },
+    {
+      "vus": 400,
+      "X_medido": 159.98,
+      "X_predicho_N_sobre_R_mas_Z": 160.8
+    },
+    {
+      "vus": 500,
+      "X_medido": 167.7,
+      "X_predicho_N_sobre_R_mas_Z": 170.8
+    },
+    {
+      "vus": 600,
+      "X_medido": 157.43,
+      "X_predicho_N_sobre_R_mas_Z": 158.8
+    },
+    {
+      "vus": 800,
+      "X_medido": 162.42,
+      "X_predicho_N_sobre_R_mas_Z": 162.4
+    },
+    {
+      "vus": 1000,
+      "X_medido": 155.68,
+      "X_predicho_N_sobre_R_mas_Z": 155.0
+    },
+    {
+      "vus": 1500,
+      "X_medido": 149.98,
+      "X_predicho_N_sobre_R_mas_Z": 147.2
+    },
+    {
+      "vus": 2000,
+      "X_medido": 145.28,
+      "X_predicho_N_sobre_R_mas_Z": 138.5
+    }
+  ],
+  "saturacion_R_vs_N_sobre_X_menos_Z": [
+    {
+      "vus": 400,
+      "R_esperado_s": 1.5,
+      "R_medido_s": 1.49
+    },
+    {
+      "vus": 500,
+      "R_esperado_s": 1.98,
+      "R_medido_s": 1.93
+    },
+    {
+      "vus": 600,
+      "R_esperado_s": 2.81,
+      "R_medido_s": 2.78
+    },
+    {
+      "vus": 800,
+      "R_esperado_s": 3.93,
+      "R_medido_s": 3.93
+    },
+    {
+      "vus": 1000,
+      "R_esperado_s": 5.42,
+      "R_medido_s": 5.45
+    },
+    {
+      "vus": 1500,
+      "R_esperado_s": 9.0,
+      "R_medido_s": 9.19
+    },
+    {
+      "vus": 2000,
+      "R_esperado_s": 12.77,
+      "R_medido_s": 13.44
+    }
+  ]
+}
