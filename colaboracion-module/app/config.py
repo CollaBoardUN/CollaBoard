@@ -22,6 +22,13 @@ DB_POOL_SIZE = int(os.getenv("DB_POOL_SIZE", "15"))
 DB_MAX_OVERFLOW = int(os.getenv("DB_MAX_OVERFLOW", "10"))
 DB_POOL_TIMEOUT_SECONDS = float(os.getenv("DB_POOL_TIMEOUT_SECONDS", "5.0"))
 OUTBOX_DB_POOL_SIZE = int(os.getenv("OUTBOX_DB_POOL_SIZE", "2"))
+# P4 · Lecturas en el standby (ADR 0022, sobre R1): solo tiene efecto con el overlay de
+# replicación (BOARD_DB_R1_ENABLED). GET/HEAD usan un pool propio que reparte sus
+# conexiones entre el primario y el hot standby; las escrituras siguen en el primario.
+BOARD_DB_READ_REPLICAS_ENABLED = os.getenv("BOARD_DB_READ_REPLICAS_ENABLED", "false").lower() == "true"
+BOARD_DB_READ_HOSTS = os.getenv("BOARD_DB_READ_HOSTS", "board-db,board-db-replica")
+DB_READ_POOL_SIZE = int(os.getenv("DB_READ_POOL_SIZE", "10"))
+DB_READ_MAX_OVERFLOW = int(os.getenv("DB_READ_MAX_OVERFLOW", "15"))
 # Hilos para endpoints síncronos: menos que las conexiones del pool principal.
 APP_THREADPOOL_TOKENS = int(
     os.getenv("APP_THREADPOOL_TOKENS", str(max(1, DB_POOL_SIZE + DB_MAX_OVERFLOW - 5)))

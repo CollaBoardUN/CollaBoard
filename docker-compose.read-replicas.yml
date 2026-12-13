@@ -1,0 +1,24 @@
+# P4 · Lecturas en el standby de R1 (táctica Maintain multiple copies of data).
+# Requiere el overlay de R1 (board-db-replica en hot standby, BOARD_DB_R1_ENABLED):
+#   docker compose -f docker-compose.yml -f notifications-module/compose.gateway.yml \
+#     -f r1/compose.replication.yml -f docker-compose.read-replicas.yml up -d
+# y la replicación síncrona de R1 (`r1_replication_failover.py enable-sync`) para que un
+# GET en el standby vea todo lo ya confirmado (synchronous_commit=remote_apply).
+#
+# collaboration-api reparte las lecturas (GET/HEAD) entre primario y standby; las
+# escrituras siguen en el primario (colaboracion-module/app/database.py).
+#
+# Conexiones por réplica de la API (max_connections = 100 en cada nodo, N = 3 réplicas):
+#   escritura 5 + 20 de overflow (solo 5 quedan abiertas en reposo) · lectura 10 + 15 ·
+#   outbox 2 · threadpool 20 hilos (= 5 + 20 - 5) <= 25 en cada pool: ningún hilo espera.
+#   Como mucho hay 20 conexiones en uso por réplica (una por hilo), así que el peor caso
+#   en el primario es 3 x (5 en reposo + 25 + 2) = 96 < 100.
+services:
+  collaboration-api:
+    environment:
+      BOARD_DB_READ_REPLICAS_ENABLED: "true"
+      BOARD_DB_READ_HOSTS: board-db,board-db-replica
+      DB_POOL_SIZE: "5"
+      DB_MAX_OVERFLOW: "20"
+      DB_READ_POOL_SIZE: "10"
+      DB_READ_MAX_OVERFLOW: "15"
