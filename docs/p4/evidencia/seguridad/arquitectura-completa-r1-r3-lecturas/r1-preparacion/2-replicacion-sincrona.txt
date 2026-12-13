@@ -1,0 +1,5 @@
+fecha: 2026-12-13T21:58:47Z
+standby en recuperación: t
+pg_stat_replication: board_standby|streaming|sync
+synchronous_standby_names: FIRST 1 (board_standby)
+synchronous_commit: remote_apply

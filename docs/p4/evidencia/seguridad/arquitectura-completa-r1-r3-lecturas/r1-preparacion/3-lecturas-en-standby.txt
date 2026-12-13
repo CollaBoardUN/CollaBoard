@@ -1,0 +1,6 @@
+fecha: 2026-12-13T22:08:31Z
+p4r1sec-collaboration-api-1 BOARD_DB_READ_REPLICAS_ENABLED=true BOARD_DB_READ_HOSTS=board-db,board-db-replica
+p4r1sec-collaboration-api-2 BOARD_DB_READ_REPLICAS_ENABLED=true BOARD_DB_READ_HOSTS=board-db,board-db-replica
+p4r1sec-collaboration-api-3 BOARD_DB_READ_REPLICAS_ENABLED=true BOARD_DB_READ_HOSTS=board-db,board-db-replica
+conexiones de clientes en el standby (pg_stat_activity): 1
+replicación al terminar: board_standby|streaming|sync

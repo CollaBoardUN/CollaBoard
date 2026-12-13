@@ -1,0 +1,91 @@
+{
+  "app": {
+    "full_name": "p4r1sec_app",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4r1sec-auth-api-1",
+      "p4r1sec-chat-api-1",
+      "p4r1sec-collaboration-api-1",
+      "p4r1sec-collaboration-api-2",
+      "p4r1sec-collaboration-api-3",
+      "p4r1sec-gateway-1",
+      "p4r1sec-notification-api-1",
+      "p4r1sec-pixels-api-1",
+      "p4r1sec-pixels-ui-1",
+      "p4r1sec-pizarra-api-1",
+      "p4r1sec-reverse-proxy-1",
+      "p4r1sec-web-ssr-1"
+    ]
+  },
+  "edge": {
+    "full_name": "p4r1sec_edge",
+    "driver": "bridge",
+    "internal": false,
+    "containers": [
+      "p4r1sec-reverse-proxy-1"
+    ]
+  },
+  "net-board": {
+    "full_name": "p4r1sec_net-board",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4r1sec-board-db-1",
+      "p4r1sec-board-db-replica-1",
+      "p4r1sec-collaboration-api-1",
+      "p4r1sec-collaboration-api-2",
+      "p4r1sec-collaboration-api-3"
+    ]
+  },
+  "net-canvas": {
+    "full_name": "p4r1sec_net-canvas",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4r1sec-canvas-db-1",
+      "p4r1sec-pizarra-api-1"
+    ]
+  },
+  "net-mongo": {
+    "full_name": "p4r1sec_net-mongo",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4r1sec-chat-api-1",
+      "p4r1sec-mongo-node-2-1",
+      "p4r1sec-mongo-node-3-1",
+      "p4r1sec-pixels-api-1",
+      "p4r1sec-pixels-nosqldb-1"
+    ]
+  },
+  "net-mq": {
+    "full_name": "p4r1sec_net-mq",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4r1sec-message-worker-1",
+      "p4r1sec-notification-api-1",
+      "p4r1sec-rabbitmq-1"
+    ]
+  },
+  "net-notif": {
+    "full_name": "p4r1sec_net-notif",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4r1sec-message-worker-1",
+      "p4r1sec-notification-api-1",
+      "p4r1sec-notification-db-1"
+    ]
+  },
+  "net-user": {
+    "full_name": "p4r1sec_net-user",
+    "driver": "bridge",
+    "internal": true,
+    "containers": [
+      "p4r1sec-auth-api-1",
+      "p4r1sec-user-db-1"
+    ]
+  }
+}

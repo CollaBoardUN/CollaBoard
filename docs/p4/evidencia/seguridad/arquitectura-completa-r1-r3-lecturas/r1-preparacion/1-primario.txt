@@ -1,0 +1,3 @@
+fecha: 2026-12-13T21:58:32Z
+pg_hba (replicación): host replication collab 172.20.0.0/16 scram-sha-256
+wal_level: replica
