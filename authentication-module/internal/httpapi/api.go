@@ -24,6 +24,9 @@ type api struct {
 	tokens security.TokenService
 	limits *loginLimiter
 	sessions security.RefreshSessions
+	google        googleProvider
+	frontendURL   string
+	secureCookies bool
 }
 
 type credentials struct {
@@ -43,9 +46,28 @@ type session struct {
 	User        users.User `json:"user"`
 }
 
-func New(repo users.Repository, tokens security.TokenService, frontendURL string, sessions ...security.RefreshSessions) http.Handler {
-	a := &api{repo: repo, tokens: tokens, limits: newLoginLimiter()}
-	if len(sessions)>0 { a.sessions = sessions[0] }
+// Option configura aspectos opcionales del API (sesiones, Google OAuth).
+type Option func(*api)
+
+// WithSessions habilita refresh tokens persistentes.
+func WithSessions(s security.RefreshSessions) Option {
+	return func(a *api) { a.sessions = s }
+}
+
+// WithGoogle habilita el inicio de sesión con Google.
+// secureCookies debe ser true cuando el servicio se sirve tras HTTPS.
+func WithGoogle(p googleProvider, secureCookies bool) Option {
+	return func(a *api) {
+		a.google = p
+		a.secureCookies = secureCookies
+	}
+}
+
+func New(repo users.Repository, tokens security.TokenService, frontendURL string, opts ...Option) http.Handler {
+	a := &api{repo: repo, tokens: tokens, limits: newLoginLimiter(), frontendURL: strings.TrimRight(frontendURL, "/")}
+	for _, opt := range opts {
+		opt(a)
+	}
 	router := chi.NewRouter()
 	router.Use(middleware.Recoverer)
 	router.Use(middleware.RequestID)
@@ -57,6 +79,8 @@ func New(repo users.Repository, tokens security.TokenService, frontendURL string
 	router.Post("/auth/refresh", a.refresh)
 	router.Post("/auth/logout", a.logout)
 	router.Get("/auth/me", a.me)
+	router.Get("/auth/google/login", a.googleLogin)
+	router.Get("/auth/google/callback", a.googleCallback)
 	router.NotFound(func(w http.ResponseWriter, _ *http.Request) { fail(w, 404, "Ruta no encontrada") })
 	router.MethodNotAllowed(func(w http.ResponseWriter, _ *http.Request) { fail(w, 405, "Método no permitido") })
 	return router
