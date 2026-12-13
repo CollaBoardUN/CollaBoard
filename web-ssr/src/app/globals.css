@@ -173,6 +173,38 @@ a {
   width: 100%;
 }
 
+/* Botón "Continuar con Google": neutro, con el logotipo oficial a la izquierda. */
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn-google:hover {
+  background: #f8fafc;
+}
+.btn-google svg {
+  flex: none;
+}
+
+/* Separador "o" entre el formulario y el acceso con Google. */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
 .icon-btn {
   display: inline-grid;
   place-items: center;

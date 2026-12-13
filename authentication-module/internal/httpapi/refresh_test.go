@@ -46,7 +46,7 @@ func TestRefreshRotationAndLogoutRoutes(t *testing.T) {
 	repo := &fakeRepo{byEmail: map[string]users.User{}}
 	sessions := &fakeRefresh{}
 	tokens := security.TokenService{Secret: []byte(strings.Repeat("k", 40)), TTL: 15 * time.Minute}
-	app := New(repo, tokens, "http://localhost:5173", sessions)
+	app := New(repo, tokens, "http://localhost:5173", WithSessions(sessions))
 	registered := endpoint(app, "POST", "/auth/register", `{"name":"Test User","email":"test@example.com","password":"password-valida-2026","confirm_password":"password-valida-2026"}`, nil)
 	if registered.Code != 201 {
 		t.Fatalf("register: %d %s", registered.Code, registered.Body.String())

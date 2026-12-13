@@ -42,6 +42,17 @@ func (f *fakeRepo) ByID(_ context.Context, id string) (users.User, error) {
 	}
 	return users.User{}, sql.ErrNoRows
 }
+func (f *fakeRepo) UpsertGoogle(_ context.Context, sub, name, email, avatarURL string) (users.User, error) {
+	if u, ok := f.byEmail[email]; ok { // vincular por correo
+		u.Name, u.AvatarURL = name, avatarURL
+		f.byEmail[email] = u
+		return u, nil
+	}
+	u := users.User{ID: fmt.Sprintf("user-%d", len(f.byEmail)+1), Name: name, Email: email, AvatarURL: avatarURL, CreatedAt: time.Now()}
+	_ = sub
+	f.byEmail[email] = u
+	return u, nil
+}
 func endpoint(h http.Handler, method, path, body string, headers map[string]string) *httptest.ResponseRecorder {
 	req := httptest.NewRequest(method, path, bytes.NewBufferString(body))
 	if body != "" {

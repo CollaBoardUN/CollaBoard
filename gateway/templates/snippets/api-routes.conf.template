@@ -29,6 +29,18 @@ location ~* (^|/)internal(/|$) {
 
 # --- Auth (Go): /api/auth/<acción> -> ${AUTH_API_PATH_PREFIX}/<acción>
 #     (register, login, me; S4 añadirá refresh y logout con la misma forma).
+#
+# Google OAuth: web-ssr (servidor) llama a /api/auth/google/url y
+# /api/auth/google/exchange. Dos segmentos -> va ANTES de la regla de un segmento,
+# porque nginx evalúa las location por regex en orden de aparición.
+location ~ "^/api/auth/google/(?<google_action>url|exchange)$" {
+  limit_req zone=auth burst=${RATE_LIMIT_AUTH_BURST} nodelay;
+  limit_except GET POST { deny all; }
+  client_max_body_size ${CLIENT_MAX_BODY_SIZE_AUTH};
+  rewrite ^ ${AUTH_API_PATH_PREFIX}/google/$google_action$is_args$args break;
+  include /etc/nginx/snippets/proxy-common.conf;
+  proxy_pass http://$auth_upstream;
+}
 location ~ "^/api/auth/(?<auth_action>[a-z][a-z0-9-]{0,31})$" {
   limit_req zone=auth burst=${RATE_LIMIT_AUTH_BURST} nodelay;
   limit_except GET POST { deny all; }
