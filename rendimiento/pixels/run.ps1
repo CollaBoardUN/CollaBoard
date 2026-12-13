@@ -50,7 +50,7 @@ function Invoke-K6Ws([string]$Tag, [int]$Vus, [int]$DurationS = 60, [int]$Warmup
             -e VUS=$Vus `
             -e DURATION_S=$DurationS `
             -e WARMUP_S=$WarmupS `
-            -e WS_URL="wss://gateway/ws/pixels" `
+            -e WS_URL="wss://reverse-proxy/ws/pixels" `
             grafana/k6 run --summary-export=$SummaryPath /k6/ws_fanout.js
     } finally {
         Stop-Job $job -ErrorAction SilentlyContinue
@@ -59,7 +59,7 @@ function Invoke-K6Ws([string]$Tag, [int]$Vus, [int]$DurationS = 60, [int]$Warmup
     Start-Sleep -Seconds 5
 }
 
-function Invoke-K6Stats([string]$Tag, [int]$Rate = 1500, [int]$DurationS = 60, [string]$Url = "https://gateway/api/pixels/stats") {
+function Invoke-K6Stats([string]$Tag, [int]$Rate = 1500, [int]$DurationS = 60, [string]$Url = "https://reverse-proxy/api/pixels/stats") {
     Write-Host ">>> Ejecutando k6 HTTP stats [$Tag] rate=$Rate/s (${DurationS}s)..."
     $SummaryPath = "/resultados/$Tag.json"
     $job = Start-StatsCapture $Tag

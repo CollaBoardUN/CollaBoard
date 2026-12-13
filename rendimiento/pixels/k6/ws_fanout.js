@@ -4,7 +4,7 @@ import { Counter, Rate, Trend } from 'k6/metrics';
 const VUS = Number(__ENV.VUS || 100);
 const DURATION_S = Number(__ENV.DURATION_S || 60);
 const WARMUP_S = Number(__ENV.WARMUP_S || 10);
-const WS_URL = __ENV.WS_URL || 'wss://gateway/ws/pixels';
+const WS_URL = __ENV.WS_URL || 'wss://reverse-proxy/ws/pixels';
 
 export const wsBroadcastLatency = new Trend('ws_broadcast_latency_ms', true);
 export const wsMessagesReceived = new Counter('ws_messages_received');
@@ -12,6 +12,7 @@ export const wsPixelsSent = new Counter('ws_pixels_sent');
 export const wsErrors = new Rate('ws_errors');
 
 export const options = {
+  insecureSkipTLSVerify: true,
   scenarios: {
     ws_clients: {
       executor: 'constant-vus',

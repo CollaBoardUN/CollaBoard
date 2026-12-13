@@ -3,9 +3,10 @@ import { check } from 'k6';
 
 const RATE = Number(__ENV.RATE || 1500);
 const DURATION_S = Number(__ENV.DURATION_S || 60);
-const URL = __ENV.STATS_URL || 'https://gateway/api/pixels/stats';
+const URL = __ENV.STATS_URL || 'https://reverse-proxy/api/pixels/stats';
 
 export const options = {
+  insecureSkipTLSVerify: true,
   scenarios: {
     warmup: {
       executor: 'constant-arrival-rate',

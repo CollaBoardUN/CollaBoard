@@ -4,7 +4,7 @@ import { Counter, Rate, Trend } from 'k6/metrics';
 const VUS = Number(__ENV.VUS || 10);
 const WARMUP_S = Number(__ENV.WARMUP_S || 10);
 const DURATION_S = Number(__ENV.DURATION_S || 30);
-const BASE_WS = __ENV.BASE_WS || 'wss://gateway/ws/boards';
+const BASE_WS = __ENV.BASE_WS || 'wss://reverse-proxy/ws/boards';
 const BOARDS = (__ENV.BOARD_IDS || '').split(',').filter(Boolean);
 const TOKENS = (__ENV.TOKENS || '').split(',').filter(Boolean);
 

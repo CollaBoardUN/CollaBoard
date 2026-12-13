@@ -39,7 +39,7 @@ Write-Host "[2/4] Sembrando 20 usuarios editores reales y $MultiRoomBoards table
 $seedPy = @'
 import json, urllib.request, urllib.error, ssl
 ctx = ssl._create_unverified_context()
-base = 'https://gateway'
+base = 'https://reverse-proxy'
 
 def req(method, path, body=None, token=None):
     data = json.dumps(body).encode() if body is not None else None

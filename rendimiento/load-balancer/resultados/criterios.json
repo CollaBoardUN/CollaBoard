@@ -1,8 +1,8 @@
 {
   "xmax_rps": {
     "1": 145.3,
-    "2": 287.2,
-    "3": 421.2
+    "2": 268.1,
+    "3": 369.1
   },
   "demanda_ms": {
     "collaboration_api": 6.74,
@@ -19,22 +19,22 @@
     {
       "replicas": 1,
       "vus": 10,
-      "x_por_r": 10.0
+      "x_por_r": 10.2
     },
     {
       "replicas": 1,
       "vus": 50,
-      "x_por_r": 50.2
+      "x_por_r": 51.4
     },
     {
       "replicas": 1,
       "vus": 100,
-      "x_por_r": 101.2
+      "x_por_r": 104.6
     },
     {
       "replicas": 1,
       "vus": 200,
-      "x_por_r": 202.5
+      "x_por_r": 211.5
     },
     {
       "replicas": 1,
@@ -44,22 +44,22 @@
     {
       "replicas": 2,
       "vus": 10,
-      "x_por_r": 10.0
+      "x_por_r": 10.9
     },
     {
       "replicas": 2,
       "vus": 50,
-      "x_por_r": 50.1
+      "x_por_r": 53.8
     },
     {
       "replicas": 2,
       "vus": 100,
-      "x_por_r": 100.5
+      "x_por_r": 111.8
     },
     {
       "replicas": 2,
       "vus": 200,
-      "x_por_r": 201.6
+      "x_por_r": 222.7
     },
     {
       "replicas": 2,
@@ -69,22 +69,22 @@
     {
       "replicas": 3,
       "vus": 10,
-      "x_por_r": 9.9
+      "x_por_r": 11.0
     },
     {
       "replicas": 3,
       "vus": 50,
-      "x_por_r": 50.0
+      "x_por_r": 56.4
     },
     {
       "replicas": 3,
       "vus": 100,
-      "x_por_r": 100.2
+      "x_por_r": 113.0
     },
     {
       "replicas": 3,
       "vus": 200,
-      "x_por_r": 201.0
+      "x_por_r": 228.8
     },
     {
       "replicas": 3,
@@ -94,23 +94,23 @@
   ],
   "criterios": {
     "escalado_2_replicas": {
-      "valor": 1.98,
+      "valor": 1.85,
       "meta": ">= 1.8",
       "ok": true
     },
     "escalado_3_replicas": {
-      "valor": 2.9,
+      "valor": 2.54,
       "meta": ">= 2.4",
       "ok": true
     },
     "caida_p95_nivel_clave": {
-      "valor": 58.5,
+      "valor": 49.8,
       "nivel_vus": 200,
       "meta": ">= 45 %",
       "ok": true
     },
     "desviacion_reparto": {
-      "valor": 1.24,
+      "valor": 2.08,
       "meta": "< 10 %",
       "ok": true
     },
@@ -121,5 +121,5 @@
     }
   },
   "resultado": "OK",
-  "corridas": 21
+  "corridas": 36
 }

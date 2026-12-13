@@ -29,7 +29,7 @@ services:
     volumes:
       - ./rendimiento/notificaciones:/bench
     working_dir: /bench
-    networks: [internal]
+    networks: [net-mq]
     depends_on:
       notification-api:
         condition: service_started
