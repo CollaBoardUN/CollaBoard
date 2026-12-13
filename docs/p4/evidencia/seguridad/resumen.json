@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-06T22:47:51+00:00",
-  "codigo": "p4/p1-load-balancer@47fd6c6",
+  "fecha": "2026-12-13T00:07:37+00:00",
+  "codigo": "p4/p1-load-balancer@f1fc08f",
   "proyecto": "p4sec",
   "replicas_collaboration_api": 3,
   "escenarios": [
@@ -11,7 +11,7 @@
       "codigo_salida": 0,
       "ok": 11,
       "fail": 0,
-      "segundos": 22.7,
+      "segundos": 19.9,
       "resultado": "OK"
     },
     {
@@ -21,7 +21,7 @@
       "codigo_salida": 0,
       "ok": 12,
       "fail": 0,
-      "segundos": 3.3,
+      "segundos": 4.0,
       "resultado": "OK"
     },
     {
@@ -31,7 +31,7 @@
       "codigo_salida": 0,
       "ok": 43,
       "fail": 0,
-      "segundos": 305.3,
+      "segundos": 307.7,
       "resultado": "OK"
     },
     {
@@ -41,7 +41,7 @@
       "codigo_salida": 0,
       "ok": 10,
       "fail": 0,
-      "segundos": 0.4,
+      "segundos": 0.6,
       "resultado": "OK"
     },
     {
@@ -51,7 +51,7 @@
       "codigo_salida": 0,
       "ok": 46,
       "fail": 0,
-      "segundos": 63.6,
+      "segundos": 64.0,
       "resultado": "OK"
     }
   ],

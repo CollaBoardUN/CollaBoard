@@ -1,19 +1,19 @@
 {
   "xmax_rps": {
-    "1": 145.3,
-    "2": 287.2,
-    "3": 421.2
+    "1": 147.7,
+    "2": 285.9,
+    "3": 424.8
   },
   "demanda_ms": {
-    "collaboration_api": 6.74,
-    "board_db": 1.36,
-    "gateway_y_reverse_proxy": 0.76,
+    "collaboration_api": 6.61,
+    "board_db": 1.41,
+    "gateway_y_reverse_proxy": 0.73,
     "nivel_de_medida": "N=1, 400 VUs"
   },
   "xmax_predicho_rps": {
-    "1": 148.3,
-    "2": 296.5,
-    "3": 444.8
+    "1": 151.3,
+    "2": 302.7,
+    "3": 454.0
   },
   "little": [
     {
@@ -24,22 +24,22 @@
     {
       "replicas": 1,
       "vus": 50,
-      "x_por_r": 50.2
+      "x_por_r": 50.4
     },
     {
       "replicas": 1,
       "vus": 100,
-      "x_por_r": 101.2
+      "x_por_r": 101.3
     },
     {
       "replicas": 1,
       "vus": 200,
-      "x_por_r": 202.5
+      "x_por_r": 202.1
     },
     {
       "replicas": 1,
       "vus": 400,
-      "x_por_r": 415.9
+      "x_por_r": 419.5
     },
     {
       "replicas": 2,
@@ -59,12 +59,12 @@
     {
       "replicas": 2,
       "vus": 200,
-      "x_por_r": 201.6
+      "x_por_r": 201.9
     },
     {
       "replicas": 2,
       "vus": 400,
-      "x_por_r": 405.9
+      "x_por_r": 406.9
     },
     {
       "replicas": 3,
@@ -89,28 +89,28 @@
     {
       "replicas": 3,
       "vus": 400,
-      "x_por_r": 402.7
+      "x_por_r": 404.7
     }
   ],
   "criterios": {
     "escalado_2_replicas": {
-      "valor": 1.98,
+      "valor": 1.94,
       "meta": ">= 1.8",
       "ok": true
     },
     "escalado_3_replicas": {
-      "valor": 2.9,
+      "valor": 2.88,
       "meta": ">= 2.4",
       "ok": true
     },
     "caida_p95_nivel_clave": {
-      "valor": 58.5,
+      "valor": 56.5,
       "nivel_vus": 200,
       "meta": ">= 45 %",
       "ok": true
     },
     "desviacion_reparto": {
-      "valor": 1.24,
+      "valor": 1.31,
       "meta": "< 10 %",
       "ok": true
     },

@@ -1,0 +1,7 @@
+{
+  "action": "prepare",
+  "when_utc": "2026-12-13T00:08:29.479593+00:00",
+  "result": "OK",
+  "replication_cidr": "172.20.0.0/16",
+  "wal_level": "replica"
+}

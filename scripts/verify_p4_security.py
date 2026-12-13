@@ -13,6 +13,12 @@ resume el resultado:
     S5 RBAC + Authorizer     security-tests/s5_rbac.py           (Python >= 3.11; si el
                              Python local no sirve, corre en un contenedor python:3.12)
 
+S3 se corre con la topología que esté levantada (--topologia auto): `p3` con el
+Compose normal, `r3` si están los nodos de MongoDB de R3 y `p4` si además está la
+réplica de board-db de R1 (arquitectura completa del P4: r1/compose.replication.yml +
+docker-compose.r3.yml). Así los nodos nuevos entran en la matriz de S3 en vez de
+aparecer como miembros desconocidos de net-board / net-mongo.
+
 Orden igual al de la CI: S2 va al final porque su ráfaga agota unos segundos la zona
 de límite del reverse-proxy.
 
@@ -68,7 +74,7 @@ def s5_command(evidence: Path) -> tuple[list[str], dict[str, str]]:
     return cmd, {"MSYS_NO_PATHCONV": "1"}
 
 
-def scenarios(base: str, http: str, project: str, evidence: Path) -> list[dict]:
+def scenarios(base: str, http: str, project: str, evidence: Path, topologia: str = "p3") -> list[dict]:
     ca = "gateway/certs/ca.crt"
     s5_cmd, s5_env = s5_command(evidence / "s5")
     return [
@@ -91,6 +97,7 @@ def scenarios(base: str, http: str, project: str, evidence: Path) -> list[dict]:
             "id": "S3",
             "nombre": "Network Segmentation (zonas y egreso)",
             "cmd": [PY, "security-tests/s3_segmentacion.py", "--project", project,
+                    "--topologia", topologia,
                     "--evidence", (evidence / "s3").relative_to(ROOT).as_posix()],
             "env": {},
             "stack": True,
@@ -145,6 +152,8 @@ def main() -> int:
     ap.add_argument("--bajar", action="store_true", help="docker compose down -v al terminar")
     ap.add_argument("--solo", default="", help="ids separados por coma, p. ej. s1,s4")
     ap.add_argument("--evidence", default="docs/p4/evidencia/seguridad")
+    ap.add_argument("--topologia", choices=("auto", "p3", "r3", "p4"), default="auto",
+                    help="topología para S3 (default auto: según los servicios levantados)")
     args = ap.parse_args()
 
     evidence = (ROOT / args.evidence).resolve()
@@ -168,6 +177,20 @@ def main() -> int:
     print(f"collaboration-api: {len(replicas)} réplica(s) {replicas}", flush=True)
     if any(s["stack"] for s in todo) and not replicas:
         raise SystemExit("El stack no está levantado: usa --levantar")
+
+    topologia = args.topologia
+    if topologia == "auto":
+        running = set(compose(args.project, "ps", "--services", "--status", "running",
+                              check=False).split())
+        r1 = "board-db-replica" in running
+        r3 = {"mongo-node-2", "mongo-node-3"} <= running
+        topologia = "p4" if (r1 and r3) else "r3" if r3 else "p3"
+        if r1 and not r3:
+            print("Aviso: R1 sin R3 no tiene topología propia en S3; board-db-replica "
+                  "aparecerá como miembro no esperado de net-board.", flush=True)
+    print(f"Topología para S3: {topologia}", flush=True)
+    todo = [s for s in scenarios(args.base, args.http, args.project, evidence, topologia)
+            if not selected or s["id"] in selected]
 
     env_base = {**os.environ, "COMPOSE_PROJECT_NAME": args.project, "PYTHONIOENCODING": "utf-8"}
     results = []
@@ -203,6 +226,7 @@ def main() -> int:
         "codigo": git_head(),
         "proyecto": args.project,
         "replicas_collaboration_api": len(replicas),
+        "topologia_s3": topologia,
         "escenarios": results,
         "resultado": "OK" if results and all(r["resultado"] == "OK" for r in results) else "FAIL",
     }
@@ -211,7 +235,7 @@ def main() -> int:
     )
     lines = [
         f"Regresión de seguridad P3 → P4 · {summary['fecha']} · `{summary['codigo']}` · "
-        f"collaboration-api ×{summary['replicas_collaboration_api']}",
+        f"collaboration-api ×{summary['replicas_collaboration_api']} · topología S3 `{topologia}`",
         "",
         "| Escenario | Comprobación | OK | FAIL | Duración (s) | Resultado |",
         "|---|---|---|---|---|---|",

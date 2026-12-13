@@ -20,6 +20,16 @@ Comprueba, contra P2 (antes) y P3 (después):
   5. Inspección de redes Docker (`internal: true` en `app` y `net-*`, `edge` única
      red con salida al host).
 
+Topologías (--topologia):
+  p3  la del Prototipo 3 (por defecto).
+  r3  P4 · R3: añade los nodos `mongo-node-2` y `mongo-node-3` del replica set `rs0`
+      en `net-mongo` (solo `chat-api` y `pixels-api` los alcanzan).
+  p4  arquitectura completa del P4: R3 más la réplica `board-db-replica` de R1 en
+      `net-board` (solo `collaboration-api` la alcanza, por la selección multi-host
+      del primario). Los nodos nuevos se prueban como cualquier almacén: movimiento
+      lateral bloqueado desde las demás APIs, sin salida a Internet y membresía exacta
+      de su red.
+
 Imprime OK/FAIL por comprobación y termina con código 1 si alguna falla.
 --evidence DIR guarda s3-resumen.json, s3-matriz.md, s3-redes.json y s3-salida.txt.
 """
@@ -36,6 +46,7 @@ OUTPUT_LINES = []
 
 PROBE_IMAGE = "nicolaka/netshoot"
 R3_MONGO = ("mongo-node-2", "mongo-node-3")
+R1_REPLICA = "board-db-replica"
 
 # Todos los endpoints TCP internos evaluados
 TARGETS = [
@@ -266,6 +277,16 @@ def probe_from_container(container_name, targets_to_probe, check_egress=True):
     return results, egress_open, res.stderr.strip()
 
 
+def service_of(container_name, project_name):
+    """`<proyecto>-<servicio>-<n>` -> `<servicio>`; otro nombre se devuelve tal cual."""
+    prefix = f"{project_name}-"
+    if container_name.startswith(prefix):
+        base, _, index = container_name[len(prefix):].rpartition("-")
+        if base and index.isdigit():
+            return base
+    return container_name
+
+
 def inspect_networks(project_name):
     res = run_cmd(["docker", "network", "ls", "--format", "{{.Name}}"], timeout=15)
     nets = [n.strip() for n in res.stdout.splitlines() if n.strip().startswith(f"{project_name}_")]
@@ -326,6 +347,14 @@ def topology_policy(topology):
     expected = {**EXPECTED_NETWORKS_P3}
     expected["net-mongo"] = {**expected["net-mongo"],
                              "members": expected["net-mongo"]["members"] | set(R3_MONGO)}
+    if topology == "p4":
+        # P4 · R1: la réplica de board-db es otro almacén de net-board. Solo
+        # collaboration-api la alcanza (libpq multi-host elige el primario).
+        replica = {(R1_REPLICA, 5432)}
+        allowed["collaboration-api"] = allowed["collaboration-api"] | replica
+        expected["net-board"] = {**expected["net-board"],
+                                 "members": expected["net-board"]["members"] | {R1_REPLICA}}
+        additional = additional | replica
     return TARGETS + sorted(additional), DATA_AND_BROKER | additional, allowed, expected
 
 
@@ -333,9 +362,12 @@ def main():
     parser = argparse.ArgumentParser(description="Verifica segmentación de redes S3.")
     parser.add_argument("--project", default=None, help="Nombre del proyecto Docker Compose")
     parser.add_argument("--evidence", default=None, help="Directorio donde guardar evidencia JSON/MD/TXT")
-    parser.add_argument("--topologia", choices=("p3", "r3"), default="p3")
+    parser.add_argument("--topologia", choices=("p3", "r3", "p4"), default="p3")
     args = parser.parse_args()
     targets, data_and_broker, allowed_matrix, network_policy = topology_policy(args.topologia)
+    has_r3 = args.topologia in ("r3", "p4")
+    has_r1 = args.topologia == "p4"
+    new_nodes = (R3_MONGO if has_r3 else ()) + ((R1_REPLICA,) if has_r1 else ())
 
     services, project = discover_services(args.project)
     if not services:
@@ -406,7 +438,7 @@ def main():
 
         for h, p in targets_to_test:
             key = f"{h}:{p}"
-            if args.topologia == "r3" and key not in results:
+            if has_r3 and key not in results:
                 report(False, f"{orig} -> {key}", "sin resultado de la sonda")
             is_open = results.get(key, False)
             if (h, p) in allowed_set:
@@ -466,13 +498,12 @@ def main():
 
     # 2. Verificar egreso a Internet en contenedores de datos y broker
     db_origins = ("user-db", "board-db", "canvas-db", "notification-db", "pixels-nosqldb", "rabbitmq")
-    if args.topologia == "r3":
-        db_origins += R3_MONGO
+    db_origins += new_nodes
     for db_orig in db_origins:
         cname = services.get(db_orig)
         if not cname:
-            if args.topologia == "r3" and db_orig in R3_MONGO:
-                report(False, f"{db_orig} en ejecución", "miembro de rs0 no encontrado")
+            if db_orig in new_nodes:
+                report(False, f"{db_orig} en ejecución", "nodo de la topología no encontrado")
             continue
         _, egress_open, _ = probe_from_container(cname, [], check_egress=True)
         egress_total += 1
@@ -498,8 +529,13 @@ def main():
         stack_cnames = set(services.values())
         actual_stack_members = actual_containers & stack_cnames
         members_ok = actual_stack_members == expected_containers
-        if args.topologia == "r3" and net_name == "net-mongo":
-            members_ok = (actual_containers == expected_containers
+        strict = (has_r3 and net_name == "net-mongo") or (has_r1 and net_name == "net-board")
+        if strict:
+            # Membresía exacta por servicio: cada contenedor de la red (también los que no
+            # son del stack) se traduce a su servicio de Compose; las réplicas de un
+            # servicio escalado (collaboration-api x3) cuentan como ese servicio.
+            actual_services = {service_of(c, project) for c in actual_containers}
+            members_ok = (actual_services == spec["members"]
                           and spec["members"] <= services.keys())
         internal_ok = info["internal"] == spec["internal"]
         detail = (
@@ -508,14 +544,18 @@ def main():
             else f"internal={info['internal']} (esp. {spec['internal']}), "
                  f"faltan={sorted(expected_containers - actual_stack_members)}, "
                  f"sobran={sorted(actual_stack_members - expected_containers)}"
+                 + (f", servicios={sorted(actual_services)} (esp. {sorted(spec['members'])})"
+                    if strict else "")
         )
         report(members_ok and internal_ok, f"topología red '{net_name}'", detail)
 
     # Tabla compacta esperado vs observado en consola (requisito S3.C.4)
     log("\nMatriz Esperado vs Observado (destinos de datos/broker + egreso):")
     db_Targets = [("user-db", 5432), ("board-db", 5432), ("canvas-db", 5432), ("notification-db", 5432), ("pixels-nosqldb", 27017), ("rabbitmq", 5672)]
-    if args.topologia == "r3":
+    if has_r3:
         db_Targets.extend((name, 27017) for name in R3_MONGO)
+    if has_r1:
+        db_Targets.append((R1_REPLICA, 5432))
     hdr = f"{'Origen':<18} | " + " | ".join(f"{h.split('-')[0]:<10}" for h, _ in db_Targets) + " | Internet"
     log(hdr)
     log("-" * len(hdr))

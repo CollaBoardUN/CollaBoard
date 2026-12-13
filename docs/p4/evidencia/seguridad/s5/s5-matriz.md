@@ -1,8 +1,8 @@
 # Matriz ejecutada del Escenario S5 · RBAC (`repo`)
 
 - **Celdas verificadas:** `144/144` (100.0 %)
-- **Degradación en vivo (`editor -> viewer` en WS):** `0.269 s` (umbral <= 5,0 s)
-- **Expulsión en vivo (cierre `4403` en WS):** `0.266 s` (umbral <= 5,0 s)
+- **Degradación en vivo (`editor -> viewer` en WS):** `0.276 s` (umbral <= 5,0 s)
+- **Expulsión en vivo (cierre `4403` en WS):** `0.276 s` (umbral <= 5,0 s)
 - **Llamadas al PDP por 20 operaciones seguidas:** sin caché `20` vs con caché `1` (`-95.0 %`)
 
 | # | Acción RBAC | Servicio (PEP) | Operación | `owner` | `editor` | `viewer` | `no_miembro` | `expulsado` | `anonimo/exp` | Estado |

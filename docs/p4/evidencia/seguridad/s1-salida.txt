@@ -11,7 +11,7 @@ OK   sesión de prueba completa (tablero y mensaje de chat creados) — tablero 
 OK   login por la web: cookie de sesión Secure; HttpOnly; SameSite — Secure; HttpOnly; SameSite=lax
 OK   WebSocket Pixels por wss:// — wss:// → HTTP/1.1 101 Switching Protocols
 OK   WebSocket Chat con cookie por wss:// — wss:// → HTTP/1.1 101 
-OK   captura de red: 0 secretos legibles — correo: 0, contraseña: 0, JWT de sesión: 0, mensaje de chat: 0 (captura de 37449 bytes)
+OK   captura de red: 0 secretos legibles — correo: 0, contraseña: 0, JWT de sesión: 0, mensaje de chat: 0 (captura de 37537 bytes)
 
 Captura y resumen en docs\p4\evidencia\seguridad\s1
 

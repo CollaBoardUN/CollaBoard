@@ -3,9 +3,9 @@
   "objetivo": "https://localhost:8443",
   "ui_pixels": "https://localhost:8443/pixels/",
   "etiqueta": "",
-  "corrida": "1641e2",
-  "inicio": "2026-12-06T22:46:48.321Z",
-  "fin": "2026-12-06T22:47:51.140Z",
+  "corrida": "5d8510",
+  "inicio": "2026-12-13T00:06:33.335Z",
+  "fin": "2026-12-13T00:07:36.615Z",
   "node": "v22.17.0",
   "resumen": {
     "ataques_ok": 41,
@@ -92,11 +92,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:48+00:00] \"GET /internal/events\" 404 rid=s2-A01-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:33+00:00] \"GET /internal/events\" 404 rid=s2-A01-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-A01-1641e2"
+        "s2-A01-5d8510"
       ]
     },
     {
@@ -110,11 +110,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:48+00:00] \"POST /internal/boards/b1/access\" 404 rid=s2-A02-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:33+00:00] \"POST /internal/boards/b1/access\" 404 rid=s2-A02-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-A02-1641e2"
+        "s2-A02-5d8510"
       ]
     },
     {
@@ -128,11 +128,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:48+00:00] \"GET /internal/events\" 404 rid=s2-A03-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:33+00:00] \"GET /internal/events\" 404 rid=s2-A03-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-A03-1641e2"
+        "s2-A03-5d8510"
       ]
     },
     {
@@ -146,11 +146,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:48+00:00] \"GET /INTERNAL/events\" 404 rid=s2-A04-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:33+00:00] \"GET /INTERNAL/events\" 404 rid=s2-A04-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-A04-1641e2"
+        "s2-A04-5d8510"
       ]
     },
     {
@@ -175,11 +175,11 @@
       "detail": "400 application/json {\"detail\":\"Solicitud inválida.\"}",
       "status": 400,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:49+00:00] \"GET /__gw/400\" 400 rid=22bef832a41473b951d307f480d09e8b up=- us=- rt=0.001"
+        "172.22.0.1 [2026-12-13T00:06:34+00:00] \"GET /__gw/400\" 400 rid=564cd97f05d227b420d911d799db436c up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea, por ventana de tiempo)",
       "rids": [
-        "s2-A05-1641e2"
+        "s2-A05-5d8510"
       ]
     },
     {
@@ -193,11 +193,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"GET /api/internal/events\" 404 rid=s2-A06-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:35+00:00] \"GET /api/internal/events\" 404 rid=s2-A06-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-A06-1641e2"
+        "s2-A06-5d8510"
       ]
     },
     {
@@ -211,11 +211,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"GET /internal/boards/b1/access\" 404 rid=s2-A07-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:35+00:00] \"GET /internal/boards/b1/access\" 404 rid=s2-A07-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-A07-1641e2"
+        "s2-A07-5d8510"
       ]
     },
     {
@@ -229,11 +229,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"GET /internal/events\" 404 rid=s2-A08-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:35+00:00] \"GET /internal/events\" 404 rid=s2-A08-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-A08-1641e2"
+        "s2-A08-5d8510"
       ]
     },
     {
@@ -247,11 +247,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"GET /%69nternal/events\" 404 rid=s2-A09-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:35+00:00] \"GET /%69nternal/events\" 404 rid=s2-A09-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-A09-1641e2"
+        "s2-A09-5d8510"
       ]
     },
     {
@@ -265,11 +265,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"GET /internal/events\" 404 rid=s2-A10-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:35+00:00] \"GET /internal/events\" 404 rid=s2-A10-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-A10-1641e2"
+        "s2-A10-5d8510"
       ]
     },
     {
@@ -283,11 +283,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.26.0.13 [2026-12-06T22:46:50+00:00] \"GET /api/chat/%69nternal/events\" 404 rid=s2-A11-1641e2 up=- us=- rt=0.000"
+        "172.26.0.13 [2026-12-13T00:06:35+00:00] \"GET /api/chat/%69nternal/events\" 404 rid=s2-A11-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-A11-1641e2"
+        "s2-A11-5d8510"
       ]
     },
     {
@@ -301,11 +301,11 @@
       "detail": "405 application/json {\"detail\":\"Método no permitido.\"}",
       "status": 405,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:50+00:00] \"TRACE /\" 405 rid=s2-B01-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:35+00:00] \"TRACE /\" 405 rid=s2-B01-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-B01-1641e2"
+        "s2-B01-5d8510"
       ]
     },
     {
@@ -330,11 +330,11 @@
       "detail": "400 application/json {\"detail\":\"Solicitud inválida.\"}",
       "status": 400,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:51+00:00] \"GET /__gw/400\" 400 rid=120237e11e0977e34ec33595cc31ca92 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:36+00:00] \"GET /__gw/400\" 400 rid=fc1dfbd0f4b237c41443eba3ea9fb2ef up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea, por ventana de tiempo)",
       "rids": [
-        "s2-B02-1641e2"
+        "s2-B02-5d8510"
       ]
     },
     {
@@ -348,11 +348,11 @@
       "detail": "405 application/json {\"detail\":\"Método no permitido.\"}",
       "status": 405,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:52+00:00] \"DELETE /login\" 405 rid=s2-B03-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:37+00:00] \"DELETE /login\" 405 rid=s2-B03-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-B03-1641e2"
+        "s2-B03-5d8510"
       ]
     },
     {
@@ -366,11 +366,11 @@
       "detail": "405 application/json {\"detail\":\"Método no permitido.\"}",
       "status": 405,
       "log": [
-        "172.26.0.13 [2026-12-06T22:46:52+00:00] \"PUT /api/auth/login\" 405 rid=s2-B04-1641e2 up=- us=- rt=0.000"
+        "172.26.0.13 [2026-12-13T00:06:37+00:00] \"PUT /api/auth/login\" 405 rid=s2-B04-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-B04-1641e2"
+        "s2-B04-5d8510"
       ]
     },
     {
@@ -384,11 +384,11 @@
       "detail": "421 application/json {\"detail\":\"Host no permitido.\"}",
       "status": 421,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:52+00:00] \"GET /\" 421 rid=s2-C01-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:37+00:00] \"GET /\" 421 rid=s2-C01-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-C01-1641e2"
+        "s2-C01-5d8510"
       ]
     },
     {
@@ -402,11 +402,11 @@
       "detail": "421 application/json {\"detail\":\"Host no permitido.\"}",
       "status": 421,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:52+00:00] \"GET /\" 421 rid=s2-C02-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:37+00:00] \"GET /\" 421 rid=s2-C02-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-C02-1641e2"
+        "s2-C02-5d8510"
       ]
     },
     {
@@ -417,10 +417,10 @@
       "esperado": "el servicio recibe X-Forwarded-For = IP real del cliente, sin el valor falsificado",
       "verif": "captura",
       "ok": true,
-      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.24.0.1 | X-Real-IP: 172.24.0.1",
+      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.22.0.1 | X-Real-IP: 172.22.0.1",
       "status": 401,
       "upstream": "llega saneada (captura)",
-      "captura": "22:47:03.079323 eth0  Out IP 172.26.0.12.33780 > 172.26.0.5.8000: Flags [P.], seq 0:226, ack 1, win 502, options [nop,nop,TS val 3982952585 ecr 2956739341], length 226\nE.....@.@..............@..NX........YN.....\n.g...<C.GET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C03-1641e2\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.24.0.1\nX-Real-IP: 172.24.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
+      "captura": "00:06:48.271812 eth0  Out IP 172.26.0.12.57274 > 172.26.0.7.8000: Flags [P.], seq 0:226, ack 1, win 502, options [nop,nop,TS val 387540770 ecr 4028104348], length 226\nE...Q.@.@..............@+.....3.....YP.....\n..g\"....GET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C03-5d8510\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.22.0.1\nX-Real-IP: 172.22.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
     },
     {
       "id": "C04",
@@ -430,10 +430,10 @@
       "esperado": "el servicio no recibe el X-Real-IP falsificado",
       "verif": "captura",
       "ok": true,
-      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.24.0.1 | X-Real-IP: 172.24.0.1",
+      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.22.0.1 | X-Real-IP: 172.22.0.1",
       "status": 401,
       "upstream": "llega saneada (captura)",
-      "captura": "22:47:03.088118 eth0  Out IP 172.26.0.12.39536 > 172.26.0.7.8000: Flags [P.], seq 1420640599:1420640825, ack 172643108, win 501, options [nop,nop,TS val 1652214910 ecr 2539796026], length 226\nE...F.@.@............p.@T.AW\nJS$....YP.....\nbz.~.b6:GET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C04-1641e2\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.24.0.1\nX-Real-IP: 172.24.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
+      "captura": "00:06:48.281605 eth0  Out IP 172.26.0.12.44698 > 172.26.0.8.8000: Flags [P.], seq 0:226, ack 1, win 502, options [nop,nop,TS val 776690613 ecr 2143917541], length 226\nE...B.@.@..............@C......_....YQ.....\n.K[.....GET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C04-5d8510\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.22.0.1\nX-Real-IP: 172.22.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
     },
     {
       "id": "C05",
@@ -443,10 +443,10 @@
       "esperado": "el servicio no recibe X-Service-Token",
       "verif": "captura",
       "ok": true,
-      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.24.0.1 | X-Real-IP: 172.24.0.1",
+      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.22.0.1 | X-Real-IP: 172.22.0.1",
       "status": 401,
       "upstream": "llega saneada (captura)",
-      "captura": "22:47:03.096730 eth0  Out IP 172.26.0.12.58752 > 172.26.0.8.8000: Flags [P.], seq 2671135393:2671135619, ack 1606602424, win 501, options [nop,nop,TS val 470848230 ecr 3378086745], length 226\nE.....@.@..............@.6J._.......YQ.....\n.....Y.YGET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C05-1641e2\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.24.0.1\nX-Real-IP: 172.24.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
+      "captura": "00:06:48.290734 eth0  Out IP 172.26.0.12.33924 > 172.26.0.6.8000: Flags [P.], seq 3611581273:3611581499, ack 1730984718, win 501, options [nop,nop,TS val 3653506835 ecr 2785679812], length 226\nE...pX@.@.qC...........@.D[Yg,......YO.....\n.....\n..GET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C05-5d8510\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.22.0.1\nX-Real-IP: 172.22.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
     },
     {
       "id": "C06",
@@ -456,10 +456,10 @@
       "esperado": "el servicio no recibe X-User-Id",
       "verif": "captura",
       "ok": true,
-      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.24.0.1 | X-Real-IP: 172.24.0.1",
+      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.22.0.1 | X-Real-IP: 172.22.0.1",
       "status": 401,
       "upstream": "llega saneada (captura)",
-      "captura": "22:47:03.104803 eth0  Out IP 172.26.0.12.33780 > 172.26.0.5.8000: Flags [P.], seq 226:452, ack 232, win 501, options [nop,nop,TS val 3982952610 ecr 2956739344], length 226\nE.....@.@..............@..O:........YN.....\n.g...<C.GET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C06-1641e2\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.24.0.1\nX-Real-IP: 172.24.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
+      "captura": "00:06:48.304666 eth0  Out IP 172.26.0.12.57274 > 172.26.0.7.8000: Flags [P.], seq 226:452, ack 232, win 501, options [nop,nop,TS val 387540803 ecr 4028104350], length 226\nE...Q.@.@..............@+.....4r....YP.....\n..gC....GET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C06-5d8510\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.22.0.1\nX-Real-IP: 172.22.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
     },
     {
       "id": "C07",
@@ -469,10 +469,10 @@
       "esperado": "el servicio no recibe evil-s2.example ni 203.0.113.88",
       "verif": "captura",
       "ok": true,
-      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.24.0.1 | X-Real-IP: 172.24.0.1",
+      "detail": "401 · el servicio recibió: X-Forwarded-Host: localhost:8443 | X-Forwarded-For: 172.22.0.1 | X-Real-IP: 172.22.0.1",
       "status": 401,
       "upstream": "llega saneada (captura)",
-      "captura": "22:47:03.112410 eth0  Out IP 172.26.0.12.39536 > 172.26.0.7.8000: Flags [P.], seq 226:452, ack 232, win 501, options [nop,nop,TS val 1652214935 ecr 2539799918], length 226\nE...F.@.@............p.@T.B9\nJT.....YP.....\nbz...bEnGET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C07-1641e2\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.24.0.1\nX-Real-IP: 172.24.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
+      "captura": "00:06:48.322702 eth0  Out IP 172.26.0.12.44698 > 172.26.0.8.8000: Flags [P.], seq 226:452, ack 232, win 501, options [nop,nop,TS val 776690654 ecr 2143917543], length 226\nE...B.@.@..............@C......F....YQ.....\n.K[.....GET /boards HTTP/1.1\nHost: localhost:8443\nX-Request-ID: s2-C07-5d8510\nX-Forwarded-Host: localhost:8443\nX-Forwarded-Proto: https\nX-Forwarded-For: 172.22.0.1\nX-Real-IP: 172.22.0.1\nUser-Agent: s2-proxy/1.0\nAccept: */*\n\n"
     },
     {
       "id": "C08",
@@ -482,7 +482,7 @@
       "esperado": "X-Request-ID reemplazado por uno generado (formato estricto)",
       "verif": "respuesta",
       "ok": true,
-      "detail": "401 · X-Request-ID devuelto: \"c7d7b28720d56b9be90511b1f9c2ca22\"",
+      "detail": "401 · X-Request-ID devuelto: \"af28d69b2610b1ce0e2f15416a955b99\"",
       "status": 401,
       "upstream": "n/a"
     },
@@ -498,7 +498,7 @@
       "status": 400,
       "upstream": "n/a",
       "rids": [
-        "s2-C09-1641e2"
+        "s2-C09-5d8510"
       ]
     },
     {
@@ -513,7 +513,7 @@
       "status": 400,
       "upstream": "n/a",
       "rids": [
-        "s2-C10-1641e2"
+        "s2-C10-5d8510"
       ]
     },
     {
@@ -527,11 +527,11 @@
       "detail": "413 application/json {\"detail\":\"Cuerpo de la solicitud demasiado grande.\"}",
       "status": 413,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:57+00:00] \"POST /api/boards\" 413 rid=s2-D01-1641e2 up=- us=- rt=5.004"
+        "172.22.0.1 [2026-12-13T00:06:42+00:00] \"POST /api/boards\" 413 rid=s2-D01-5d8510 up=- us=- rt=5.002"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-D01-1641e2"
+        "s2-D01-5d8510"
       ]
     },
     {
@@ -545,11 +545,11 @@
       "detail": "431 application/json {\"detail\":\"Cabeceras de la solicitud demasiado grandes.\"}",
       "status": 431,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:57+00:00] \"GET /__gw/431\" 431 rid=s2-D02-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:42+00:00] \"GET /__gw/431\" 431 rid=s2-D02-5d8510 up=- us=- rt=0.001"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-D02-1641e2"
+        "s2-D02-5d8510"
       ]
     },
     {
@@ -574,11 +574,11 @@
       "detail": "414 application/json {\"detail\":\"URI demasiado larga.\"}",
       "status": 414,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:58+00:00] \"GET /__gw/414\" 414 rid=3c7a34f53713bbaee4655b9e0e493fa6 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:43+00:00] \"GET /__gw/414\" 414 rid=5399bd3bc8d75e3ac07d9a8db7d3736e up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea, por ventana de tiempo)",
       "rids": [
-        "s2-D03-1641e2"
+        "s2-D03-5d8510"
       ]
     },
     {
@@ -592,11 +592,11 @@
       "detail": "413 application/json {\"detail\":\"Cuerpo de la solicitud demasiado grande.\"}",
       "status": 413,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:59+00:00] \"POST /api/auth/login\" 413 rid=s2-D04-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:44+00:00] \"POST /api/auth/login\" 413 rid=s2-D04-5d8510 up=- us=- rt=0.001"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-D04-1641e2"
+        "s2-D04-5d8510"
       ]
     },
     {
@@ -622,11 +622,11 @@
       "detail": "cerrada a los 10.0 s (sin respuesta)",
       "status": null,
       "log": [
-        "172.24.0.1 [2026-12-06T22:47:14+00:00] \"POST /api/boards\" 408 rid=s2-E02-1641e2 up=- us=- rt=10.001"
+        "172.22.0.1 [2026-12-13T00:07:00+00:00] \"POST /api/boards\" 408 rid=s2-E02-5d8510 up=- us=- rt=10.004"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-E02-1641e2"
+        "s2-E02-5d8510"
       ]
     },
     {
@@ -640,17 +640,17 @@
       "detail": "60/120 rechazadas al instante ({\"429\":60}); 60 retenidas por el gateway esperando el cuerpo · error log: 60 «limiting connections» (zona conn), 0 «limiting requests»",
       "status": null,
       "log": [
-        "172.24.0.1 [2026-12-06T22:47:39+00:00] \"POST /api/boards\" 429 rid=s2-E03-1641e2-60 up=- us=- rt=5.001",
-        "172.24.0.1 [2026-12-06T22:47:39+00:00] \"POST /api/boards\" 429 rid=s2-E03-1641e2-61 up=- us=- rt=5.000",
-        "172.24.0.1 [2026-12-06T22:47:39+00:00] \"POST /api/boards\" 429 rid=s2-E03-1641e2-62 up=- us=- rt=5.000"
+        "172.22.0.1 [2026-12-13T00:07:24+00:00] \"POST /api/boards\" 429 rid=s2-E03-5d8510-60 up=- us=- rt=5.005",
+        "172.22.0.1 [2026-12-13T00:07:24+00:00] \"POST /api/boards\" 429 rid=s2-E03-5d8510-61 up=- us=- rt=5.000",
+        "172.22.0.1 [2026-12-13T00:07:24+00:00] \"POST /api/boards\" 429 rid=s2-E03-5d8510-62 up=- us=- rt=5.001"
       ],
       "upstream": "no (us=- en 60 líneas)",
       "rids": [
-        "s2-E03-1641e2-60",
-        "s2-E03-1641e2-61",
-        "s2-E03-1641e2-62",
-        "s2-E03-1641e2-63",
-        "s2-E03-1641e2-64",
+        "s2-E03-5d8510-60",
+        "s2-E03-5d8510-61",
+        "s2-E03-5d8510-62",
+        "s2-E03-5d8510-63",
+        "s2-E03-5d8510-64",
         "… (60)"
       ]
     },
@@ -662,21 +662,21 @@
       "esperado": "429 JSON con las cabeceras de seguridad, sin upstream",
       "verif": "log",
       "ok": true,
-      "detail": "175/300 limitadas: {\"200\":125,\"429\":175}",
-      "status": 175,
+      "detail": "172/300 limitadas: {\"200\":128,\"429\":172}",
+      "status": 172,
       "log": [
-        "172.24.0.1 [2026-12-06T22:47:48+00:00] \"GET /login\" 429 rid=s2-E04-1641e2-115 up=- us=- rt=0.000",
-        "172.24.0.1 [2026-12-06T22:47:48+00:00] \"GET /login\" 429 rid=s2-E04-1641e2-116 up=- us=- rt=0.000",
-        "172.24.0.1 [2026-12-06T22:47:48+00:00] \"GET /login\" 429 rid=s2-E04-1641e2-117 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:07:34+00:00] \"GET /login\" 429 rid=s2-E04-5d8510-117 up=- us=- rt=0.000",
+        "172.22.0.1 [2026-12-13T00:07:34+00:00] \"GET /login\" 429 rid=s2-E04-5d8510-118 up=- us=- rt=0.000",
+        "172.22.0.1 [2026-12-13T00:07:34+00:00] \"GET /login\" 429 rid=s2-E04-5d8510-119 up=- us=- rt=0.000"
       ],
-      "upstream": "no (us=- en 175 líneas)",
+      "upstream": "no (us=- en 172 líneas)",
       "rids": [
-        "s2-E04-1641e2-115",
-        "s2-E04-1641e2-116",
-        "s2-E04-1641e2-117",
-        "s2-E04-1641e2-118",
-        "s2-E04-1641e2-119",
-        "… (175)"
+        "s2-E04-5d8510-117",
+        "s2-E04-5d8510-118",
+        "s2-E04-5d8510-119",
+        "s2-E04-5d8510-120",
+        "s2-E04-5d8510-121",
+        "… (172)"
       ]
     },
     {
@@ -687,7 +687,7 @@
       "esperado": "el gateway corta el envío (send_timeout): cuerpo truncado y conexión cerrada por el gateway",
       "verif": "tiempo",
       "ok": true,
-      "detail": "/_next/static/chunks/2nii411saqstq.js (207234 B): tras 25 s sin leer se recibieron 31842 B y la conexión terminó «cerrada» (HTTP/1.1 200 OK) en 26.2 s",
+      "detail": "/_next/static/chunks/2nii411saqstq.js (207234 B): tras 25 s sin leer se recibieron 31842 B y la conexión terminó «cerrada» (HTTP/1.1 200 OK) en 26.3 s",
       "status": null,
       "upstream": "n/a"
     },
@@ -702,17 +702,17 @@
       "detail": "10/40 WebSocket rechazados ({\"101\":30,\"429\":10}) · error log: 10 «limiting connections» (zona conn_ws), 0 «limiting requests»",
       "status": null,
       "log": [
-        "172.24.0.1 [2026-12-06T22:47:44+00:00] \"GET /ws/pixels\" 429 rid=s2-E06-1641e2-30 up=- us=- rt=0.000",
-        "172.24.0.1 [2026-12-06T22:47:44+00:00] \"GET /ws/pixels\" 429 rid=s2-E06-1641e2-31 up=- us=- rt=0.000",
-        "172.24.0.1 [2026-12-06T22:47:45+00:00] \"GET /ws/pixels\" 429 rid=s2-E06-1641e2-32 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:07:30+00:00] \"GET /ws/pixels\" 429 rid=s2-E06-5d8510-30 up=- us=- rt=0.000",
+        "172.22.0.1 [2026-12-13T00:07:30+00:00] \"GET /ws/pixels\" 429 rid=s2-E06-5d8510-31 up=- us=- rt=0.000",
+        "172.22.0.1 [2026-12-13T00:07:30+00:00] \"GET /ws/pixels\" 429 rid=s2-E06-5d8510-32 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 10 líneas)",
       "rids": [
-        "s2-E06-1641e2-30",
-        "s2-E06-1641e2-31",
-        "s2-E06-1641e2-32",
-        "s2-E06-1641e2-33",
-        "s2-E06-1641e2-34",
+        "s2-E06-5d8510-30",
+        "s2-E06-5d8510-31",
+        "s2-E06-5d8510-32",
+        "s2-E06-5d8510-33",
+        "s2-E06-5d8510-34",
         "… (10)"
       ]
     },
@@ -727,11 +727,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.24.0.1 [2026-12-06T22:46:59+00:00] \"GET /s2-no-existe\" 404 rid=s2-F01-1641e2 up=- us=- rt=0.000"
+        "172.22.0.1 [2026-12-13T00:06:44+00:00] \"GET /s2-no-existe\" 404 rid=s2-F01-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-F01-1641e2"
+        "s2-F01-5d8510"
       ]
     },
     {
@@ -745,11 +745,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.26.0.13 [2026-12-06T22:46:59+00:00] \"GET /api/s2-no-existe\" 404 rid=s2-F02-1641e2 up=- us=- rt=0.000"
+        "172.26.0.13 [2026-12-13T00:06:44+00:00] \"GET /api/s2-no-existe\" 404 rid=s2-F02-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-F02-1641e2"
+        "s2-F02-5d8510"
       ]
     },
     {
@@ -763,11 +763,11 @@
       "detail": "404 application/json {\"detail\":\"No encontrado\"}",
       "status": 404,
       "log": [
-        "172.26.0.13 [2026-12-06T22:46:59+00:00] \"GET /api/canvas/boards/b1/otra-cosa\" 404 rid=s2-F03-1641e2 up=- us=- rt=0.000"
+        "172.26.0.13 [2026-12-13T00:06:44+00:00] \"GET /api/canvas/boards/b1/otra-cosa\" 404 rid=s2-F03-5d8510 up=- us=- rt=0.000"
       ],
       "upstream": "no (us=- en 1 línea)",
       "rids": [
-        "s2-F03-1641e2"
+        "s2-F03-5d8510"
       ]
     },
     {

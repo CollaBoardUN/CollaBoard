@@ -22,3 +22,8 @@ Punto de partida: arquitectura del Prototipo 3 (**17 contenedores, 8 redes segme
 | **R4** | Confiabilidad 4 | Circuit Breaker + Timeout + Fallback Cache | David Calderón | `p4/r4-circuit-breaker` | `fragmentos/R4-circuit-breaker.md` |
 | **R1** | Confiabilidad 1 | Replication Pattern (Hot/Warm Spare PostgreSQL) | Cristian García | `p4/r1-replication-spare` | `fragmentos/R1-replication.md` |
 | **R3** | Confiabilidad 3 | Cluster Pattern (MongoDB Replica Set `rs0`) | Marlon Pabón | `p4/r3-cluster` | `fragmentos/R3-cluster.md` |
+| **S1–S5** | Seguridad (re-verificación P3 → P4, sección 4.1) | Los 5 escenarios del P3 sobre la arquitectura final | Juan Sebastián Leguizamón | `main` | [`fragmentos/S1-S5-regresion-seguridad.md`](fragmentos/S1-S5-regresion-seguridad.md) |
+
+**Sección 4.1 Security del informe:** usar [`fragmentos/S1-S5-regresion-seguridad.md`](fragmentos/S1-S5-regresion-seguridad.md)
+(resultados finales sobre `main`, con y sin R1 + R3). Los escenarios, tácticas y patrones de
+seguridad no cambian respecto al P3: se toman de `docs/p3/informe/p3_1e_actualizado.md` §4.1.

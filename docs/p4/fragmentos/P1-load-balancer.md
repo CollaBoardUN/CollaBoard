@@ -13,15 +13,16 @@ Responsable: Juan Sebastián Leguizamón Silva · Rama: `p4/p1-load-balancer` (s
 | **Respuesta** | El `gateway` reparte las peticiones entre las réplicas sanas (`least_conn`) sin afinidad de sesión (JWT sin estado), aparta una réplica que falla y reintenta en otra; el outbox no duplica eventos con varias réplicas |
 | **Medida** | Throughput máximo ≥ 1,8× con 2 réplicas y ≥ 2,4× con 3; p95 en el nivel clave (200 VUs) −45 % o más; desviación del reparto < 10 %; 0 eventos duplicados en el outbox; 0 % de errores |
 
-**Resultado:** throughput máximo **1,98×** y **2,90×**; p95 a 200 VUs **−58,5 %**;
-desviación máxima **1,24 %**; **0 duplicados** (180 eventos con 3 réplicas); **0 %**
-de errores en las 21 corridas.
+**Resultado** (medido sobre `main` `f1fc08f`, arquitectura integrada del P4, 12-dic-2026):
+throughput máximo **1,94×** y **2,88×**; p95 a 200 VUs **−56,5 %**; desviación máxima del
+reparto **1,31 %**; **0 duplicados** (180 eventos con 3 réplicas); **0 %** de errores en
+las 21 corridas. Las 5 medidas se cumplen (`criterios.json`: `Resultado P1: OK`).
 
 ### 2. Limitación en la línea base (Prototipo 3)
 
-- **Una sola instancia limitada por CPU.** Con N = 1 la réplica trabaja al 96–98 % de
-  CPU y `board-db` al 17–26 %. El throughput se queda en ≈ 140 req/s desde 10 VUs; más
-  usuarios solo alargan la cola: p95 de 113 ms (10 VUs) a 3 559 ms (400 VUs).
+- **Una sola instancia limitada por CPU.** Con N = 1 la réplica trabaja al 97–99 % de
+  CPU y `board-db` al 18–28 %. El throughput se queda en ≈ 145 req/s desde 10 VUs; más
+  usuarios solo alargan la cola: p95 de 104 ms (10 VUs) a 3 594 ms (400 VUs).
 - **El outbox duplicaba con varias réplicas.** El despachador leía los pendientes sin
   bloquearlos: con 3 despachadores concurrentes sobre PostgreSQL, 60 eventos se
   entregaban **180 veces** (`tests/test_outbox_replicas.py` sin `SKIP LOCKED`).
@@ -89,17 +90,37 @@ añade las cuotas de CPU y sube los límites por IP de S2 (todo k6 sale de una I
 
 | N | VUs | X (req/s) | p95 (ms) | Error % | CPU réplica | CPU `board-db` | Desv. reparto |
 |---|---|---|---|---|---|---|---|
-| 1 | 10 | 136,5 | 113,0 | 0 | 97,6 % | 16,7 % | — |
-| 1 | 200 (×3) | 140,4 ± 3,8 | 1 909,0 | 0 | 96,9 % | 20,5 % | — |
-| 1 | 400 | 145,3 | 3 559,3 | 0 | 98,0 % | 19,8 % | — |
-| 2 | 10 | 287,2 | 63,2 | 0 | 97,9 % | 33,5 % | 1,04 % |
-| 2 | 200 (×3) | 265,2 ± 3,6 | 1 053,9 | 0 | 97,1 % | 49,6 % | 0,86 % |
-| 2 | 400 | 268,1 | 2 029,1 | 0 | 96,0 % | 37,9 % | 0,42 % |
-| 3 | 10 | 421,2 | 59,1 | 0 | 86,0 % | 50,3 % | 0,56 % |
-| 3 | 200 (×3) | 368,9 ± 0,2 | 792,5 | 0 | 98,6 % | 64,6 % | 1,16 % |
-| 3 | 400 | 369,1 | 1 497,2 | 0 | 98,7 % | 64,4 % | 0,70 % |
+| 1 | 10 | 146,3 | 103,9 | 0 | 98,6 % | 17,6 % | — |
+| 1 | 200 (×3) | 143,4 ± 0,5 | 1 873,5 | 0 | 97,0 % | 22,0 % | — |
+| 1 | 400 | 147,7 | 3 594,1 | 0 | 97,6 % | 20,8 % | — |
+| 2 | 10 | 285,9 | 63,6 | 0 | 98,1 % | 34,2 % | 0,40 % |
+| 2 | 200 (×3) | 265,0 ± 1,8 | 1 063,7 | 0 | 98,2 % | 51,2 % | 0,30 % |
+| 2 | 400 | 255,0 | 2 123,1 | 0 | 97,6 % | 43,0 % | 0,16 % |
+| 3 | 10 | 424,8 | 57,5 | 0 | 92,2 % | 55,8 % | 0,53 % |
+| 3 | 200 (×3) | 365,4 ± 3,3 | 815,1 | 0 | 99,4 % | 65,1 % | 1,07 % |
+| 3 | 400 | 369,2 | 1 494,5 | 0 | 99,2 % | 65,3 % | 1,16 % |
 
 (Tabla completa con 50 y 100 VUs en `resumen.md`.)
+
+**Repetición sobre la arquitectura final.** La campaña se corrió por primera vez el
+6-dic en la rama de P1 (antes de integrar R1–R4 e I1) y se repitió el 12-dic sobre `main`
+con el mismo banco y los mismos parámetros. Los resultados coinciden dentro de la
+variación entre repeticiones, así que la integración no degradó el escalado:
+
+| Medida | 6-dic (rama P1) | 12-dic (`main`, final) |
+|---|---|---|
+| X máx. N = 1 / 2 / 3 (req/s) | 145,3 / 287,2 / 421,2 | 147,7 / 285,9 / 424,8 |
+| Escalado ×2 / ×3 | 1,98× / 2,90× | 1,94× / 2,88× |
+| Caída del p95 a 200 VUs | −58,5 % | −56,5 % |
+| Desviación máx. del reparto | 1,24 % | 1,31 % |
+| D(collaboration-api) / D(board-db) | 6,74 / 1,36 ms | 6,61 / 1,41 ms |
+| Errores / duplicados en el outbox | 0 % / 0 | 0 % / 0 |
+
+Resultados del 6-dic en
+[`resultados/1-rama-p1-06dic/`](../../../rendimiento/load-balancer/resultados/1-rama-p1-06dic/resumen.md).
+Una corrida del 12-dic (N = 2, 400 VUs) se descartó y repitió porque el PC se suspendió
+durante ella (k6 midió 542 s en vez de 62 s); detalle en
+[`resultados/descartadas/`](../../../rendimiento/load-balancer/resultados/descartadas/LEEME.md).
 
 ![Throughput vs. VUs](../../../rendimiento/load-balancer/resultados/graficas/throughput-vs-vus.png)
 ![Latencia p95 vs. VUs](../../../rendimiento/load-balancer/resultados/graficas/p95-vs-vus.png)
@@ -107,33 +128,33 @@ añade las cuotas de CPU y sube los límites por IP de S2 (todo k6 sale de una I
 ![Reparto entre réplicas](../../../rendimiento/load-balancer/resultados/graficas/reparto-replicas.png)
 
 **Ley de Utilización (U = X · D).** En el nivel de mayor throughput de N = 1
-(400 VUs, 145,3 req/s): D(collaboration-api) = 0,980 / 145,3 = **6,74 ms**,
-D(board-db) = 0,198 / 145,3 = **1,36 ms**, D(gateway + reverse-proxy) = **0,76 ms**.
+(400 VUs, 147,7 req/s): D(collaboration-api) = 0,976 / 147,7 = **6,61 ms**,
+D(board-db) = 0,208 / 147,7 = **1,41 ms**, D(gateway + reverse-proxy) = **0,73 ms**.
 El throughput máximo previsto es X_max(N) = min(N / D_collab, 1 / D_db):
 
 | N | Previsto (req/s) | Medido máx. (req/s) | Medido sostenido 100–400 VUs |
 |---|---|---|---|
-| 1 | 148,3 | 145,3 | ≈ 140 |
-| 2 | 296,5 | 287,2 | ≈ 265 |
-| 3 | 444,8 | 421,2 | ≈ 369 |
+| 1 | 151,3 | 147,7 | ≈ 145 |
+| 2 | 302,7 | 285,9 | ≈ 262 |
+| 3 | 454,0 | 424,8 | ≈ 367 |
 
 El cuello de botella es la CPU de las réplicas (≈ 97–100 % en todos los niveles
 saturados). Con 3 réplicas `board-db` ya llega a ≈ 65 % de CPU: desde ≈ 5 réplicas
-(5 / 6,74 ms ≈ 742 req/s > 1 / 1,36 ms ≈ 735 req/s) el límite sería la base de datos.
-La caída de 421 a ≈ 369 req/s en N = 3 al subir los VUs coincide con el aumento de CPU
-de `board-db` (50 → 65 %) y con la competencia por CPU del equipo de pruebas (6 CPU
+(5 / 6,61 ms ≈ 756 req/s > 1 / 1,41 ms ≈ 709 req/s) el límite sería la base de datos.
+La caída de 425 a ≈ 367 req/s en N = 3 al subir los VUs coincide con el aumento de CPU
+de `board-db` (56 → 65 %) y con la competencia por CPU del equipo de pruebas (6 CPU
 reservadas más k6 y Docker Desktop en 16 CPU lógicas).
 
 **Ley de Little (N = X · R, tiempo de pensar 0).** X · R promedio reproduce los VUs
-configurados en las 15 combinaciones con error ≤ 4 % (p. ej. N = 3, 200 VUs:
-368,9 req/s × 0,545 s = 201,0), lo que confirma que las peticiones esperan en cola
+configurados en las 15 combinaciones con error ≤ 5 % (máx. 4,9 % en N = 1, 400 VUs;
+p. ej. N = 3, 200 VUs: 365,4 req/s × 0,550 s = 201,0), lo que confirma que las peticiones esperan en cola
 dentro del sistema y no se pierden.
 
 **Outbox con 3 réplicas** ([`outbox-duplicados.json`](../evidencia/P1/outbox-duplicados.json)):
 30 tableros, 4 invitados que aceptan en paralelo y borrado de los 30 tableros → 180
 eventos (120 `invite.accepted` + 60 limpiezas), **180 entregas, 0 duplicados, 0 sin
-entregar**, las 3 réplicas despachando (70 / 35 / 75) y 30/30 tableros en `deleted`
-en 2,6 s.
+entregar**, las 3 réplicas despachando (61 / 45 / 74) y 30/30 tableros en `deleted`
+en 2,7 s (12-dic, sobre `main`).
 
 **Pruebas automáticas** (`colaboracion-module/tests/`): `test_outbox_replicas.py`
 (3 despachadores concurrentes en PostgreSQL entregan cada evento una vez) y
@@ -143,21 +164,12 @@ la dependencia de permisos). 96 pruebas OK en PostgreSQL. Contrato del `gateway`
 
 ### 7. Regresión de seguridad S1–S5 sobre la arquitectura del P4
 
-`python scripts/verify_p4_security.py --levantar` levanta el stack con la
-configuración normal (sin el override del banco), `collaboration-api` ×3 y el Circuit
-Breaker de R4, y corre los 5 scripts del P3
-([`resumen.md`](../evidencia/seguridad/resumen.md)):
-
-| Escenario | Comprobación | OK | FAIL |
-|---|---|---|---|
-| S1 | Secure Channel (TLS 1.3, HSTS, captura sin secretos) | 12 | 0 |
-| S2 | Reverse Proxy (41/41 ataques, 5/5 controles, 28/28 rechazos sin upstream) | 46 | 0 |
-| S3 | Segmentación de red (zonas y egreso) | 43 | 0 |
-| S4 | Sesión JWT y refresh rotatorio | 10 | 0 |
-| S5 | RBAC + Authorizer (11 comprobaciones, matriz de 144 celdas) | 11 | 0 |
-
-**122 comprobaciones OK, 0 FAIL**, código `p4/p1-load-balancer@47fd6c6`. Las réplicas
-quedan en las mismas redes (`app`, `net-board`) que la instancia única: S3 no cambia.
+Resultado final sobre `main` (`f1fc08f`, 12-dic-2026) con `collaboration-api` ×3:
+**122/122 OK** con el Compose por defecto y **125/125 OK** con la arquitectura completa
+(R1 + R3). Detalle, método y evidencia en
+[`S1-S5-regresion-seguridad.md`](S1-S5-regresion-seguridad.md) (sección 4.1 del informe).
+Las réplicas quedan en las mismas redes (`app`, `net-board`) que la instancia única: S3 no
+cambia.
 
 ### 8. Cambios en las vistas
 
@@ -172,8 +184,8 @@ Ver [`docs/p4/diagramas/CAMBIOS-P1.md`](../diagramas/CAMBIOS-P1.md).
   el DNS de Docker (resolver con `valid=10s`); cada IP es un miembro del pool.
 - **¿Por qué no se duplican los eventos del outbox?** `FOR UPDATE SKIP LOCKED`: la
   réplica que lee una fila la bloquea hasta su commit y las demás la saltan.
-- **¿Qué limita el escalado?** Hoy la CPU de cada réplica (6,74 ms por petición);
-  desde ≈ 5 réplicas, `board-db` (1,36 ms por petición).
+- **¿Qué limita el escalado?** Hoy la CPU de cada réplica (6,61 ms por petición);
+  desde ≈ 5 réplicas, `board-db` (1,41 ms por petición).
 - **¿Qué cambió respecto al arreglo del pool del P3?** Agrandar el pool solo movía el
   umbral del bloqueo; ahora cada turno del threadpool devuelve su conexión y el
   threadpool es menor que el pool, así que ningún hilo espera conexión.

@@ -16,12 +16,12 @@ instancia** de un único proceso Uvicorn y el estudio de rendimiento del P3 ya m
 que su CPU era el cuello de botella (≈ 96–101 % de CPU con `board-db` por debajo del
 20 %).
 
-Con 1 CPU por contenedor, la medición de este escenario da una demanda de servicio de
-**6,74 ms de CPU por petición** en `collaboration-api` frente a **1,36 ms** en
-`board-db`. Por la Ley de Utilización, una instancia no puede pasar de
-1 / 6,74 ms ≈ **148 req/s**, aunque la base de datos admitiría ≈ 735 req/s. Más
-usuarios solo alargan la cola: con 1 réplica, el p95 sube de 113 ms (10 VUs) a
-3 559 ms (400 VUs) con el throughput clavado en ≈ 140 req/s.
+Con 1 CPU por contenedor, la medición de este escenario (final, sobre `main` el
+12-dic-2026) da una demanda de servicio de **6,61 ms de CPU por petición** en
+`collaboration-api` frente a **1,41 ms** en `board-db`. Por la Ley de Utilización, una
+instancia no puede pasar de 1 / 6,61 ms ≈ **151 req/s**, aunque la base de datos
+admitiría ≈ 709 req/s. Más usuarios solo alargan la cola: con 1 réplica, el p95 sube de
+104 ms (10 VUs) a 3 594 ms (400 VUs) con el throughput clavado en ≈ 145 req/s.
 
 Para escalar con réplicas había tres impedimentos en el código:
 
@@ -116,18 +116,21 @@ upstream collaboration_pool {
 
 ### Positivas
 
-- **Escalado casi lineal** hasta 3 réplicas: throughput máximo 145 → 287 → 421 req/s
-  (**1,98×** y **2,90×**); sostenido con 100–400 VUs, 140 → 265 → 369 req/s (1,89× y
-  2,63×). El máximo predicho por la Ley de Utilización, min(N / 6,74 ms, 1 / 1,36 ms) =
-  148 / 297 / 445 req/s, queda entre 2 y 5 % por encima de lo medido.
-- **Latencia:** el p95 con 200 VUs baja de 1 909 a 1 054 y 793 ms (**−58,5 %** con 3
+- **Escalado casi lineal** hasta 3 réplicas (medición final sobre `main`, 12-dic-2026):
+  throughput máximo 148 → 286 → 425 req/s (**1,94×** y **2,88×**); sostenido con
+  100–400 VUs, 145 → 262 → 367 req/s (1,81× y 2,54×). El máximo predicho por la Ley de
+  Utilización, min(N / 6,61 ms, 1 / 1,41 ms) = 151 / 303 / 454 req/s, queda entre 2 y
+  7 % por encima de lo medido. La primera campaña (6-dic, rama de P1) dio 1,98× y 2,90×:
+  la integración de R1–R4 e I1 no cambió el escalado.
+- **Latencia:** el p95 con 200 VUs baja de 1 874 a 1 064 y 815 ms (**−56,5 %** con 3
   réplicas).
-- **Reparto equitativo:** desviación máxima de **1,24 %** respecto a 1/N en todas las
+- **Reparto equitativo:** desviación máxima de **1,31 %** respecto a 1/N en todas las
   corridas con N ≥ 2.
 - **Estabilidad por encima de la saturación:** 0 % de errores en las 21 corridas; antes
   del arreglo de 2.3 el sistema colapsaba a ≈ 4 req/s.
 - **0 eventos duplicados** con 3 réplicas: 180 eventos del outbox, 180 entregas.
-- **Sin regresión de seguridad:** S1–S5 con 3 réplicas, 122 comprobaciones OK y 0 FAIL.
+- **Sin regresión de seguridad:** S1–S5 con 3 réplicas sobre `main`: 122/122 OK con el
+  Compose por defecto y 125/125 con R1 + R3 (`docs/p4/fragmentos/S1-S5-regresion-seguridad.md`).
 - Base para R2 (Service Discovery), que reutiliza el pool resuelto por DNS, y para R4,
   cuyos PEP consultan al PDP replicado.
 
