@@ -53,6 +53,19 @@ throughput se estanca en ≈ 370 req/s y, desde ahí, más usuarios solo alargan
 
 ### 5. Pruebas de rendimiento y análisis
 
+**Resumen en cifras.**
+
+| Medida | Resultado |
+|---|---|
+| Máximo de usuarios concurrentes probado | **16 000 VUs** |
+| Último nivel sin ningún error | **14 000 VUs** (0 errores en 82 886 respuestas del nivel) |
+| Primer nivel con errores | **16 000 VUs**: 54 % de errores (46 241 × 502 y 3 × 500 en la ventana medida) |
+| Rodilla: 1 réplica → 3 réplicas → 3 réplicas + standby | 300 VUs · 160 req/s → 500 VUs · 366 req/s → **400 VUs · 384 req/s** |
+| Throughput máximo: 1 réplica → 3 réplicas → 3 réplicas + standby | 168 → 379 → **391 req/s** (×2,33) |
+| Latencia promedio a 400 VUs: 1 réplica → 3 réplicas → 3 réplicas + standby | 1 487 ms → 210 ms → **40 ms** (−97 %) |
+| Errores de 1 a 2 000 VUs en las tres configuraciones | **0** |
+| Peticiones atendidas en total (campañas A0, N1, A1, A2 y B) | ≈ 1,58 millones |
+
 **Metodología.** Igual que el laboratorio 6: carga cerrada (*petición → `sleep(1)`*),
 niveles de VUs, ventana medida de 60 s por nivel tras rampa y estabilización (240 s en la
 fase B), monitoreo de CPU de todos los contenedores y conexiones de PostgreSQL. Rodilla:
@@ -69,7 +82,55 @@ CPU del cuello de botella. Todas las campañas usan los mismos datos (275 tabler
 | `A2-r1-con-lecturas` | 3 | primario + standby | Load Balancer + réplicas de lectura |
 | `B-r1-con-lecturas` | 3 | primario + standby | Continuación de A2 hasta que aparecen errores (3 000 → 16 000 VUs) |
 
-**Resultados (fase A, 1 → 2 000 VUs, 0 % de errores en todas).**
+**Comparación por nivel de carga (fase A, 1 → 2 000 VUs).** Throughput de respuestas
+correctas, latencia promedio y p95 en la ventana medida de 60 s. Ninguna configuración tuvo
+errores en estos niveles.
+
+| VUs | 1 réplica: X · prom. · p95 | 3 réplicas: X · prom. · p95 | 3 réplicas + standby: X · prom. · p95 |
+|---:|---|---|---|
+| 1 | 1 req/s · 7 ms · 9 ms | 1 req/s · 7 ms · 8 ms | 1 req/s · 8 ms · 9 ms |
+| 50 | 49 req/s · 10 ms · 19 ms | 50 req/s · 7 ms · 9 ms | 50 req/s · 7 ms · 8 ms |
+| 100 | 96 req/s · 36 ms · 143 ms | 99 req/s · 7 ms · 10 ms | 99 req/s · 6 ms · 9 ms |
+| 200 | 156 req/s · 280 ms · 766 ms | 199 req/s · 7 ms · 11 ms | 199 req/s · 7 ms · 11 ms |
+| 300 | **160 req/s · 875 ms · 1 236 ms** ← rodilla | 297 req/s · 9 ms · 19 ms | 296 req/s · 12 ms · 30 ms |
+| 400 | 160 req/s · 1 487 ms · 1 962 ms | 331 req/s · 210 ms · 530 ms | **384 req/s · 40 ms · 197 ms** ← rodilla |
+| 500 | 168 req/s · 1 927 ms · 2 345 ms | **366 req/s · 365 ms · 681 ms** ← rodilla | 391 req/s · 282 ms · 650 ms |
+| 600 | 157 req/s · 2 777 ms · 3 613 ms | 379 req/s · 586 ms · 897 ms | 380 req/s · 574 ms · 909 ms |
+| 800 | 162 req/s · 3 928 ms · 4 486 ms | 364 req/s · 1 202 ms · 1 589 ms | 347 req/s · 1 295 ms · 1 836 ms |
+| 1 000 | 156 req/s · 5 453 ms · 6 066 ms | 360 req/s · 1 777 ms · 2 291 ms | 355 req/s · 1 828 ms · 2 481 ms |
+| 1 500 | 150 req/s · 9 189 ms · 9 987 ms | 356 req/s · 3 196 ms · 3 837 ms | 371 req/s · 3 076 ms · 3 636 ms |
+| 2 000 | 145 req/s · 13,4 s · 14,5 s | 369 req/s · 4 522 ms · 5 050 ms | 342 req/s · 4 791 ms · 5 746 ms |
+
+Con 1 réplica la latencia ya se dispara a 100 VUs (p95 de 143 ms frente a 9–10 ms con 3
+réplicas) y el throughput no pasa de 168 req/s. Con 3 réplicas el sistema sigue lineal
+(X ≈ N/1 s, latencia ≈ 7–12 ms) hasta 300 VUs. Entre 400 y 500 VUs, las lecturas en el
+standby dan más throughput con mucha menos latencia; por encima de 600 VUs las dos
+configuraciones de 3 réplicas están saturadas y la latencia sigue R = N/X − 1 s.
+
+**CPU media por nivel** (API = media por réplica; 100 % = 1 CPU):
+
+| VUs | 1 réplica: API · primario | 3 réplicas: API · primario · standby | 3 réplicas + standby: API · primario · standby |
+|---:|---|---|---|
+| 1 | 6 % · 8 % | 6 % · 8 % · 5 % | 6 % · 8 % · 4 % |
+| 50 | 27 % · 14 % | 14 % · 15 % · 0 % | 13 % · 11 % · 4 % |
+| 100 | 51 % · 21 % | 21 % · 22 % · 5 % | 20 % · 14 % · 12 % |
+| 200 | 89 % · 39 % | 33 % · 35 % · 0 % | 34 % · 21 % · 15 % |
+| 300 | 100 % · 47 % | 46 % · 49 % · 1 % | 53 % · 31 % · 24 % |
+| 400 | 100 % · 45 % | 86 % · 95 % · 6 % | 74 % · 40 % · 33 % |
+| 500 | 100 % · 44 % | 86 % · 104 % · 6 % | 96 % · 70 % · 70 % |
+| 600 | 100 % · 45 % | 85 % · 100 % · 2 % | 102 % · 92 % · 85 % |
+| 800 | 101 % · 38 % | 86 % · 103 % · 0 % | 102 % · 78 % · 79 % |
+| 1 000 | 100 % · 45 % | 84 % · 102 % · 1 % | 102 % · 85 % · 76 % |
+| 1 500 | 100 % · 40 % | 82 % · 101 % · 2 % | 102 % · 90 % · 84 % |
+| 2 000 | 100 % · 38 % | 87 % · 96 % · 0 % | 102 % · 72 % · 69 % |
+
+La tabla muestra el desplazamiento del cuello de botella: con 1 réplica la API llega al
+100 % a 300 VUs con la BD por debajo del 50 %; con 3 réplicas el primario llega al 100 %
+a 500 VUs mientras el standby no pasa del 6 %; con las lecturas repartidas el primario y
+el standby se reparten el trabajo (70 % / 70 % a 500 VUs) y la API vuelve a ser la que
+llega al 100 %.
+
+**Resumen por configuración.**
 
 | Escenario | Rodilla | X máx. | Latencia prom. / p95 a 400 VUs | Cuello de botella (CPU en saturación) |
 |---|---|---|---|---|
@@ -97,24 +158,53 @@ techo es añadir réplicas de API, que ahora sí rinden porque la BD tiene holgu
 ![Curva de rodilla: 3 réplicas + lecturas en el standby, 1 → 16 000 VUs](../../../rendimiento/rodilla/resultados/AB-r1-con-lecturas/graficas/curva-rodilla.png)
 ![A/B lecturas solo en el primario vs. primario + standby](../../../rendimiento/rodilla/resultados/graficas/comparacion-lecturas.png)
 
-**Fase B: hasta que aparecen errores.**
+**Fase B: subir los VUs hasta que aparecen errores.** Misma configuración que A2 (3
+réplicas + lecturas en el standby). Cada nivel: rampa de 60 s, estabilización de 60 s y
+**ventana medida de 240 s** (por eso hay más respuestas por nivel que en la fase A). Se
+incluyen los últimos niveles de A2 para ver la continuidad. El nivel de 14 000 VUs se
+añadió después de ver el quiebre a 16 000, para acotar dónde empiezan los errores.
 
-| VUs | X (req/s) | Latencia prom. | Errores |
-|---|---|---|---|
-| 3 000 | 383 | 6,9 s | 0 % |
-| 5 000 | 363 | 12,7 s | 0 % |
-| 8 000 | 323 | 23,3 s | 0 % |
-| 12 000 | 286 | 41,4 s | 0 % |
-| 14 000 | 298 | 45,9 s | 0 % |
-| **16 000** | **219** | 33,9 s (p95 63 s) | **54 %** |
+| VUs | X correctas (req/s) | Prom. | p95 | p99 | Máx. | Respuestas en la ventana | Errores | CPU API · primario · standby · reverse-proxy |
+|---:|---:|---:|---:|---:|---:|---|---:|---|
+| 1 000 | 355 | 1 828 ms | 2 481 ms | 2 740 ms | 3 164 ms | 200: 21 272 | 0 % | 102 % · 85 % · 76 % · 23 % |
+| 1 500 | 371 | 3 076 ms | 3 636 ms | 4 027 ms | 4 603 ms | 200: 22 288 | 0 % | 102 % · 90 % · 84 % · 21 % |
+| 2 000 | 342 | 4 791 ms | 5 746 ms | 6 300 ms | 6 459 ms | 200: 20 518 | 0 % | 102 % · 72 % · 69 % · 22 % |
+| 3 000 | 383 | 6 888 ms | 7 577 ms | 8 254 ms | 9 060 ms | 200: 68 960 | 0 % | 102 % · 75 % · 70 % · 22 % |
+| 5 000 | 363 | 12,7 s | 14,0 s | 15,3 s | 16,7 s | 200: 65 398 | 0 % | 102 % · 63 % · 58 % · 21 % |
+| 8 000 | 323 | 23,3 s | 26,6 s | 27,6 s | 30,3 s | 200: 58 183 | 0 % | 102 % · 58 % · 53 % · 21 % |
+| 12 000 | 286 | 41,4 s | 43,1 s | 45,4 s | 49,3 s | 200: 51 462 | 0 % | 100 % · 60 % · 59 % · 44 % |
+| 14 000 | 298 | 45,9 s | 48,7 s | 49,9 s | 58,0 s | 200: 53 667 | 0 % | 102 % · 65 % · 62 % · 32 % |
+| 16 000 | 219 | 33,9 s | 63,0 s | 65,3 s | 75,2 s | 200: 39 470 · 500: 3 · 502: 46 241 | 54,0 % | 96 % · 60 % · 47 % · 76 % |
 
-El sistema atiende **sin un solo error hasta 14 000 usuarios concurrentes**; la latencia
-crece como predice Little (R ≈ N/X − 1 s) porque las peticiones esperan en cola en lugar
-de fallar. Con 16 000 VUs la espera supera los 60 s de `proxy_read_timeout`: el
-`gateway` marca la réplica como caída (`max_fails=1`), las demás reciben su carga y caen
-en cascada, y el resto de peticiones recibe 502 (`no live upstreams` 23 211 veces,
-`upstream timed out` 11 477). Hubo además 3 respuestas 500 por `connect_timeout` de
-PostgreSQL bajo CPU agotada. No hubo reinicios ni falta de memoria en ningún contenedor.
+**Cuándo y por qué aparecen los fallos.**
+
+- **Hasta 14 000 VUs no hay un solo error** en todo el nivel (ni en la rampa ni en la
+  ventana): el sistema no rechaza a nadie, solo hace esperar. La latencia sigue la ley de
+  Little con R = N/X − 1 s: a 14 000 VUs, 14 000 / 298 − 1 = 46,0 s esperados frente a
+  45,9 s medidos.
+- **El límite lo pone el tiempo de espera del sistema, no la capacidad.** El `gateway` y
+  el `reverse-proxy` esperan como máximo 60 s una respuesta (`proxy_read_timeout`). A
+  14 000 VUs la petición más lenta tardó **58,0 s**, justo por debajo del límite; a 16 000
+  VUs el p95 ya es de **63 s**.
+- **A 16 000 VUs aparece el fallo en cascada.** Las peticiones que pasan de 60 s se cortan
+  (`upstream timed out`: 11 477 en el `gateway` y 5 288 en el `reverse-proxy`). Con
+  `max_fails=1`, cada corte aparta la réplica 5 s; con las tres apartadas, el `gateway`
+  responde 502 de inmediato (`no live upstreams`: 23 211). Por eso X total sube a 476 req/s
+  mientras las correctas caen a 219 req/s, y la latencia promedio *baja* a 33,9 s: los 502
+  son respuestas rápidas. 3 respuestas fueron 500 por `connect_timeout` de PostgreSQL con
+  la CPU agotada.
+- **97 % de los errores ocurrieron con la carga ya estable** (46 241 de 47 777 respuestas
+  502 del nivel, dentro de la ventana); el resto, durante la rampa y la estabilización.
+- **No falló ningún contenedor:** sin reinicios ni falta de memoria. El `reverse-proxy`
+  subió al 76 % de CPU y a 513 MiB (límite 512 MiB) con 16 000 conexiones TLS abiertas.
+- **Estimación del límite sin errores.** A 14 000 VUs el máximo fue 1,26 veces el
+  promedio; con ese mismo margen, la petición más lenta llega a 60 s cuando el promedio
+  ronda los 47,5 s, es decir con N ≈ 298 × (47,5 + 1) ≈ **14 500 VUs**. El primer error
+  aparece, por tanto, entre 14 000 (medido sin errores) y ≈ 14 500 VUs (estimado).
+
+En los niveles de 5 000 a 14 000 VUs el access log del `gateway` registra códigos 499: son
+las peticiones en curso que k6 cierra al terminar cada nivel, fuera de la ventana medida.
+k6 no las cuenta como respuestas y no son errores del sistema.
 
 ### 6. Disponibilidad de las lecturas ante el fallo del primario (R1)
 
