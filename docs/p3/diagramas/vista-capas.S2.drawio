@@ -1,0 +1,340 @@
+<mxfile host="app.diagrams.net" type="device">
+<diagram id="vista-capas-s2" name="Capas S2 (P2 + S1 + S2)">
+<mxGraphModel dx="1220" dy="845" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="865" math="0" shadow="0">
+<root>
+<mxCell id="0" />
+<mxCell id="1" parent="0" />
+<mxCell id="capas-s1-1" value="" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=80;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="0" y="0" width="1280" height="140" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-2" value="Presentation Tier" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="32" y="13" width="220" height="20" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-3" value="" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=80;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="0" y="200" width="1280" height="130" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-4" value="Communication Tier" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="27" y="213" width="220" height="20" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-5" value="" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=80;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="0" y="390" width="1280" height="540" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-6" value="Logic Tier" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="40" y="403" width="220" height="20" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-7" value="" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=80;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="0" y="990" width="1280" height="170" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-8" value="Data / Messaging Tier" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="32" y="1003" width="220" height="20" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-9" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="640" y="140" as="sourcePoint" />
+<mxPoint x="640" y="200" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s1-10" value="Allow to use" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#000000;align=left;" vertex="1" parent="1">
+<mxGeometry x="655.0" y="160" width="200" height="20" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-11" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="640" y="330" as="sourcePoint" />
+<mxPoint x="640" y="390" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s1-12" value="Allow to use" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#000000;align=left;" vertex="1" parent="1">
+<mxGeometry x="655.0" y="350" width="200" height="20" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-13" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="640" y="930" as="sourcePoint" />
+<mxPoint x="640" y="990" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s1-14" value="Allow to use" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#000000;align=left;" vertex="1" parent="1">
+<mxGeometry x="655.0" y="950" width="200" height="20" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-15" value="web-ssr&lt;br&gt;Node.js / TypeScript" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="380.0" y="45" width="180" height="50" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-16" value="pixels-ui&lt;br&gt;Frontend SPA" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="725.0" y="45" width="180" height="50" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-17" value="gateway&lt;br&gt;Nginx" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="670" y="250" width="180" height="50" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-25" value="user-db&lt;br&gt;PostgreSQL" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+<mxGeometry x="180.0" y="1040.0" width="110" height="70" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-26" value="board-db&lt;br&gt;PostgreSQL" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+<mxGeometry x="330.0" y="1040.0" width="110" height="70" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-27" value="canvas-db&lt;br&gt;PostgreSQL" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+<mxGeometry x="480.0" y="1040.0" width="110" height="70" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-28" value="notification-db&lt;br&gt;PostgreSQL" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+<mxGeometry x="630.0" y="1040.0" width="110" height="70" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-29" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGcgZmlsbD0iIzBCMkE0QSI+CjxwYXRoIGQ9Ik00IDEwIEM0IDEgNjAgMSA2MCAxMCBWMjAgQzYwIDI1IDQgMjUgNCAyMCBaIi8+PHBhdGggZD0iTTQgMjYgQzQgMzEgNjAgMzEgNjAgMjYgVjM3IEM2MCA0MiA0IDQyIDQgMzcgWiIvPgo8cGF0aCBkPSJNNCA0MyBDNCA0OCA2MCA0OCA2MCA0MyBWNTQgQzYwIDYzIDQgNjMgNCA1NCBaIi8+PC9nPgo8cGF0aCBmaWxsPSIjMTNBQTUyIiBkPSJNMzIgNSBDNDUgMTggNDUgNDAgMzIgNTUgQzE5IDQwIDE5IDE4IDMyIDUgWiIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwRTdBM0EiIHN0cm9rZS13aWR0aD0iMSIgZD0iTTMyIDEyIFY1MCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I4QzRDMiIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMzIgNTMgVjYxIi8+PC9zdmc+;" vertex="1" parent="1">
+<mxGeometry x="820.0" y="1038.0" width="60" height="60" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-30" value="pixels-&lt;br&gt;nosqldb&lt;br&gt;(MongoDB)" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="790.0" y="1098.0" width="120" height="52" as="geometry" />
+</mxCell>
+<mxCell id="capas-s1-31" value="rabbitmq&lt;br&gt;RabbitMQ" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;size=0.1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+<mxGeometry x="950.0" y="1050.0" width="150" height="60" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-rp" value="reverse-proxy&lt;br&gt;Nginx" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="430" y="250" width="180" height="50" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-auth-api" value="auth-api&lt;br&gt;Go" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+<mxGeometry x="30" y="440" width="290" height="230" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-auth-api-00" value="&lt;b&gt;API HTTP&lt;/b&gt;&lt;br&gt;httpapi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="40.0" y="484" width="270.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-auth-api-a0" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="175.0" y="528" as="sourcePoint" />
+<mxPoint x="175.0" y="550" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-auth-api-t0" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="181.0" y="531" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-auth-api-10" value="&lt;b&gt;Seguridad&lt;/b&gt;&lt;br&gt;security" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="40.0" y="550" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-auth-api-11" value="&lt;b&gt;Usuarios&lt;/b&gt;&lt;br&gt;users" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="179.0" y="550" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-auth-api-a1" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="175.0" y="594" as="sourcePoint" />
+<mxPoint x="175.0" y="616" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-auth-api-t1" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="181.0" y="597" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-auth-api-20" value="&lt;b&gt;Conexión y migraciones&lt;/b&gt;&lt;br&gt;database" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="40.0" y="616" width="270.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-collaboration-api" value="collaboration-api&lt;br&gt;Python / FastAPI" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+<mxGeometry x="340" y="440" width="290" height="230" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-collaboration-api-00" value="&lt;b&gt;API REST&lt;/b&gt;&lt;br&gt;routers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="350.0" y="484" width="270.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-collaboration-api-a0" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="485.0" y="528" as="sourcePoint" />
+<mxPoint x="485.0" y="550" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-collaboration-api-t0" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="491.0" y="531" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-collaboration-api-10" value="&lt;b&gt;Autenticación&lt;/b&gt;&lt;br&gt;auth" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="350.0" y="550" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-collaboration-api-11" value="&lt;b&gt;Permisos y roles&lt;/b&gt;&lt;br&gt;permissions" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="442.6666666666667" y="550" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-collaboration-api-12" value="&lt;b&gt;Outbox&lt;/b&gt;&lt;br&gt;outbox" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="535.3333333333334" y="550" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-collaboration-api-a1" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="485.0" y="594" as="sourcePoint" />
+<mxPoint x="485.0" y="616" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-collaboration-api-t1" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="491.0" y="597" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-collaboration-api-20" value="&lt;b&gt;Modelos y sesión&lt;/b&gt;&lt;br&gt;models, database" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="350.0" y="616" width="270.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pizarra-api" value="pizarra-api&lt;br&gt;Python / FastAPI" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+<mxGeometry x="650" y="440" width="290" height="230" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pizarra-api-00" value="&lt;b&gt;API REST y WebSocket&lt;/b&gt;&lt;br&gt;routers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="660.0" y="484" width="270.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pizarra-api-a0" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="795.0" y="528" as="sourcePoint" />
+<mxPoint x="795.0" y="550" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-pizarra-api-t0" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="801.0" y="531" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pizarra-api-10" value="&lt;b&gt;Salas en tiempo real&lt;/b&gt;&lt;br&gt;realtime" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="660.0" y="550" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pizarra-api-11" value="&lt;b&gt;Versiones y autosave&lt;/b&gt;&lt;br&gt;persistence" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="752.6666666666666" y="550" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pizarra-api-12" value="&lt;b&gt;Permisos&lt;/b&gt;&lt;br&gt;permissions, internal_client" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="845.3333333333334" y="550" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pizarra-api-a1" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="795.0" y="594" as="sourcePoint" />
+<mxPoint x="795.0" y="616" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-pizarra-api-t1" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="801.0" y="597" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pizarra-api-20" value="&lt;b&gt;Almacén del estado&lt;/b&gt;&lt;br&gt;persistence.store" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="660.0" y="616" width="270.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-chat-api" value="chat-api&lt;br&gt;Java / Spring Boot" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+<mxGeometry x="960" y="440" width="290" height="230" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-chat-api-00" value="&lt;b&gt;API REST&lt;/b&gt;&lt;br&gt;api" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="970.0" y="484" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-chat-api-01" value="&lt;b&gt;Seguridad JWT&lt;/b&gt;&lt;br&gt;security" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="1109.0" y="484" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-chat-api-a0" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1105.0" y="528" as="sourcePoint" />
+<mxPoint x="1105.0" y="550" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-chat-api-t0" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1111.0" y="531" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-chat-api-10" value="&lt;b&gt;Servicio de chat&lt;/b&gt;&lt;br&gt;ChatService" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="970.0" y="550" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-chat-api-11" value="&lt;b&gt;Outbox de notificaciones&lt;/b&gt;&lt;br&gt;NotificationOutbox" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="1109.0" y="550" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-chat-api-a1" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1105.0" y="594" as="sourcePoint" />
+<mxPoint x="1105.0" y="616" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-chat-api-t1" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1111.0" y="597" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-chat-api-20" value="&lt;b&gt;Difusión WebSocket&lt;/b&gt;&lt;br&gt;realtime" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="970.0" y="616" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-chat-api-21" value="&lt;b&gt;Permisos de tablero&lt;/b&gt;&lt;br&gt;BoardPermissions" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="1062.6666666666667" y="616" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-chat-api-22" value="&lt;b&gt;Mensajes&lt;/b&gt;&lt;br&gt;data" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="1155.3333333333333" y="616" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pixels-api" value="pixels-api&lt;br&gt;Rust / Axum" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+<mxGeometry x="185" y="688" width="290" height="230" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pixels-api-00" value="&lt;b&gt;API REST&lt;/b&gt;&lt;br&gt;routes" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="195.0" y="732" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pixels-api-01" value="&lt;b&gt;WebSocket&lt;/b&gt;&lt;br&gt;ws" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="334.0" y="732" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pixels-api-a0" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="330.0" y="776" as="sourcePoint" />
+<mxPoint x="330.0" y="798" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-pixels-api-t0" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="336.0" y="779" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pixels-api-10" value="&lt;b&gt;Estado y difusión&lt;/b&gt;&lt;br&gt;state" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="195.0" y="798" width="270.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pixels-api-a1" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="330.0" y="842" as="sourcePoint" />
+<mxPoint x="330.0" y="864" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-pixels-api-t1" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="336.0" y="845" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pixels-api-20" value="&lt;b&gt;Lienzo&lt;/b&gt;&lt;br&gt;canvas" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="195.0" y="864" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pixels-api-21" value="&lt;b&gt;Enfriamiento&lt;/b&gt;&lt;br&gt;cooldown" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="287.6666666666667" y="864" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-pixels-api-22" value="&lt;b&gt;Persistencia diferida&lt;/b&gt;&lt;br&gt;db" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="380.33333333333337" y="864" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-notification-api" value="notification-api&lt;br&gt;C# / .NET 8" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+<mxGeometry x="495" y="688" width="290" height="230" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-notification-api-00" value="&lt;b&gt;API HTTP&lt;/b&gt;&lt;br&gt;Program" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="505.0" y="732" width="270.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-notification-api-a0" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="640.0" y="776" as="sourcePoint" />
+<mxPoint x="640.0" y="798" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-notification-api-t0" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="646.0" y="779" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-notification-api-10" value="&lt;b&gt;Validación de eventos&lt;/b&gt;&lt;br&gt;Contracts" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="505.0" y="798" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-notification-api-11" value="&lt;b&gt;Outbox dispatcher&lt;/b&gt;&lt;br&gt;OutboxDispatcher" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="644.0" y="798" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-notification-api-a1" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="640.0" y="842" as="sourcePoint" />
+<mxPoint x="640.0" y="864" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-notification-api-t1" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="646.0" y="845" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-notification-api-20" value="&lt;b&gt;Base de notificaciones&lt;/b&gt;&lt;br&gt;NotificationDatabase" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="505.0" y="864" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-notification-api-21" value="&lt;b&gt;Mensajería (RabbitMQ)&lt;/b&gt;&lt;br&gt;Broker" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="644.0" y="864" width="131.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-message-worker" value="message-worker&lt;br&gt;C# / .NET 8" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+<mxGeometry x="805" y="688" width="290" height="164" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-message-worker-00" value="&lt;b&gt;Consumidor&lt;/b&gt;&lt;br&gt;NotificationConsumer" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="815.0" y="732" width="270.0" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-message-worker-a0" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="950.0" y="776" as="sourcePoint" />
+<mxPoint x="950.0" y="798" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="capas-s2-message-worker-t0" value="Allow to use" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="956.0" y="779" width="80" height="16" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-message-worker-10" value="&lt;b&gt;Validación de eventos&lt;/b&gt;&lt;br&gt;Contracts" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="815.0" y="798" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-message-worker-11" value="&lt;b&gt;Mensajería (RabbitMQ)&lt;/b&gt;&lt;br&gt;Broker" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="907.6666666666666" y="798" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+<mxCell id="capas-s2-message-worker-12" value="&lt;b&gt;Base de notificaciones&lt;/b&gt;&lt;br&gt;NotificationDatabase" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+<mxGeometry x="1000.3333333333334" y="798" width="84.66666666666667" height="44" as="geometry" />
+</mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

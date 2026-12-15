@@ -1,0 +1,568 @@
+<mxfile host="app.diagrams.net" type="device">
+<diagram id="vista-descomposicion-s2" name="Descomposición S2 (P2 + S1 + S2)">
+<mxGraphModel dx="1450" dy="615" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1470" pageHeight="635" math="0" shadow="0">
+<root>
+<mxCell id="0" />
+<mxCell id="1" parent="0" />
+<mxCell id="descomposicion-s1-1" value="CollaBoard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="640" y="0" width="140" height="45" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="710" y="45" as="sourcePoint" />
+<mxPoint x="710" y="80" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-3" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="80" y="80" as="sourcePoint" />
+<mxPoint x="1340" y="80" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-4" value="Presentación" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="0" y="110" width="160" height="45" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-5" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="80" y="80" as="sourcePoint" />
+<mxPoint x="80" y="110" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-6" value="Gateway y trazabilidad" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="210" y="110" width="160" height="45" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-7" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="290" y="80" as="sourcePoint" />
+<mxPoint x="290" y="110" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-8" value="Identidad" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="420" y="110" width="160" height="45" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-9" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="500" y="80" as="sourcePoint" />
+<mxPoint x="500" y="110" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-10" value="Tableros y colaboración" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="630" y="110" width="160" height="45" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-11" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="710" y="80" as="sourcePoint" />
+<mxPoint x="710" y="110" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-12" value="Comunicación" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="840" y="110" width="160" height="45" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-13" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="920" y="80" as="sourcePoint" />
+<mxPoint x="920" y="110" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-14" value="Creatividad" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1050" y="110" width="160" height="45" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-15" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1130" y="80" as="sourcePoint" />
+<mxPoint x="1130" y="110" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-16" value="Infraestructura de datos" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1260" y="110" width="160" height="45" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-17" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1340" y="80" as="sourcePoint" />
+<mxPoint x="1340" y="110" as="targetPoint" />
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-18" value="web-ssr&lt;br&gt;(Node.js / TS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="35" y="180" width="140" height="40" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-19" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="20" y="155" as="sourcePoint" />
+<mxPoint x="35" y="200.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="20" y="200.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-20" value="pixels-ui&lt;br&gt;(React / Vite)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="35" y="240" width="140" height="40" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-21" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="20" y="155" as="sourcePoint" />
+<mxPoint x="35" y="260.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="20" y="260.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-22" value="gateway (Nginx)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="245" y="180" width="155" height="40" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-23" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="230" y="155" as="sourcePoint" />
+<mxPoint x="245" y="200.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="230" y="200.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-26" value="Enrutar a las APIs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="280" y="235" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-27" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="265" y="220" as="sourcePoint" />
+<mxPoint x="280" y="250" as="targetPoint" />
+<Array as="points">
+<mxPoint x="265" y="250" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-28" value="Trazabilidad de peticiones" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="280" y="280" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-29" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="265" y="220" as="sourcePoint" />
+<mxPoint x="280" y="295" as="targetPoint" />
+<Array as="points">
+<mxPoint x="265" y="295" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-32" value="auth-api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="455" y="180" width="140" height="40" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-33" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="440" y="155" as="sourcePoint" />
+<mxPoint x="455" y="200.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="440" y="200.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-34" value="Registro" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="490" y="235" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-35" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="475" y="220" as="sourcePoint" />
+<mxPoint x="490" y="250.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="475" y="250.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-36" value="Login" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="490" y="280" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-37" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="475" y="220" as="sourcePoint" />
+<mxPoint x="490" y="295.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="475" y="295.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-38" value="Tokens" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="490" y="325" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-39" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="475" y="220" as="sourcePoint" />
+<mxPoint x="490" y="340.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="475" y="340.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-40" value="collaboration-api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="665" y="180" width="150" height="40" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-41" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="650" y="155" as="sourcePoint" />
+<mxPoint x="665" y="200.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="650" y="200.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-42" value="Permisos" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="700" y="235" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-43" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="685" y="220" as="sourcePoint" />
+<mxPoint x="700" y="250.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="685" y="250.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-44" value="Membresía" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="700" y="280" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-45" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="685" y="220" as="sourcePoint" />
+<mxPoint x="700" y="295.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="685" y="295.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-46" value="pizarra-api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="665" y="330" width="140" height="40" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-47" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="650" y="155" as="sourcePoint" />
+<mxPoint x="665" y="350.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="650" y="350.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-48" value="Lienzo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="700" y="385" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-49" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="685" y="370" as="sourcePoint" />
+<mxPoint x="700" y="400.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="685" y="400.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-50" value="Sincronización" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="700" y="430" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-51" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="685" y="370" as="sourcePoint" />
+<mxPoint x="700" y="445.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="685" y="445.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-52" value="chat-api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="875" y="180" width="140" height="40" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-53" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="860" y="155" as="sourcePoint" />
+<mxPoint x="875" y="200.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="860" y="200.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-54" value="Salas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="910" y="235" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-55" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="895" y="220" as="sourcePoint" />
+<mxPoint x="910" y="250.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="895" y="250.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-56" value="Mensajes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="910" y="280" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-57" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="895" y="220" as="sourcePoint" />
+<mxPoint x="910" y="295.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="895" y="295.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-58" value="notification-api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="875" y="330" width="140" height="40" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-59" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="860" y="155" as="sourcePoint" />
+<mxPoint x="875" y="350.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="860" y="350.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-60" value="Bandeja" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="910" y="385" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-61" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="895" y="370" as="sourcePoint" />
+<mxPoint x="910" y="400.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="895" y="400.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-62" value="message-worker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="875" y="435" width="140" height="40" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-63" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="860" y="155" as="sourcePoint" />
+<mxPoint x="875" y="455.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="860" y="455.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-64" value="Tareas asíncronas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="910" y="490" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-65" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="895" y="475" as="sourcePoint" />
+<mxPoint x="910" y="505.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="895" y="505.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-66" value="pixels-api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1085" y="180" width="140" height="40" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-67" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1070" y="155" as="sourcePoint" />
+<mxPoint x="1085" y="200.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="1070" y="200.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-68" value="Estado" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1120" y="235" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-69" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1105" y="220" as="sourcePoint" />
+<mxPoint x="1120" y="250.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="1105" y="250.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="descomposicion-s1-70" value="Streaming" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1120" y="280" width="115" height="30" as="geometry" />
+</mxCell>
+<mxCell id="descomposicion-s1-71" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1105" y="220" as="sourcePoint" />
+<mxPoint x="1120" y="295.0" as="targetPoint" />
+<Array as="points">
+<mxPoint x="1105" y="295.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-rp" value="reverse-proxy (Nginx)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="245" y="345" width="155" height="40" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-rp-e" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="230" y="155" as="sourcePoint" />
+<mxPoint x="245" y="365" as="targetPoint" />
+<Array as="points">
+<mxPoint x="230" y="365" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-m1" value="Cifrado de la comunicación" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="280" y="400" width="150" height="36" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-me1" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="265" y="385" as="sourcePoint" />
+<mxPoint x="280" y="418" as="targetPoint" />
+<Array as="points">
+<mxPoint x="265" y="418" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-m2" value="Validación de Host" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="280" y="446" width="150" height="36" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-me2" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="265" y="385" as="sourcePoint" />
+<mxPoint x="280" y="464" as="targetPoint" />
+<Array as="points">
+<mxPoint x="265" y="464" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-m3" value="Filtrado de rutas y métodos" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="280" y="492" width="150" height="36" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-me3" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="265" y="385" as="sourcePoint" />
+<mxPoint x="280" y="510" as="targetPoint" />
+<Array as="points">
+<mxPoint x="265" y="510" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-m4" value="Protección de rutas internas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="280" y="538" width="150" height="36" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-me4" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="265" y="385" as="sourcePoint" />
+<mxPoint x="280" y="556" as="targetPoint" />
+<Array as="points">
+<mxPoint x="265" y="556" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-m5" value="Saneado de cabeceras" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="280" y="584" width="150" height="36" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-me5" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="265" y="385" as="sourcePoint" />
+<mxPoint x="280" y="602" as="targetPoint" />
+<Array as="points">
+<mxPoint x="265" y="602" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-m6" value="Limitación de tasa y conexiones" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="280" y="630" width="150" height="36" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-me6" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="265" y="385" as="sourcePoint" />
+<mxPoint x="280" y="648" as="targetPoint" />
+<Array as="points">
+<mxPoint x="265" y="648" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-m7" value="Protección del navegador" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="280" y="676" width="150" height="36" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-me7" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="265" y="385" as="sourcePoint" />
+<mxPoint x="280" y="694" as="targetPoint" />
+<Array as="points">
+<mxPoint x="265" y="694" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-m8" value="Respuestas de error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="280" y="722" width="150" height="36" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-me8" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="265" y="385" as="sourcePoint" />
+<mxPoint x="280" y="740" as="targetPoint" />
+<Array as="points">
+<mxPoint x="265" y="740" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-db0" value="Almacenamiento de usuarios" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1295" y="180" width="160" height="40" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-dbe0" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1280" y="155" as="sourcePoint" />
+<mxPoint x="1295" y="200" as="targetPoint" />
+<Array as="points">
+<mxPoint x="1280" y="200" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-db1" value="Almacenamiento de tableros" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1295" y="235" width="160" height="40" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-dbe1" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1280" y="155" as="sourcePoint" />
+<mxPoint x="1295" y="255" as="targetPoint" />
+<Array as="points">
+<mxPoint x="1280" y="255" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-db2" value="Almacenamiento del lienzo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1295" y="290" width="160" height="40" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-dbe2" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1280" y="155" as="sourcePoint" />
+<mxPoint x="1295" y="310" as="targetPoint" />
+<Array as="points">
+<mxPoint x="1280" y="310" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-db3" value="Almacenamiento de notificaciones" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1295" y="345" width="160" height="40" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-dbe3" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1280" y="155" as="sourcePoint" />
+<mxPoint x="1295" y="365" as="targetPoint" />
+<Array as="points">
+<mxPoint x="1280" y="365" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-db4" value="Almacenamiento de mensajes y píxeles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1295" y="400" width="160" height="40" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-dbe4" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1280" y="155" as="sourcePoint" />
+<mxPoint x="1295" y="420" as="targetPoint" />
+<Array as="points">
+<mxPoint x="1280" y="420" />
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="desc-s2-db5" value="Mensajería asíncrona" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+<mxGeometry x="1295" y="455" width="160" height="40" as="geometry" />
+</mxCell>
+<mxCell id="desc-s2-dbe5" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;strokeColor=#000000;" edge="1" parent="1">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1280" y="155" as="sourcePoint" />
+<mxPoint x="1295" y="475" as="targetPoint" />
+<Array as="points">
+<mxPoint x="1280" y="475" />
+</Array>
+</mxGeometry>
+</mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>
