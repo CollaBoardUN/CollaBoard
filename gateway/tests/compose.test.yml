@@ -14,7 +14,7 @@ x-api-gateway: &api-gateway
   environment: &api-upstreams
     WEB_SSR_UPSTREAM: echo:4000
     AUTH_API_UPSTREAM: echo:4000
-    COLLABORATION_API_UPSTREAM: echo:4000
+    COLLABORATION_LB_UPSTREAM: echo:4000
     PIZARRA_API_UPSTREAM: echo:4000
     CHAT_API_UPSTREAM: echo:4000
     PIXELS_API_UPSTREAM: echo:4000

@@ -1,0 +1,61 @@
+# P4 · P1 Load Balancer Pattern (ADR 0022): collaboration-lb.
+#
+# collaboration-api corre como un pool de réplicas activas sin estado
+# (`docker compose up --scale collaboration-api=N`); este proceso reparte entre ellas.
+#  - `resolve` + resolver con TTL corto (P4 · R2 Service Discovery, ADR 0024): el
+#    nombre se vuelve a consultar al DNS de Docker y cada IP devuelta es un miembro
+#    del pool. Al escalar, recrear o retirar una réplica el pool se actualiza sin
+#    reiniciar Nginx.
+#  - `zone`: estado compartido entre los workers (lo exige `resolve` y hace que
+#    least_conn cuente las conexiones de todos los workers).
+#  - least_conn: cada petición va a la réplica con menos peticiones en curso.
+#  - max_fails/fail_timeout: una réplica que falla se aparta 5 s (chequeo pasivo) y la
+#    petición se reintenta en otra (proxy_next_upstream, solo métodos idempotentes).
+#  - keepalive: conexiones reutilizadas hacia las réplicas; el timeout queda por debajo
+#    de los 5 s de keep-alive de Uvicorn.
+# El log (`up=$upstream_addr`) registra qué réplica atendió cada petición: con él se
+# mide el reparto. `rid` es el X-Request-ID que pone el gateway.
+
+resolver ${NGINX_RESOLVER} valid=${NGINX_RESOLVER_VALID} ipv6=off;
+resolver_timeout 2s;
+
+log_format collaboard_lb '$remote_addr [$time_iso8601] "$request_method $uri" '
+                         '$status rid=$http_x_request_id up=$upstream_addr '
+                         'us=$upstream_status rt=$request_time';
+
+upstream collaboration_pool {
+  zone collaboration_pool 64k;
+  least_conn;
+  server ${COLLABORATION_API_UPSTREAM} resolve max_fails=1 fail_timeout=5s;
+  keepalive 32;
+  keepalive_timeout 4s;
+}
+
+server {
+  listen 80 default_server;
+  server_name _;
+  access_log /dev/stdout collaboard_lb;
+
+  # Salud del propio balanceador (no de las réplicas).
+  location = /healthz {
+    access_log off;
+    default_type text/plain;
+    return 200 "ok\n";
+  }
+
+  location / {
+    # Pasa la petición tal como la entrega el gateway: Host, X-Request-ID,
+    # X-Forwarded-*, Authorization y Cookie viajan intactas.
+    proxy_http_version 1.1;
+    proxy_set_header Host       $http_host;
+    # Connection vacío: permite reutilizar las conexiones keepalive del pool.
+    proxy_set_header Connection "";
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 60s;
+    proxy_send_timeout 60s;
+    proxy_next_upstream error timeout invalid_header http_502 http_503 http_504;
+    proxy_next_upstream_tries 3;
+    proxy_next_upstream_timeout 6s;
+    proxy_pass http://collaboration_pool;
+  }
+}

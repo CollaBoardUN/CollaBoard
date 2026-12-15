@@ -1,8 +1,8 @@
 """Campaña P4 · P1 Load Balancer: N = 1, 2, 3 réplicas de collaboration-api.
 
 Para cada N escala el servicio, calienta y corre k6 (lb_boards.js) en cada nivel de
-VUs. Mientras corre k6 muestrea `docker stats` (CPU de cada réplica, gateway,
-reverse-proxy y board-db) y al terminar lee el access log del gateway (`up=`) para
+VUs. Mientras corre k6 muestrea `docker stats` (CPU de cada réplica, collaboration-lb,
+gateway, reverse-proxy y board-db) y al terminar lee el access log de collaboration-lb (`up=`) para
 contar qué réplica atendió cada petición.
 
 Uso (desde la raíz del repo, con Docker; solo biblioteca estándar):
@@ -83,7 +83,7 @@ def containers(service: str) -> list[str]:
 
 
 def replica_ips() -> dict[str, str]:
-    """IP en la red `app` (la que ve el gateway) -> nombre del contenedor."""
+    """IP en la red `app` (la que ve collaboration-lb) -> nombre del contenedor."""
     mapping: dict[str, str] = {}
     for name in containers(SERVICE):
         fmt = "{{range $k, $v := .NetworkSettings.Networks}}{{$k}}={{$v.IPAddress}} {{end}}"
@@ -147,7 +147,7 @@ def _mib(text: str) -> float:
 
 def distribution(since: str, until: str, ips: dict[str, str]) -> dict[str, object]:
     out = sh(
-        [*COMPOSE, "logs", "gateway", "--no-log-prefix", "--since", since, "--until", until],
+        [*COMPOSE, "logs", "collaboration-lb", "--no-log-prefix", "--since", since, "--until", until],
         check=False,
     )
     counts: Counter[str] = Counter()
@@ -177,7 +177,7 @@ def distribution(since: str, until: str, ips: dict[str, str]) -> dict[str, objec
 def run_k6(n: int, vus: int, duration: str, rep: int, *, record: bool) -> dict | None:
     tag = f"N{n}-vu{vus}-r{rep}"
     summary = f"/out/raw/{tag}.json" if record else "/out/raw/_calentamiento.json"
-    watched = [*containers(SERVICE), *containers("gateway"), *containers("reverse-proxy")]
+    watched = [*containers(SERVICE), *containers("collaboration-lb"), *containers("gateway"), *containers("reverse-proxy")]
     watched += containers("board-db")
     ips = replica_ips()
     sampler = StatsSampler(watched)
@@ -268,7 +268,7 @@ def main() -> int:
     levels = [int(v) for v in args.vus.split(",")]
     for n in (int(x) for x in args.replicas.split(",")):
         scale(n)
-        # El resolver del gateway renueva el DNS cada 10 s: espera a que vea todas las réplicas.
+        # El resolver de collaboration-lb renueva el DNS cada 10 s: espera a que vea todas las réplicas.
         time.sleep(12)
         log(f"N={n}: réplicas {sorted(replica_ips().values())}; calentamiento")
         run_k6(n, 20, "15s", 0, record=False)

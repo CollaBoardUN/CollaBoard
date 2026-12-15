@@ -85,7 +85,7 @@ services:
     depends_on:
       auth-api:
         condition: service_healthy
-      collaboration-api:
+      collaboration-lb:
         condition: service_healthy
       pizarra-api:
         condition: service_healthy
@@ -154,6 +154,21 @@ services:
       board-db:
         condition: service_healthy
     networks: [app, net-board]
+
+  # P4 · P1 Load Balancer (ADR 0022): proceso propio que reparte entre las réplicas
+  # de collaboration-api (least_conn). El gateway le entrega las rutas de colaboración.
+  collaboration-lb:
+    <<: [*restart, *logging]
+    build:
+      context: ./collaboration-lb
+    environment:
+      COLLABORATION_API_UPSTREAM: collaboration-api:8000
+      # P4 · R2 Service Discovery (ADR 0024): TTL corto para descubrir réplicas en caliente.
+      NGINX_RESOLVER_VALID: ${NGINX_RESOLVER_VALID:-5s}
+    depends_on:
+      collaboration-api:
+        condition: service_healthy
+    networks: [app]
 
   pizarra-api:
     <<: [*restart, *logging]
