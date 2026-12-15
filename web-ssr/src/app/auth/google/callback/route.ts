@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { safeNext } from "@/core/lib/safeNext";
+import { publicOrigin } from "@/server/bffPolicy";
 import { GOOGLE_NEXT_COOKIE, GOOGLE_STATE_COOKIE } from "@/server/googleCookies";
 import { gatewayJson } from "@/server/gateway";
 import { currentRequestId } from "@/server/requestId";
@@ -17,6 +18,9 @@ import { writeRefreshCookie, writeSessionCookie } from "@/server/session";
  */
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const url = request.nextUrl;
+  // Detrás del borde, url.origin es el origen interno de Next (http://0.0.0.0:3000):
+  // las redirecciones usan el origen público (X-Forwarded-Host/Proto del reverse-proxy).
+  const origin = publicOrigin(request.headers, request.url);
   const store = await cookies();
 
   const next = safeNext(store.get(GOOGLE_NEXT_COOKIE)?.value ?? null);
@@ -30,7 +34,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   };
   const back = (reason: string) => {
     clearFlowCookies();
-    const res = NextResponse.redirect(new URL(`/login?reason=${reason}`, url.origin), 303);
+    const res = NextResponse.redirect(new URL(`/login?reason=${reason}`, origin), 303);
     res.headers.set("Cache-Control", "no-store");
     return res;
   };
@@ -60,7 +64,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   }
 
   clearFlowCookies();
-  const res = NextResponse.redirect(new URL(next, url.origin), 303);
+  const res = NextResponse.redirect(new URL(next, origin), 303);
   res.headers.set("Cache-Control", "no-store");
   return res;
 }

@@ -132,7 +132,9 @@ services:
     depends_on:
       user-db:
         condition: service_healthy
-    networks: [app, net-user]
+    # Egreso a Internet SOLO para el canje OAuth con Google (oauth2/openidconnect.googleapis.com).
+    # Docker no filtra destino: lo acota el cliente googleoauth. Mejora futura: proxy de egreso con lista blanca.
+    networks: [app, net-user, edge]
 
   collaboration-api:
     <<: [*restart, *logging]
