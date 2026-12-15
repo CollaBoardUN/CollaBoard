@@ -1,0 +1,6 @@
+# Demo de sustentación P4: el resumen de k6 se escribe en demo-sustentacion/resultados
+# (además de la carpeta de la campaña, que se monta en el override del banco P1).
+services:
+  k6:
+    volumes:
+      - ./demo-sustentacion/resultados:/demo
