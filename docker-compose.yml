@@ -132,7 +132,12 @@ services:
     depends_on:
       user-db:
         condition: service_healthy
-    networks: [app, net-user]
+    # P4 · Login con Google (OAuth 2.0 / OIDC): auth-api necesita salida a Internet para
+    # canjear el `code` con Google (oauth2.googleapis.com / openidconnect.googleapis.com).
+    # `edge` es la única red con salida; a nivel de aplicación auth-api solo contacta a
+    # Google (ver internal/googleoauth). El resto de la segmentación S3 se mantiene: las
+    # demás APIs siguen sin salida a Internet.
+    networks: [app, net-user, edge]
 
   collaboration-api:
     <<: [*restart, *logging]

@@ -36,6 +36,17 @@ location ~ "^/session/(?:refresh|logout)$" {
   proxy_pass http://$web_upstream;
 }
 
+# --- Callback de Google OAuth (solo GET): Google redirige al navegador aquí con
+#     ?code&state. Lo atiende web-ssr (Route Handler), que valida el state y fija la
+#     cookie HttpOnly. El canje del code con Auth lo hace web-ssr del lado servidor.
+location = /auth/google/callback {
+  limit_req zone=web burst=${RATE_LIMIT_WEB_BURST} nodelay;
+  limit_except GET { deny all; }
+  client_max_body_size 1k;
+  include /etc/nginx/snippets/proxy-common.conf;
+  proxy_pass http://$web_upstream;
+}
+
 # --- BFF del navegador: /bff/<ruta pública de la API>. Mismos métodos y tope de cuerpo
 #     que el propio BFF (web-ssr/src/server/bffPolicy.ts: BFF_METHODS, 256 KiB).
 location ~ "^/bff/api/[A-Za-z0-9_/-]{1,256}$" {

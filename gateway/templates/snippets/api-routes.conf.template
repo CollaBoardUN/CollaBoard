@@ -37,7 +37,7 @@ location ~ "^/api/auth/google/(?<google_action>url|exchange)$" {
   limit_req zone=auth burst=${RATE_LIMIT_AUTH_BURST} nodelay;
   limit_except GET POST { deny all; }
   client_max_body_size ${CLIENT_MAX_BODY_SIZE_AUTH};
-  rewrite ^ ${AUTH_API_PATH_PREFIX}/google/$google_action$is_args$args break;
+  rewrite ^ ${AUTH_API_PATH_PREFIX}/google/$google_action break;
   include /etc/nginx/snippets/proxy-common.conf;
   proxy_pass http://$auth_upstream;
 }
