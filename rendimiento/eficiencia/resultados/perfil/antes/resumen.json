@@ -1,0 +1,32 @@
+{
+  "etiqueta": "antes",
+  "inicio": "2026-12-12T23:37:15+00:00",
+  "commit": "8289739",
+  "replica": "p4lb-collaboration-api-1",
+  "vus": 50,
+  "duracion_s": 60.0,
+  "pyspy": {
+    "ventana_s": 50,
+    "rate_hz": 200,
+    "nonblocking": true
+  },
+  "throughput_ok_rps": 128.73,
+  "error_pct": 0,
+  "lat_p50_ms": 379.6,
+  "lat_p95_ms": 588.2,
+  "cpu": {
+    "p4lb-collaboration-api-1": {
+      "cpu_avg": 76.7,
+      "cpu_max": 103.7,
+      "mem_mib_max": 101.3,
+      "muestras": 41
+    },
+    "p4lb-board-db-1": {
+      "cpu_avg": 20.2,
+      "cpu_max": 37.1,
+      "mem_mib_max": 67.9,
+      "muestras": 41
+    }
+  },
+  "demanda_cpu_ms": 5.96
+}

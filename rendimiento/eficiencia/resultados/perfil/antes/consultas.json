@@ -1,0 +1,23 @@
+{
+  "GET /api/boards": {
+    "BEGIN": 1.0,
+    "ROLLBACK": 1.0,
+    "checkouts": 1.0,
+    "consultas": 1.0,
+    "ping_pre_ping": 1.0,
+    "saltos_threadpool": 5.0,
+    "idas_a_board_db": 4.0,
+    "cpu_ms_proceso_prueba": 9.34
+  },
+  "GET /api/boards/{id}": {
+    "BEGIN": 2.0,
+    "COMMIT": 1.0,
+    "ROLLBACK": 1.0,
+    "checkouts": 2.0,
+    "consultas": 3.0,
+    "ping_pre_ping": 2.0,
+    "saltos_threadpool": 6.0,
+    "idas_a_board_db": 9.0,
+    "cpu_ms_proceso_prueba": 9.31
+  }
+}
